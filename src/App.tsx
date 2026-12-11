@@ -60,6 +60,18 @@ function ScrollManager() {
     window.scrollTo({ top: 0 });
   }, [pathname, hash]);
 
+  useEffect(() => {
+    const onScrollTop = () => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('nixafin:scroll-top', onScrollTop);
+    return () => window.removeEventListener('nixafin:scroll-top', onScrollTop);
+  }, []);
+
   return null;
 }
 

@@ -480,6 +480,11 @@ export function SiteHeader() {
             {/* Left Logo */}
             <Link
               to="/"
+              onClick={() => {
+                setOpenMenu(null);
+                setMobileOpen(false);
+                window.dispatchEvent(new CustomEvent('nixafin:scroll-top'));
+              }}
               className="flex shrink-0 items-center"
               aria-label="NixaFin. Send. Spend. Anywhere."
             >
