@@ -234,7 +234,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         to: '/solutions/payin',
       },
       {
-        title: 'Virtual Account',
+        title: 'Global Account',
         text: 'Issue dedicated multi-currency virtual accounts for buyer reconciliation across USD, AED, EUR, GBP, and SGD.',
         to: '/solutions/virtual-account',
       },
@@ -410,7 +410,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         to: '/solutions/payout',
       },
       {
-        title: 'Virtual Account',
+        title: 'Global Account',
         text: 'Spin up segregated virtual accounts in USD, EUR, GBP, AED, and SGD per sub-merchant.',
         to: '/solutions/virtual-account',
       },
@@ -568,7 +568,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         to: '/solutions/payin',
       },
       {
-        title: 'Virtual Account',
+        title: 'Global Account',
         text: 'Assign segregated virtual funding accounts per employer entity for zero-effort reconciliation.',
         to: '/solutions/virtual-account',
       },
@@ -745,7 +745,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         to: '/solutions/payout',
       },
       {
-        title: 'Virtual Account',
+        title: 'Global Account',
         text: 'Assign unique virtual IBANs per overseas buyer to auto-match every incoming shipment payment.',
         to: '/solutions/virtual-account',
       },
@@ -902,7 +902,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         to: '/solutions/e-wallets',
       },
       {
-        title: 'Virtual Account',
+        title: 'Global Account',
         text: 'Provision bespoke virtual client accounts per transaction or boutique showroom.',
         to: '/solutions/virtual-account',
       },

@@ -458,7 +458,7 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: 'virtual-account',
-    name: 'Virtual Account',
+    name: 'Global Account',
     tone: { tile: 'bg-sky-50', icon: 'text-sky-700' },
     summary:
       'Issue dedicated virtual bank accounts in USD, EUR, GBP, AED, and SGD with local clearing numbers for effortless reconciliation.',
