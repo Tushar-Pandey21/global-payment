@@ -3779,7 +3779,7 @@ html.lenis body {
 
 .nxv{position:relative}
 .nxv *{box-sizing:border-box;margin:0;padding:0}
-.nxv .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#030306;font-family:'NxSG',system-ui,sans-serif;color:#fff;line-height:1.2}
+.nxv .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#030306;font-family:'NxSG',system-ui,sans-serif;color:#fff;line-height:1.2;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .nxv .full{position:absolute;inset:0}
 .nxv .blob{position:absolute;width:75vmax;height:75vmax;border-radius:50%;margin:-37.5vmax 0 0 -37.5vmax}
 .nxv .world{position:absolute;left:50%;top:50%}

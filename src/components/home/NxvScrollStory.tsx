@@ -206,7 +206,7 @@ export function NxvScrollStory() {
     function drawGlobe(t: number) {
       const o = 1 - sg(t, 7.75, 8.25);
       const R = mix(117, 151, eo(sg(t, 0, 1.6)));
-      const res = Math.min(3, S * (window.devicePixelRatio || 1));
+      const res = Math.min(4, Math.max(2, S * (window.devicePixelRatio || 1)));
       const px = Math.round(GS * res);
       if (o > 0.01 && gx) {
         if (globe.width !== px) {
@@ -766,7 +766,8 @@ export function NxvScrollStory() {
       S = Math.min(vw / W, vh / H);
       world.style.width = W + 'px';
       world.style.height = H + 'px';
-      world.style.transform = 'translate(-50%,-50%) scale(' + S + ')';
+      world.style.zoom = String(S);
+      world.style.transform = 'translate(-50%,-50%)';
       root.style.height = (reduce ? KEYS.length * 45 : END * VH_PER_SEC) + 100 + 'vh';
       routeLayout();
       last = -1;
