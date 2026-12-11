@@ -46,8 +46,7 @@ export function HeroSection() {
             className="font-heading text-[clamp(44px,6.4vw,88px)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
           >
             The World,
-            <br className="hidden sm:block" />{' '}
-            <span className="text-indigo">Within Your Reach</span>
+            <br className="hidden sm:block" /> Within Your Reach
           </motion.h1>
 
           <motion.p
