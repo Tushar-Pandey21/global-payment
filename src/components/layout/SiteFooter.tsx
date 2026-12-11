@@ -84,7 +84,7 @@ export function SiteFooter() {
     if (sector) {
       banner = {
         title: `Built for ${sector.name} teams`,
-        text: 'Talk to our GIFT City & cross-border desk about corridors, virtual accounts, and wholesale FX pricing.',
+        text: 'Talk to our GIFT City & cross-border desk about corridors, global accounts, and wholesale FX pricing.',
         cta: 'Get a quote',
       };
     }

@@ -101,7 +101,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         num: '03',
-        title: 'Fund straight from Payin & Virtual Accounts',
+        title: 'Fund straight from Payin & Global Accounts',
         text: 'Every local bank transfer, UPI, SEPA, ACH, or SWIFT collection settles directly into your designated e-wallet.',
       },
       {
@@ -145,7 +145,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         title: 'Fund via local Payin rails',
-        text: 'Receive incoming buyer receipts or virtual account sweeps directly into wallet balances.',
+        text: 'Receive incoming buyer receipts or global account sweeps directly into wallet balances.',
       },
       {
         title: 'Apply controls & lock FX',
@@ -461,7 +461,7 @@ export const SOLUTIONS: Solution[] = [
     name: 'Global Account',
     tone: { tile: 'bg-sky-50', icon: 'text-sky-700' },
     summary:
-      'Issue dedicated virtual bank accounts in USD, EUR, GBP, AED, and SGD with local clearing numbers for effortless reconciliation.',
+      'Issue dedicated global bank accounts in USD, EUR, GBP, AED, and SGD with local clearing numbers for effortless reconciliation.',
     headline: 'Dedicated local accounts for every global buyer.',
     intro:
       'Issue unique IBANs and local accounts in USD, EUR, GBP, AED & SGD with instant buyer invoice reconciliation.',
@@ -478,8 +478,8 @@ export const SOLUTIONS: Solution[] = [
       ],
     },
     story: {
-      title: 'Flexible virtual account structures without banking licences',
-      lead: 'Virtual accounts are unique local bank identifiers that route straight into segregated settlement accounts. Even if a buyer omits an invoice number from the wire memo, the dedicated IBAN or routing number tells NixaFin — and your ERP — exactly who paid and why.',
+      title: 'Flexible global account structures without banking licences',
+      lead: 'Global accounts are unique local bank identifiers that route straight into segregated settlement accounts. Even if a buyer omits an invoice number from the wire memo, the dedicated IBAN or routing number tells NixaFin — and your ERP — exactly who paid and why.',
       pillars: [
         {
           num: '01',
@@ -494,7 +494,7 @@ export const SOLUTIONS: Solution[] = [
         {
           num: '03',
           title: 'Direct rail connectivity',
-          text: 'Balances credited into virtual accounts can be converted or routed globally through NixaFin Payouts.',
+          text: 'Balances credited into global accounts can be converted or routed globally through NixaFin Payouts.',
         },
       ],
     },
@@ -507,7 +507,7 @@ export const SOLUTIONS: Solution[] = [
       {
         num: '02',
         title: 'Flexible sub-account hierarchy',
-        text: 'Create virtual accounts per customer, per marketplace seller, per subsidiary, or per contract.',
+        text: 'Create global accounts per customer, per marketplace seller, per subsidiary, or per contract.',
       },
       {
         num: '03',
@@ -527,7 +527,7 @@ export const SOLUTIONS: Solution[] = [
       {
         num: '06',
         title: 'Provisioned in seconds',
-        text: 'Request virtual accounts programmatically with instant activation after entity KYB approval.',
+        text: 'Request global accounts programmatically with instant activation after entity KYB approval.',
       },
     ],
     useCases: [
@@ -541,7 +541,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         title: 'Payroll & SaaS billing platforms',
-        text: 'Collect employer deposits and annual enterprise contracts into dedicated virtual accounts.',
+        text: 'Collect employer deposits and annual enterprise contracts into dedicated global accounts.',
       },
       {
         title: 'Treasury & multi-entity finance',
@@ -550,7 +550,7 @@ export const SOLUTIONS: Solution[] = [
     ],
     steps: [
       {
-        title: 'Request virtual account',
+        title: 'Request global account',
         text: 'Specify currency (USD, EUR, GBP, AED, SGD) and counterparty structure via UI or API.',
       },
       {
@@ -589,7 +589,7 @@ export const SOLUTIONS: Solution[] = [
       role: 'Head of Treasury, industrial exports, Pune',
     },
     price: 'No monthly fee',
-    priceNote: 'Virtual account issuance included with active NixaFin collection corridors.',
+    priceNote: 'Global account issuance included with active NixaFin collection corridors.',
   },
   {
     slug: 'named-usd-swift',

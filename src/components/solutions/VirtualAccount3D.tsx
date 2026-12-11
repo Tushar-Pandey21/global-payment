@@ -253,7 +253,7 @@ export function VirtualAccount3D() {
       ref={rootRef}
       className="nxa"
       role="img"
-      aria-label="Illustration: each buyer pays into their own virtual account number, and every payment is identified in one main business account"
+      aria-label="Illustration: each buyer pays into their own global account number, and every payment is identified in one main business account"
     >
       <div ref={stageRef} className="nxa-stage" aria-hidden="true">
         <div ref={worldRef} className="nxa-world">
@@ -284,7 +284,7 @@ export function VirtualAccount3D() {
               >
                 <div className="nxa-top" style={{ background: acct.accent }}>
                   <div>
-                    <b>Virtual account</b>
+                    <b>Global account</b>
                     <small>{acct.region}</small>
                   </div>
                   <span className="nxa-id">{acct.id}</span>

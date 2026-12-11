@@ -82,7 +82,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     hero: {
       headline: 'The payments infrastructure your fintech doesn’t have to build.',
       intro:
-        'Embed global pay-ins, virtual accounts, and locked FX into your product — without assembling a patchwork of banking partners, licences, and integrations.',
+        'Embed global pay-ins, global accounts, and locked FX into your product — without assembling a patchwork of banking partners, licences, and integrations.',
       proofLine: 'One API · 30+ countries · Live in weeks',
       previewTag: 'NIXAFIN EMBEDDED RAILS',
       previewTitle: 'Live Treasury & API Flow',
@@ -90,7 +90,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       rows: [
         {
           tag: 'VA',
-          label: 'Virtual Account Provisioned',
+          label: 'Global Account Provisioned',
           sub: 'USD · EUR · GBP · AED issued via /v1/accounts',
           value: 'Instant',
         },
@@ -121,7 +121,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         'Meanwhile, your users are waiting and your competitors are shipping.',
       ],
       highlight:
-        'NixaFin collapses that timeline into a single integration. You get access to 30+ countries, local payout rails, virtual accounts, and transparent locked FX — from day one.',
+        'NixaFin collapses that timeline into a single integration. You get access to 30+ countries, local payout rails, global accounts, and transparent locked FX — from day one.',
     },
     stat: {
       label: 'Time to market',
@@ -134,7 +134,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '01',
         title: 'Multi-currency accounts and virtual IBANs',
-        text: 'Issue per-user virtual accounts and named currency balances across USD, EUR, GBP, AED, and SGD via one API.',
+        text: 'Issue per-user global accounts and named currency balances across USD, EUR, GBP, AED, and SGD via one API.',
         icon: 'layers',
       },
       {
@@ -182,7 +182,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Treasury & wealth apps',
-        text: 'Collect cross-border invoices into isolated virtual accounts and convert at locked wholesale rates.',
+        text: 'Collect cross-border invoices into isolated global accounts and convert at locked wholesale rates.',
       },
       {
         title: 'B2B payment platforms',
@@ -235,7 +235,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Global Account',
-        text: 'Issue dedicated multi-currency virtual accounts for buyer reconciliation across USD, AED, EUR, GBP, and SGD.',
+        text: 'Issue dedicated multi-currency global accounts for buyer reconciliation across USD, AED, EUR, GBP, and SGD.',
         to: '/solutions/virtual-account',
       },
       {
@@ -337,8 +337,8 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         num: '04',
-        title: 'Dedicated Virtual Accounts',
-        text: 'Issue isolated virtual accounts per merchant or currency for deterministic inward reconciliation.',
+        title: 'Dedicated Global Accounts',
+        text: 'Issue isolated global accounts per merchant or currency for deterministic inward reconciliation.',
         icon: 'landmark',
       },
       {
@@ -411,7 +411,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Global Account',
-        text: 'Spin up segregated virtual accounts in USD, EUR, GBP, AED, and SGD per sub-merchant.',
+        text: 'Spin up segregated global accounts in USD, EUR, GBP, AED, and SGD per sub-merchant.',
         to: '/solutions/virtual-account',
       },
       {
