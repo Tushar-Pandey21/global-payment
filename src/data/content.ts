@@ -19,7 +19,7 @@ export const CONTACT = {
   ],
 };
 
-export const CERTIFICATIONS = ['RBI', 'FIU-IND', 'PCI DSS', 'IAMAI', 'GIFT City IFSC'];
+export const CERTIFICATIONS = ['RBI compliance', 'FIU-IND', 'PCI DSS', 'IAMAI', 'GIFT City IFSC'];
 
 export const LICENSED_PARTNERS = [
   'Aster Bank',
