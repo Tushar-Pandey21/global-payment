@@ -1,57 +1,39 @@
-export type Region = "Asia" | "Middle East" | "Africa" | "Europe" | "Americas";
-
-export const regions: Region[] = [
-  "Asia",
-  "Middle East",
-  "Africa",
-  "Europe",
-  "Americas",
-];
-
-export interface RegionPricing {
-  /** Transfer fee in % when sending from India. */
-  sendFee: number;
-  /** Transfer fee in % when receiving into India. */
-  receiveFee: number;
-  /** FX margin over mid-market, in %. */
-  margin: number;
-  /** Maximum per transfer, display string. */
-  limit: string;
-}
-
-/** Placeholder pricing per region. Replace with real pricing. */
-export const regionPricing: Record<Region, RegionPricing> = {
-  Asia: { sendFee: 0.45, receiveFee: 0.3, margin: 0.3, limit: "$250,000" },
-  "Middle East": {
-    sendFee: 0.4,
-    receiveFee: 0.25,
-    margin: 0.25,
-    limit: "$500,000",
-  },
-  Africa: { sendFee: 0.75, receiveFee: 0.5, margin: 0.6, limit: "$100,000" },
-  Europe: { sendFee: 0.4, receiveFee: 0.25, margin: 0.25, limit: "$500,000" },
-  Americas: { sendFee: 0.45, receiveFee: 0.3, margin: 0.35, limit: "$500,000" },
-};
+export type Region = 'Asia' | 'Middle East' | 'Africa' | 'Europe' | 'Americas';
 
 export interface Country {
   slug: string;
   name: string;
-  /** ISO 3166 code used for the flag file in /public/flags. */
+  the: string;
   flag: string;
   region: Region;
-  /** ISO 4217 currency code. */
   currency: string;
   currencyName: string;
-  /** Local payout rail. */
   rail: string;
   settlement: string;
-  /** What a recipient can be paid into. */
   payoutMethod: string;
-  /** Demo rate: units of this currency per 1 USD. */
   perUsd: number;
+  photo: string;
+  caption: string;
 }
 
-const c = (
+export interface RegionPricing {
+  sendFee: number;
+  receiveFee: number;
+  margin: number;
+  limit: string;
+}
+
+export const REGIONS: Region[] = ['Asia', 'Middle East', 'Africa', 'Europe', 'Americas'];
+
+export const REGION_PRICING: Record<Region, RegionPricing> = {
+  Asia: { sendFee: 0.45, receiveFee: 0.3, margin: 0.3, limit: '$250,000' },
+  'Middle East': { sendFee: 0.4, receiveFee: 0.25, margin: 0.25, limit: '$500,000' },
+  Africa: { sendFee: 0.75, receiveFee: 0.5, margin: 0.6, limit: '$100,000' },
+  Europe: { sendFee: 0.4, receiveFee: 0.25, margin: 0.25, limit: '$500,000' },
+  Americas: { sendFee: 0.45, receiveFee: 0.3, margin: 0.35, limit: '$500,000' },
+};
+
+function c(
   currency: string,
   flag: string,
   name: string,
@@ -61,352 +43,138 @@ const c = (
   payoutMethod: string,
   perUsd: number,
   currencyName: string,
-): Country => ({
-  slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-  name,
-  flag,
-  region,
-  currency,
-  currencyName,
-  rail,
-  settlement,
-  payoutMethod,
-  perUsd,
-});
+  photo: string,
+  caption: string,
+  the = name
+): Country {
+  return {
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    name,
+    the,
+    flag,
+    region,
+    currency,
+    currencyName,
+    rail,
+    settlement,
+    payoutMethod,
+    perUsd,
+    photo,
+    caption,
+  };
+}
 
-/** Supported corridors. Rates are demo values until the live rate API is connected. */
-export const countries: Country[] = [
-  c(
-    "SGD",
-    "sg",
-    "Singapore",
-    "Asia",
-    "FAST",
-    "Under 2 hours",
-    "Bank account",
-    1.34,
-    "Singapore dollar",
-  ),
-  c(
-    "HKD",
-    "hk",
-    "Hong Kong",
-    "Asia",
-    "FPS",
-    "Same day",
-    "Bank account or FPS ID",
-    7.8,
-    "Hong Kong dollar",
-  ),
-  c(
-    "JPY",
-    "jp",
-    "Japan",
-    "Asia",
-    "Zengin",
-    "Next business day",
-    "Bank account",
-    151.3,
-    "Japanese yen",
-  ),
-  c(
-    "PHP",
-    "ph",
-    "Philippines",
-    "Asia",
-    "InstaPay",
-    "Under 1 hour",
-    "Bank account",
-    57.2,
-    "Philippine peso",
-  ),
-  c(
-    "VND",
-    "vn",
-    "Vietnam",
-    "Asia",
-    "Napas 247",
-    "Same day",
-    "Bank account",
-    25300,
-    "Vietnamese dong",
-  ),
-  c(
-    "IDR",
-    "id",
-    "Indonesia",
-    "Asia",
-    "BI-FAST",
-    "Same day",
-    "Bank account or e-wallet",
-    15700,
-    "Indonesian rupiah",
-  ),
-  c(
-    "AED",
-    "ae",
-    "United Arab Emirates",
-    "Middle East",
-    "UAEFTS",
-    "Under 2 hours",
-    "Bank account (IBAN)",
-    3.6725,
-    "UAE dirham",
-  ),
-  c(
-    "SAR",
-    "sa",
-    "Saudi Arabia",
-    "Middle East",
-    "SARIE",
-    "Same day",
-    "Bank account (IBAN)",
-    3.75,
-    "Saudi riyal",
-  ),
-  c(
-    "QAR",
-    "qa",
-    "Qatar",
-    "Middle East",
-    "QPS",
-    "Same day",
-    "Bank account (IBAN)",
-    3.64,
-    "Qatari riyal",
-  ),
-  c(
-    "OMR",
-    "om",
-    "Oman",
-    "Middle East",
-    "ACH Oman",
-    "Same day",
-    "Bank account",
-    0.385,
-    "Omani rial",
-  ),
-  c(
-    "BHD",
-    "bh",
-    "Bahrain",
-    "Middle East",
-    "Fawri+",
-    "Under 2 hours",
-    "Bank account (IBAN)",
-    0.376,
-    "Bahraini dinar",
-  ),
-  c(
-    "KWD",
-    "kw",
-    "Kuwait",
-    "Middle East",
-    "KASSIP",
-    "Same day",
-    "Bank account (IBAN)",
-    0.307,
-    "Kuwaiti dinar",
-  ),
-  c(
-    "KES",
-    "ke",
-    "Kenya",
-    "Africa",
-    "M-Pesa and PesaLink",
-    "Instant",
-    "Bank account or M-Pesa",
-    129.4,
-    "Kenyan shilling",
-  ),
-  c(
-    "NGN",
-    "ng",
-    "Nigeria",
-    "Africa",
-    "NIP",
-    "Same day",
-    "Bank account",
-    1550,
-    "Nigerian naira",
-  ),
-  c(
-    "ZAR",
-    "za",
-    "South Africa",
-    "Africa",
-    "RTC",
-    "Same day",
-    "Bank account",
-    18.2,
-    "South African rand",
-  ),
-  c(
-    "GHS",
-    "gh",
-    "Ghana",
-    "Africa",
-    "GhIPSS and mobile money",
-    "Same day",
-    "Bank account or mobile money",
-    15.4,
-    "Ghanaian cedi",
-  ),
-  c(
-    "UGX",
-    "ug",
-    "Uganda",
-    "Africa",
-    "Mobile money",
-    "Under 1 hour",
-    "Mobile money or bank account",
-    3700,
-    "Ugandan shilling",
-  ),
-  c(
-    "TZS",
-    "tz",
-    "Tanzania",
-    "Africa",
-    "TIPS and mobile money",
-    "Same day",
-    "Mobile money or bank account",
-    2650,
-    "Tanzanian shilling",
-  ),
-  c(
-    "EUR",
-    "eu",
-    "Eurozone",
-    "Europe",
-    "SEPA Instant",
-    "Within 4 hours",
-    "IBAN",
-    0.92,
-    "Euro",
-  ),
-  c(
-    "GBP",
-    "gb",
-    "United Kingdom",
-    "Europe",
-    "Faster Payments",
-    "Under 1 hour",
-    "Sort code and account number",
-    0.79,
-    "Pound sterling",
-  ),
-  c(
-    "CHF",
-    "ch",
-    "Switzerland",
-    "Europe",
-    "SIC",
-    "Next business day",
-    "IBAN",
-    0.88,
-    "Swiss franc",
-  ),
-  c(
-    "PLN",
-    "pl",
-    "Poland",
-    "Europe",
-    "Express Elixir",
-    "Same day",
-    "IBAN",
-    3.98,
-    "Polish zloty",
-  ),
-  c(
-    "SEK",
-    "se",
-    "Sweden",
-    "Europe",
-    "Bankgirot",
-    "Same day",
-    "IBAN",
-    10.6,
-    "Swedish krona",
-  ),
-  c(
-    "NOK",
-    "no",
-    "Norway",
-    "Europe",
-    "NICS",
-    "Same day",
-    "IBAN",
-    10.9,
-    "Norwegian krone",
-  ),
-  c(
-    "USD",
-    "us",
-    "United States",
-    "Americas",
-    "ACH and Fedwire",
-    "Same day",
-    "Routing and account number",
-    1,
-    "US dollar",
-  ),
-  c(
-    "CAD",
-    "ca",
-    "Canada",
-    "Americas",
-    "Interac and EFT",
-    "Same day",
-    "Transit and account number",
-    1.37,
-    "Canadian dollar",
-  ),
-  c(
-    "MXN",
-    "mx",
-    "Mexico",
-    "Americas",
-    "SPEI",
-    "Under 1 hour",
-    "CLABE",
-    19.9,
-    "Mexican peso",
-  ),
-  c(
-    "BRL",
-    "br",
-    "Brazil",
-    "Americas",
-    "PIX",
-    "Under 1 hour",
-    "PIX key or bank account",
-    5.6,
-    "Brazilian real",
-  ),
-  c(
-    "COP",
-    "co",
-    "Colombia",
-    "Americas",
-    "ACH Colombia",
-    "Same day",
-    "Bank account",
-    4050,
-    "Colombian peso",
-  ),
-  c(
-    "CLP",
-    "cl",
-    "Chile",
-    "Americas",
-    "TEF",
-    "Same day",
-    "Bank account",
-    940,
-    "Chilean peso",
-  ),
+export const COUNTRIES: Country[] = [
+  c('SGD', 'sg', 'Singapore', 'Asia', 'FAST', 'Under 2 hours', 'Bank account', 1.34, 'Singapore dollar', '/photos/singapore-1.jpg', 'Marina Bay, Singapore'),
+  c('HKD', 'hk', 'Hong Kong', 'Asia', 'FPS', 'Same day', 'Bank account or FPS ID', 7.8, 'Hong Kong dollar', '/photos/hong-kong-1.jpg', 'Victoria Harbour, Hong Kong'),
+  c('JPY', 'jp', 'Japan', 'Asia', 'Zengin', 'Next business day', 'Bank account', 151.3, 'Japanese yen', '/photos/japan-1.jpg', 'Tokyo skyline'),
+  c('PHP', 'ph', 'Philippines', 'Asia', 'InstaPay', 'Under 1 hour', 'Bank account', 57.2, 'Philippine peso', '/photos/philippines-1.jpg', 'Manila Bay', 'the Philippines'),
+  c('VND', 'vn', 'Vietnam', 'Asia', 'Napas 247', 'Same day', 'Bank account', 25300, 'Vietnamese dong', '/photos/vietnam-1.jpg', 'Ho Chi Minh City'),
+  c('IDR', 'id', 'Indonesia', 'Asia', 'BI-FAST', 'Same day', 'Bank account or e-wallet', 15700, 'Indonesian rupiah', '/photos/indonesia-1.jpg', 'Jakarta skyline'),
+
+  c('AED', 'ae', 'United Arab Emirates', 'Middle East', 'UAEFTS', 'Under 2 hours', 'Bank account (IBAN)', 3.6725, 'UAE dirham', '/photos/uae-1.jpg', 'Abras on Dubai Creek', 'the UAE'),
+  c('SAR', 'sa', 'Saudi Arabia', 'Middle East', 'SARIE', 'Same day', 'Bank account (IBAN)', 3.75, 'Saudi riyal', '/photos/saudi-arabia-1.jpg', 'Riyadh at dusk'),
+  c('QAR', 'qa', 'Qatar', 'Middle East', 'QPS', 'Same day', 'Bank account (IBAN)', 3.64, 'Qatari riyal', '/photos/qatar-1.jpg', 'Dhow harbour, Doha'),
+  c('OMR', 'om', 'Oman', 'Middle East', 'ACH Oman', 'Same day', 'Bank account', 0.385, 'Omani rial', '/photos/oman-1.jpg', 'Muttrah Corniche, Muscat'),
+  c('BHD', 'bh', 'Bahrain', 'Middle East', 'Fawri+', 'Under 2 hours', 'Bank account (IBAN)', 0.376, 'Bahraini dinar', '/photos/bahrain-1.jpg', 'Manama skyline'),
+  c('KWD', 'kw', 'Kuwait', 'Middle East', 'KASSIP', 'Same day', 'Bank account (IBAN)', 0.307, 'Kuwaiti dinar', '/photos/kuwait-1.jpg', 'Kuwait Towers'),
+
+  c('KES', 'ke', 'Kenya', 'Africa', 'M-Pesa and PesaLink', 'Instant', 'Bank account or M-Pesa', 129.4, 'Kenyan shilling', '/photos/kenya-1.jpg', 'Nairobi'),
+  c('NGN', 'ng', 'Nigeria', 'Africa', 'NIP', 'Same day', 'Bank account', 1550, 'Nigerian naira', '/photos/nigeria-1.jpg', 'Lagos'),
+  c('ZAR', 'za', 'South Africa', 'Africa', 'RTC', 'Same day', 'Bank account', 18.2, 'South African rand', '/photos/south-africa-1.jpg', 'Cape Town from above'),
+  c('GHS', 'gh', 'Ghana', 'Africa', 'GhIPSS and mobile money', 'Same day', 'Bank account or mobile money', 15.4, 'Ghanaian cedi', '/photos/ghana-1.jpg', 'Accra, Ghana'),
+  c('UGX', 'ug', 'Uganda', 'Africa', 'Mobile money', 'Under 1 hour', 'Mobile money or bank account', 3700, 'Ugandan shilling', '/photos/uganda-1.jpg', 'Kampala, Uganda'),
+  c('TZS', 'tz', 'Tanzania', 'Africa', 'TIPS and mobile money', 'Same day', 'Mobile money or bank account', 2650, 'Tanzanian shilling', '/photos/tanzania-1.jpg', 'Dar es Salaam harbour'),
+
+  c('EUR', 'eu', 'Eurozone', 'Europe', 'SEPA Instant', 'Within 4 hours', 'IBAN', 0.92, 'Euro', '/photos/eurozone-1.jpg', 'Frankfurt financial district', 'the Eurozone'),
+  c('GBP', 'gb', 'United Kingdom', 'Europe', 'Faster Payments', 'Under 1 hour', 'Sort code and account number', 0.79, 'Pound sterling', '/photos/uk-1.jpg', 'London', 'the UK'),
+  c('CHF', 'ch', 'Switzerland', 'Europe', 'SIC', 'Next business day', 'IBAN', 0.88, 'Swiss franc', '/photos/switzerland-1.jpg', 'Zurich'),
+  c('PLN', 'pl', 'Poland', 'Europe', 'Express Elixir', 'Same day', 'IBAN', 3.98, 'Polish zloty', '/photos/poland-1.jpg', 'Warsaw'),
+  c('SEK', 'se', 'Sweden', 'Europe', 'Bankgirot', 'Same day', 'IBAN', 10.6, 'Swedish krona', '/photos/sweden-1.jpg', 'Stockholm'),
+  c('NOK', 'no', 'Norway', 'Europe', 'NICS', 'Same day', 'IBAN', 10.9, 'Norwegian krone', '/photos/norway-1.jpg', 'Oslo'),
+
+  c('USD', 'us', 'United States', 'Americas', 'ACH and Fedwire', 'Same day', 'Routing and account number', 1, 'US dollar', '/photos/usa-1.jpg', 'New York', 'the US'),
+  c('CAD', 'ca', 'Canada', 'Americas', 'Interac and EFT', 'Same day', 'Transit and account number', 1.37, 'Canadian dollar', '/photos/canada-1.jpg', 'Toronto'),
+  c('MXN', 'mx', 'Mexico', 'Americas', 'SPEI', 'Under 1 hour', 'CLABE', 19.9, 'Mexican peso', '/photos/mexico-1.jpg', 'Mexico City'),
+  c('BRL', 'br', 'Brazil', 'Americas', 'PIX', 'Under 1 hour', 'PIX key or bank account', 5.6, 'Brazilian real', '/photos/brazil-1.jpg', 'São Paulo'),
+  c('COP', 'co', 'Colombia', 'Americas', 'ACH Colombia', 'Same day', 'Bank account', 4050, 'Colombian peso', '/photos/colombia-1.jpg', 'Bogotá'),
+  c('CLP', 'cl', 'Chile', 'Americas', 'TEF', 'Same day', 'Bank account', 940, 'Chilean peso', '/photos/chile-1.jpg', 'Santiago'),
 ];
 
-export const getCountry = (slug: string | undefined) =>
-  countries.find((x) => x.slug === slug);
+export interface CorridorEntity {
+  flag: string;
+  slug: string;
+  name: string;
+  the: string;
+  currency: string;
+  currencyName: string;
+  perUsd: number;
+  settlement: string;
+  rail: string;
+  photo: string;
+  caption: string;
+  country?: Country;
+}
+
+export const INDIA_ENTITY: CorridorEntity = {
+  flag: 'in',
+  slug: 'india',
+  name: 'India',
+  the: 'India',
+  currency: 'INR',
+  currencyName: 'Indian rupee',
+  perUsd: 84.2,
+  settlement: 'Under 2 hours',
+  rail: 'UPI & RTGS',
+  photo: '/photos/india-2.jpg',
+  caption: 'Gateway of India, Mumbai',
+};
+
+export const ALL_CORRIDOR_ENTITIES: CorridorEntity[] = [
+  INDIA_ENTITY,
+  ...COUNTRIES.map((country) => ({
+    flag: country.flag,
+    slug: country.slug,
+    name: country.name,
+    the: country.the,
+    currency: country.currency,
+    currencyName: country.currencyName,
+    perUsd: country.perUsd,
+    settlement: country.settlement,
+    rail: country.rail,
+    photo: country.photo,
+    caption: country.caption,
+    country,
+  })),
+];
+
+export const POPULAR_FLAGS = ['ae', 'qa', 'us', 'gb', 'sg', 'sa', 'ca', 'eu'];
+
+export function getCountryBySlug(slug?: string): Country | undefined {
+  return COUNTRIES.find((country) => country.slug === slug);
+}
+
+export function getCorridorEntity(flagOrSlug?: string | null, fallback = 'in'): CorridorEntity {
+  if (!flagOrSlug) {
+    return ALL_CORRIDOR_ENTITIES.find((e) => e.flag === fallback) ?? INDIA_ENTITY;
+  }
+  const q = flagOrSlug.toLowerCase().trim();
+  const aliases: Record<string, string> = {
+    uae: 'ae',
+    'united-arab-emirates': 'ae',
+    uk: 'gb',
+    'united-kingdom': 'gb',
+    us: 'us',
+    usa: 'us',
+    'united-states': 'us',
+    india: 'in',
+  };
+  const resolved = aliases[q] ?? q;
+  return (
+    ALL_CORRIDOR_ENTITIES.find(
+      (e) => e.flag === resolved || e.slug === resolved || e.name.toLowerCase() === q
+    ) ??
+    ALL_CORRIDOR_ENTITIES.find((e) => e.flag === fallback) ??
+    INDIA_ENTITY
+  );
+}
