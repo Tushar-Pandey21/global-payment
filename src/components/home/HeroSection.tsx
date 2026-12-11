@@ -45,7 +45,9 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.1, 0.9, 0.2, 1] }}
             className="font-heading text-[clamp(44px,6.4vw,88px)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
           >
-            Local Feel, Global Reach
+            The World,
+            <br className="hidden sm:block" />{' '}
+            <span className="text-indigo">Within Your Reach</span>
           </motion.h1>
 
           <motion.p
