@@ -3818,3 +3818,7 @@ html.lenis body {
 .nxv .skip{position:absolute;right:16px;bottom:14px;border:0;border-radius:20px;padding:8px 15px;font:700 12px 'NxSG',system-ui;background:rgba(128,128,140,.35);color:#fff;cursor:pointer}
 .nxv .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;background:linear-gradient(90deg,#9b7bff,#2fd0c8)}
 .nxv .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nxv .tn{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:#0b0b14}
+.nxv .tlab{width:132px;text-align:center;white-space:normal}
+.nxv .tlab b{display:block;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.nxv .tlab span{display:block;font-size:11.5px;font-weight:500;color:#b4b7cf;margin-top:2px}

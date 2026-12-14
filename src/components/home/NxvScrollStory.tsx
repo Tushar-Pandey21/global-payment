@@ -682,6 +682,16 @@ export function NxvScrollStory() {
         s.y = pos[i][1];
       });
     }
+    const TS = [0, 12, 25, 40, 55];
+    const TX = ['Sender starts', 'Funds collected', 'Rate locked, converted', 'Sent on local rail', 'Money arrives'];
+    const tLabs = TS.map((s, i) => el('el tlab', '<b>0:' + (s < 10 ? '0' : '') + s + '</b><span>' + TX[i] + '</span>'));
+    function timeline(t: number, o: number, u: number) {
+      const k = eo(sg(t, 34.5, 35.1)) * o;
+      tLabs.forEach((l, j) => {
+        const lit = u >= at[j] - 0.02 && u > 0;
+        put(l, STOPS[j].x, P ? STOPS[j].y + 34 : 348, k * (lit ? 1 : 0.5));
+      });
+    }
     function oneRoute(t: number) {
       const o = eo(sg(t, 33.7, 34.2)) * (1 - sg(t, 38.2, 38.55));
       const u = sg(t, 35, 36.9);
@@ -703,6 +713,7 @@ export function NxvScrollStory() {
         s.e.style.boxShadow = lit ? '0 0 22px rgba(190,200,255,.6)' : 'none';
         put(s.e, s.x, s.y + (1 - k) * 14, o * k, i === 4 ? 1 + 0.08 * Math.sin(sg(t, 36.9, 37.4) * Math.PI) : 1);
       });
+      timeline(t, o, u);
     }
 
     /* ---------- 10. so you can ---------- */
