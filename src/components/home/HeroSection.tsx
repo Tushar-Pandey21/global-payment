@@ -24,7 +24,7 @@ const HERO_PILLARS = [
 
 export function HeroSection() {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden bg-white pt-12 pb-12 sm:pt-16 sm:pb-16">
+    <section className="relative flex min-h-[calc(100svh-6rem)] flex-col justify-center overflow-hidden bg-white pt-12 pb-12 sm:pt-16 sm:pb-16">
       {/* NixaFin Ambient Mesh + Fin.com Interactive Hash Pattern */}
       <div aria-hidden="true" className="hero-mesh">
         <div className="hero-mesh__blob hero-mesh__blob--cyan" />
@@ -45,8 +45,7 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.1, 0.9, 0.2, 1] }}
             className="font-heading text-[clamp(44px,6.4vw,88px)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
           >
-            Send money across borders,
-            <br className="hidden sm:block" /> with confidence.
+            Local Feel, Global Reach
           </motion.h1>
 
           <motion.p
