@@ -318,7 +318,7 @@ export function CorridorCalculatorSection({
                 <span>You send</span>
                 <Pencil aria-hidden="true" className="size-3 text-muted-ink/75" />
               </label>
-              <div className="flex items-baseline gap-2 border-b border-dashed border-indigo/25 pb-2 transition-colors focus-within:border-indigo">
+              <div className="flex items-baseline gap-2 pb-2">
                 <span className="font-heading text-[24px] font-semibold text-muted-ink">
                   {from.currency === 'INR'
                     ? '₹'
