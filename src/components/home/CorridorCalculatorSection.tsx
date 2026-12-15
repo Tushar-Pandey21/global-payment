@@ -273,10 +273,10 @@ export function CorridorCalculatorSection({
           </div>
         </div>
 
-        {/* Live Quote Converter Strip (directly below the circle corridor stage) */}
-        <div className="w-full rounded-[24px] border border-line/80 bg-white/90 px-5 py-5 text-left shadow-[0_24px_60px_-42px_rgba(21,20,43,0.18)] backdrop-blur-md sm:px-8 sm:py-6">
+        {/* Live Quote Converter Strip (directly below the circle corridor stage, open layout) */}
+        <div className="w-full pt-2 text-left">
           {/* Quick Target Pills */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line/70 pb-4">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1.5 text-[12.5px] font-semibold text-muted-ink">Send to</span>
               {QUICK_TARGETS.filter((code) => code !== from.flag).map((code) => {
