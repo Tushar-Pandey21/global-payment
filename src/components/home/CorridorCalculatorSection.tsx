@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowLeftRight, Clock, Lock, Receipt } from 'lucide-react';
+import { ArrowLeftRight, Pencil } from 'lucide-react';
 import {
   ALL_CORRIDOR_ENTITIES,
   POPULAR_FLAGS,
@@ -10,7 +10,6 @@ import {
   calculateQuote,
   formatCurrency,
   formatEditableAmount,
-  formatRate,
   parseAmount,
 } from '../../lib/fx';
 import { FlagIcon } from '../ui/FlagIcon';
@@ -274,10 +273,10 @@ export function CorridorCalculatorSection({
           </div>
         </div>
 
-        {/* Live Quote Converter Card (directly below the circle corridor stage) */}
-        <div className="w-full rounded-[24px] border border-line bg-white/95 text-left shadow-[0_36px_80px_-42px_rgba(21,20,43,0.34)] backdrop-blur-md">
+        {/* Live Quote Converter Strip (directly below the circle corridor stage) */}
+        <div className="w-full rounded-[24px] border border-line/80 bg-white/90 px-5 py-5 text-left shadow-[0_24px_60px_-42px_rgba(21,20,43,0.18)] backdrop-blur-md sm:px-8 sm:py-6">
           {/* Quick Target Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line/70 pb-4">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1.5 text-[12.5px] font-semibold text-muted-ink">Send to</span>
               {QUICK_TARGETS.filter((code) => code !== from.flag).map((code) => {
@@ -291,10 +290,10 @@ export function CorridorCalculatorSection({
                       setToCode(code);
                       setHoveredTo(null);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12.5px] font-semibold transition-all ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] font-semibold transition-all ${
                       active
-                        ? 'border-indigo bg-indigo-tint text-indigo-dark shadow-xs'
-                        : 'border-transparent bg-lavender/70 text-ink-soft hover:border-line hover:bg-white'
+                        ? 'border-indigo bg-white text-indigo-dark ring-2 ring-indigo/15'
+                        : 'border-transparent bg-lavender/75 text-ink hover:border-line hover:bg-white'
                     }`}
                   >
                     <FlagIcon code={target.flag} className="w-4 rounded-full" />
@@ -308,92 +307,66 @@ export function CorridorCalculatorSection({
             </span>
           </div>
 
-          {/* 3-Column Quote Strip */}
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_320px_1fr]">
+          {/* Clean 2-Column Quote Strip */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-end md:gap-12">
             {/* Left: You Send */}
-            <div className="flex flex-col justify-center gap-2 px-5 py-5 sm:px-7">
-              <span className="text-[12.5px] font-semibold text-muted-ink">You send</span>
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="flex min-w-0 flex-1 items-baseline gap-1.5">
-                  <span className="font-heading text-[24px] font-semibold text-muted-ink">
-                    {from.currency === 'INR'
-                      ? '₹'
-                      : from.currency === 'USD'
-                        ? '$'
-                        : from.currency === 'GBP'
-                          ? '£'
-                          : from.currency === 'EUR'
-                            ? '€'
-                            : ''}
-                  </span>
-                  <input
-                    id="corridor-send-amount"
-                    name="sendAmount"
-                    size={1}
-                    inputMode="decimal"
-                    aria-label="Send amount"
-                    value={rawAmount}
-                    onChange={(e) =>
-                      setRawAmount(formatEditableAmount(e.target.value, from.currency))
-                    }
-                    className="w-full min-w-0 flex-1 bg-transparent font-heading text-[32px] leading-none font-semibold tracking-[-0.03em] text-ink outline-none sm:text-[38px]"
-                  />
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lavender px-3 py-1.5 text-[13px] font-bold text-ink">
-                  <FlagIcon code={from.flag} className="w-5 rounded-[3px]" />
-                  {from.currency}
+            <div className="flex flex-col gap-2.5">
+              <label
+                htmlFor="corridor-send-amount"
+                className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-muted-ink"
+              >
+                <span>You send</span>
+                <Pencil aria-hidden="true" className="size-3 text-muted-ink/75" />
+              </label>
+              <div className="flex items-baseline gap-2 border-b border-dashed border-indigo/25 pb-2 transition-colors focus-within:border-indigo">
+                <span className="font-heading text-[24px] font-semibold text-muted-ink">
+                  {from.currency === 'INR'
+                    ? '₹'
+                    : from.currency === 'USD'
+                      ? '$'
+                      : from.currency === 'GBP'
+                        ? '£'
+                        : from.currency === 'EUR'
+                          ? '€'
+                          : from.currency}
+                </span>
+                <input
+                  id="corridor-send-amount"
+                  name="sendAmount"
+                  size={1}
+                  inputMode="decimal"
+                  aria-label="Send amount"
+                  value={rawAmount}
+                  onChange={(e) =>
+                    setRawAmount(formatEditableAmount(e.target.value, from.currency))
+                  }
+                  className="w-full min-w-0 flex-1 bg-transparent font-heading text-[34px] leading-none font-bold tracking-[-0.03em] text-ink outline-none sm:text-[42px]"
+                />
+              </div>
+              <div className="flex items-center gap-2 text-[12.5px] text-muted-ink">
+                <FlagIcon code={from.flag} className="w-4.5 shrink-0 rounded-full" />
+                <span>
+                  <strong className="font-semibold text-ink">{from.name}</strong> · From your bank
+                  account
                 </span>
               </div>
-              <span className="text-[12.5px] text-muted-ink">
-                {from.name} · From your bank account
-              </span>
-            </div>
-
-            {/* Center: Fee / Rate / Arrival */}
-            <div className="flex flex-col justify-center gap-3 border-y border-line bg-lavender/75 px-5 py-5 md:border-x md:border-y-0">
-              <div className="relative h-3">
-                <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 border-t-2 border-dashed border-indigo/30" />
-                <span className="absolute top-1/2 left-0 size-2 -translate-y-1/2 rounded-full bg-indigo" />
-                <span className="absolute top-1/2 right-0 size-2 -translate-y-1/2 rounded-full bg-purple" />
-                <span className="animate-travel absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-indigo shadow-[0_0_0_5px_rgba(88,80,250,0.18)]" />
-              </div>
-              <dl className="flex flex-col gap-1.5 text-[12.5px]">
-                <div className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5">
-                  <dt className="inline-flex items-center gap-1.5 text-muted-ink">
-                    <Receipt className="size-3.5 text-indigo" /> Our fee
-                  </dt>
-                  <dd className="font-mono font-semibold text-ink tabular-nums">
-                    {formatCurrency(quote.fee, from.currency)}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5">
-                  <dt className="inline-flex items-center gap-1.5 text-muted-ink">
-                    <Lock className="size-3.5 text-indigo" /> Rate, held 30 min
-                  </dt>
-                  <dd className="font-mono font-semibold text-ink tabular-nums">
-                    {formatRate(quote.rate)}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-white px-3 py-1.5">
-                  <dt className="inline-flex items-center gap-1.5 text-muted-ink">
-                    <Clock className="size-3.5 text-indigo" /> Arrives
-                  </dt>
-                  <dd className="font-semibold text-emerald-700">{to.settlement}</dd>
-                </div>
-              </dl>
             </div>
 
             {/* Right: They Receive */}
-            <div className="flex flex-col justify-center gap-2 px-5 py-5 sm:px-7 md:items-end md:text-right">
-              <span className="text-[12.5px] font-semibold text-muted-ink">They receive</span>
-              <div className="whitespace-nowrap font-heading text-[clamp(26px,2.6vw,38px)] leading-none font-semibold tracking-[-0.035em] text-indigo-dark tabular-nums">
-                {formatCurrency(quote.receive, to.currency)}
+            <div className="flex flex-col gap-2.5 md:items-end md:text-right">
+              <span className="text-[12.5px] font-medium text-muted-ink">They receive</span>
+              <div className="flex items-baseline gap-2.5 whitespace-nowrap pb-2">
+                <span className="font-heading text-[18px] font-semibold text-muted-ink">
+                  {to.currency}
+                </span>
+                <span className="bg-gradient-to-r from-[#5850FA] to-[#8F3CF6] bg-clip-text font-heading text-[34px] leading-none font-bold tracking-[-0.035em] text-transparent tabular-nums sm:text-[42px]">
+                  {formatCurrency(quote.receive, to.currency).replace(to.currency, '').trim()}
+                </span>
               </div>
               <div className="flex items-center gap-2 text-[12.5px] text-muted-ink">
-                <FlagIcon code={to.flag} className="w-5 shrink-0 rounded-[3px]" />
+                <FlagIcon code={to.flag} className="w-4.5 shrink-0 rounded-full" />
                 <span>
-                  <strong className="font-semibold text-ink">{to.name}</strong> · Paid via{' '}
-                  {to.rail}
+                  <strong className="font-semibold text-ink">{to.name}</strong> · Paid via {to.rail}
                 </span>
               </div>
             </div>
