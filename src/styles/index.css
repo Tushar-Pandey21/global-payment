@@ -3936,21 +3936,21 @@ html.lenis body {
 .nx-flex .lg span{font-size:12px;font-weight:500;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--mute);backdrop-filter:blur(6px)}
 /* F */
 .nx-flex .F{background:#fff}
-.nx-flex .hr{position:absolute;right:0;top:0;bottom:0;width:62%;z-index:0;background:linear-gradient(180deg,rgba(125,110,255,.55),rgba(190,170,255,.25) 60%,rgba(230,224,255,.25));clip-path:polygon(40% 0,100% 0,100% 100%,0 100%)}
-.nx-flex .hr:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(91,75,245,.55) 0 1px,transparent 1px 6px);-webkit-mask:linear-gradient(200deg,#000 0,transparent 45%);mask:linear-gradient(200deg,#000 0,transparent 45%)}
-.nx-flex .hl{position:absolute;left:0;bottom:0;width:46%;height:76%;z-index:0;background:repeating-linear-gradient(-30deg,rgba(25,195,209,.8) 0 1px,transparent 1px 7px);clip-path:polygon(0 100%,0 30%,100% 100%);-webkit-mask:linear-gradient(35deg,#000 20%,rgba(0,0,0,.15) 80%);mask:linear-gradient(35deg,#000 20%,rgba(0,0,0,.15) 80%)}
-.nx-flex .F h3{max-width:350px}.nx-flex .F .brw{left:38%;right:34px;top:84px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0}
-.nx-flex .dsh{display:grid;grid-template-columns:220px 1fr;height:calc(100% - 38px)}
+.nx-flex .hr{position:absolute;right:0;top:0;bottom:0;width:48%;z-index:0;background:linear-gradient(180deg,rgba(125,110,255,.45),rgba(190,170,255,.2) 60%,rgba(230,224,255,.12));clip-path:polygon(44% 0,100% 0,100% 100%,0 100%)}
+.nx-flex .hr:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(91,75,245,.5) 0 1px,transparent 1px 6px);-webkit-mask:linear-gradient(200deg,#000 0,transparent 45%);mask:linear-gradient(200deg,#000 0,transparent 45%)}
+.nx-flex .hl{position:absolute;left:0;bottom:0;width:44%;height:68%;z-index:0;background:linear-gradient(155deg,rgba(244,114,182,.08),rgba(236,72,153,.35)),repeating-linear-gradient(-30deg,rgba(236,72,153,.45) 0 1px,transparent 1px 6px);clip-path:polygon(0 100%,0 36%,100% 100%);-webkit-mask:linear-gradient(35deg,#000 20%,rgba(0,0,0,.15) 80%);mask:linear-gradient(35deg,#000 20%,rgba(0,0,0,.15) 80%)}
+.nx-flex .F h3{max-width:280px}.nx-flex .F .brw{left:34%;right:86px;top:32px;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0}
+.nx-flex .dsh{display:grid;grid-template-columns:185px 1fr;height:calc(100% - 38px)}
 .nx-flex .sb{padding:20px 18px;border-right:1px solid #eef1f5}
 .nx-flex .mn{padding:24px 18px 24px 24px}
 .nx-flex .mn h4{font-size:17px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
 .nx-flex table{width:100%;border-collapse:collapse;font-size:12px}
 .nx-flex th{text-align:left;font-weight:500;color:var(--ink);padding:10px 8px;border-bottom:1px solid #e9edf3;font-size:11px}
-.nx-flex td{padding:0 8px;height:40px;border-bottom:1px solid #f0f2f6;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nx-flex td{padding:0 8px;height:36px;border-bottom:1px solid #f0f2f6;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nx-flex td:first-child{color:var(--ink);font-weight:500}
 .nx-flex tbody tr{cursor:pointer;transition:background .35s}.nx-flex tbody tr.on{background:#f4f5fb}.nx-flex tbody tr.on td{color:var(--ink)}
 .nx-flex .av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:9px;vertical-align:middle;color:#fff;font-size:10.5px;font-weight:600}
-.nx-flex .rc{position:absolute;z-index:4;left:44px;top:180px;width:346px;padding:24px 26px;border-radius:12px;box-shadow:0 30px 60px -24px rgba(40,30,120,.4),0 2px 6px rgba(18,42,66,.06)}
+.nx-flex .rc{position:absolute;z-index:4;left:20%;top:118px;width:316px;padding:22px 24px;border-radius:12px;box-shadow:0 30px 60px -24px rgba(40,30,120,.4),0 2px 6px rgba(18,42,66,.06)}
 .nx-flex .rc .hd{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .nx-flex .rc .hd i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
 .nx-flex .rc p{font-size:12.5px;margin:16px 0 4px;line-height:1.5}.nx-flex .rc p b{display:block;font-size:13px}
