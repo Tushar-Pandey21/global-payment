@@ -3986,5 +3986,32 @@ html.lenis body {
 .nx-flex .db ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}.nx-flex .db li{display:flex;gap:10px}.nx-flex .db li:before{content:"✓";color:var(--pur);font-weight:600}
 .nx-flex .close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:9px;background:var(--lav);color:var(--pur);font-size:20px;cursor:pointer}
 @media(max-width:1000px){.nx-flex .grid{grid-template-columns:1fr}.nx-flex .card.w2,.nx-flex .card.w3{grid-column:auto}.nx-flex .card.w2{height:600px}.nx-flex .card.w3{height:640px}.nx-flex .brw{left:220px}.nx-flex .F .brw{left:12%;top:300px}.nx-flex .rc{top:120px;left:20px}.nx-flex .dsh{grid-template-columns:1fr}.nx-flex .sb{display:none}}
-@media(max-width:600px){.nx-flex .card h3{font-size:23px;padding-right:80px}.nx-flex .phone{left:12px;transform:scale(.88);transform-origin:left bottom}.nx-flex .brw{left:180px}.nx-flex .fm{padding-left:18px}.nx-flex .sec{padding-top:64px}}
+@media(max-width:767px){
+  .nx-flex .sec{padding:32px 12px}
+  .nx-flex .card,.nx-flex .card.A,.nx-flex .card.B,.nx-flex .card.w2,.nx-flex .card.w3{height:auto;min-height:0;padding-bottom:20px}
+  .nx-flex .card.E{height:460px;padding-bottom:0}
+  .nx-flex .card h3{font-size:21px;padding:22px 68px 0 18px;max-width:none}
+  .nx-flex .xp{top:16px;right:16px;width:40px;height:40px;border-radius:12px}
+  .nx-flex .phone{position:relative;left:auto;bottom:auto;margin:18px auto 0;width:210px;height:360px;transform:none}
+  .nx-flex .brw,.nx-flex .F .brw{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:16px 14px 0;border-radius:12px;border:1px solid var(--line)}
+  .nx-flex .bar{border-radius:12px 12px 0 0;padding:0 10px}
+  .nx-flex .url{width:auto;max-width:none;flex:1;margin-left:8px;padding:4px 10px;font-size:11px}
+  .nx-flex .bd2{grid-template-columns:1fr}
+  .nx-flex .fm{padding:16px}
+  .nx-flex .sm{min-height:auto;border-left:0;border-top:1px solid #eef1f5;padding:16px}
+  .nx-flex .B .q,.nx-flex .B .r,.nx-flex .C .fm2,.nx-flex .C .an,.nx-flex .rem,.nx-flex .rc{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin:16px 14px 0}
+  .nx-flex .B .q{padding:16px}
+  .nx-flex .B .r{padding:16px 16px 12px}
+  .nx-flex .C .fm2{padding:14px 14px 4px}
+  .nx-flex .C .an{padding:14px 16px 10px}
+  .nx-flex .rem{margin:16px 14px 0}
+  .nx-flex .two2 b{font-size:15px}
+  .nx-flex .lg{left:14px;right:14px;bottom:16px;gap:6px}
+  .nx-flex .lg span{font-size:11px;padding:5px 9px}
+  .nx-flex .rc{padding:18px}
+  .nx-flex .dsh{height:auto}
+  .nx-flex .mn{padding:14px;overflow-x:auto}
+  .nx-flex .db{padding:24px 20px}
+  .nx-flex .db h3{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){.nx-flex *{animation:none!important;transition:none!important}.nx-flex .rv{opacity:1;transform:none}.nx-flex .ch i{transform:none}.nx-flex .tag{opacity:1}.nx-flex .pb i{transform:none}}
