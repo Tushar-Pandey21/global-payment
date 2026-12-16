@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowLeftRight, Pencil } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, Pencil } from 'lucide-react';
 import {
   ALL_CORRIDOR_ENTITIES,
   POPULAR_FLAGS,
@@ -91,23 +91,33 @@ export function CorridorCalculatorSection({
           <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
             <label className="flex flex-col gap-1.5">
               <span className="text-[13px] font-bold text-ink-soft">Send from</span>
-              <select
-                id="corridor-send-from"
-                name="sendFrom"
-                value={from.flag}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val === toCode) setToCode(from.flag);
-                  setFromCode(val);
-                }}
-                className="h-14 rounded-2xl border border-field bg-white px-4 font-heading text-[16px] font-semibold text-ink outline-none transition-colors focus:border-indigo"
-              >
-                {ALL_CORRIDOR_ENTITIES.map((entity) => (
-                  <option key={entity.flag} value={entity.flag}>
-                    {entity.name} ({entity.currency})
-                  </option>
-                ))}
-              </select>
+              <div className="relative flex h-14 items-center rounded-2xl border border-field bg-white transition-colors focus-within:border-indigo">
+                <FlagIcon
+                  code={from.flag}
+                  className="pointer-events-none absolute left-4 w-5 rounded-[3px]"
+                />
+                <select
+                  id="corridor-send-from"
+                  name="sendFrom"
+                  value={from.flag}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === toCode) setToCode(from.flag);
+                    setFromCode(val);
+                  }}
+                  className="h-full w-full appearance-none rounded-2xl bg-transparent pr-10 pl-12 font-heading text-[16px] font-semibold text-ink outline-none"
+                >
+                  {ALL_CORRIDOR_ENTITIES.map((entity) => (
+                    <option key={entity.flag} value={entity.flag}>
+                      {entity.name} ({entity.currency})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 size-4 text-muted-ink"
+                />
+              </div>
             </label>
 
             <button
@@ -121,23 +131,33 @@ export function CorridorCalculatorSection({
 
             <label className="flex flex-col gap-1.5">
               <span className="text-[13px] font-bold text-ink-soft">Send to</span>
-              <select
-                id="corridor-send-to"
-                name="sendTo"
-                value={toCode}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val === from.flag) setFromCode(toCode);
-                  setToCode(val);
-                }}
-                className="h-14 rounded-2xl border border-field bg-white px-4 font-heading text-[16px] font-semibold text-ink outline-none transition-colors focus:border-indigo"
-              >
-                {ALL_CORRIDOR_ENTITIES.map((entity) => (
-                  <option key={entity.flag} value={entity.flag}>
-                    {entity.name} ({entity.currency})
-                  </option>
-                ))}
-              </select>
+              <div className="relative flex h-14 items-center rounded-2xl border border-field bg-white transition-colors focus-within:border-indigo">
+                <FlagIcon
+                  code={to.flag}
+                  className="pointer-events-none absolute left-4 w-5 rounded-[3px]"
+                />
+                <select
+                  id="corridor-send-to"
+                  name="sendTo"
+                  value={toCode}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === from.flag) setFromCode(toCode);
+                    setToCode(val);
+                  }}
+                  className="h-full w-full appearance-none rounded-2xl bg-transparent pr-10 pl-12 font-heading text-[16px] font-semibold text-ink outline-none"
+                >
+                  {ALL_CORRIDOR_ENTITIES.map((entity) => (
+                    <option key={entity.flag} value={entity.flag}>
+                      {entity.name} ({entity.currency})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 size-4 text-muted-ink"
+                />
+              </div>
             </label>
           </div>
 
