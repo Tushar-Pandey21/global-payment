@@ -1,4 +1,4 @@
-import { NxvScrollStory } from './NxvScrollStory';
+import { FlexibleSolutionsShowcase } from './FlexibleSolutionsShowcase';
 
 const FILM_PILLARS = [
   {
@@ -35,7 +35,7 @@ export function FilmSection() {
         </p>
       </div>
 
-      <NxvScrollStory />
+      <FlexibleSolutionsShowcase />
 
       <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10">
         <ul className="grid grid-cols-1 border-b border-line md:grid-cols-3">
