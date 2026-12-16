@@ -516,7 +516,7 @@ export function FlexibleSolutionsShowcase() {
                   <div className="fi">meera@acmeimports.com</div>
                   <div className="bt">
                     <span style={{ background: '#5b4bf5' }}>Pay with UPI</span>
-                    <span style={{ background: '#000' }}>Card</span>
+                    <span style={{ background: '#eceaff', color: '#5b4bf5' }}>Card</span>
                   </div>
                   <div className="or">or choose a method</div>
                   <div className="ml" id="nx-ml">
