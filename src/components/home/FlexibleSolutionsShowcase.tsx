@@ -46,9 +46,9 @@ const BAR_HEIGHTS = [
 ];
 
 const REMIT_RECIPIENTS: [string, string, string, string, string][] = [
-  ['Papa', 'HDFC Bank ····2231', 'Bank', '#5b4bf5', 'Papa'],
-  ['Didi', 'didi@oksbi', 'UPI', '#19a7b8', 'Didi'],
-  ['Amma', 'SBI ····8890', 'Bank', '#a56bf5', 'Amma'],
+  ['Father', 'HDFC Bank ····2231', 'Bank', '#5b4bf5', 'Father'],
+  ['Mother', 'mother@oksbi', 'UPI', '#19a7b8', 'Mother'],
+  ['Sister', 'SBI ····8890', 'Bank', '#a56bf5', 'Sister'],
 ];
 
 const CURRENCY_RATES: Record<string, [string, number]> = {
@@ -732,7 +732,7 @@ export function FlexibleSolutionsShowcase() {
                     textAnchor="middle"
                     fill="#14112e"
                   >
-                    Papa, India
+                    Father, India
                   </text>
                   <g className="tick2">
                     <circle cx="300" cy="52" r="10" fill="#19c3d1" stroke="#fff" strokeWidth="2" />
