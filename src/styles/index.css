@@ -3829,7 +3829,7 @@ html.lenis body {
 .nx-flex *{box-sizing:border-box}
 .nx-flex:before{content:"";position:absolute;left:0;right:0;top:0;height:680px;background:radial-gradient(circle,rgba(91,75,245,.17) 1.2px,transparent 1.7px) 0 0/36px 36px;-webkit-mask:linear-gradient(120deg,#000,transparent 62%);mask:linear-gradient(120deg,#000,transparent 62%);pointer-events:none}
 .nx-flex button{font-family:inherit}
-.nx-flex .sec{position:relative;z-index:1;max-width:1232px;margin:0 auto;padding:88px 16px 88px}
+.nx-flex .sec{position:relative;z-index:1;max-width:1232px;margin:0 auto;padding:48px 16px}
 .nx-flex .head{margin:0 auto 56px;text-align:center}
 .nx-flex .head h2{font-size:clamp(38px,6.2vw,76px);line-height:1;letter-spacing:-.06em;font-weight:800;max-width:900px;margin:0 auto}
 .nx-flex .head p{margin:24px auto 0;max-width:600px;font-size:19px;line-height:1.65;color:var(--mute)}

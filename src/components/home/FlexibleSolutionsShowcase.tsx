@@ -1,6 +1,4 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { CONTACT } from '../../data/content';
 
 const MODAL_INFO: Record<string, [string, string, string[]]> = {
   a: [
@@ -463,15 +461,7 @@ export function FlexibleSolutionsShowcase() {
 
   return (
     <div ref={rootRef} className="nx-flex">
-      <section className="sec" aria-labelledby="nx-flex-title">
-        <div className="head rv">
-          <h2 id="nx-flex-title">Flexible solutions for every way money moves</h2>
-          <p>
-            Send, collect and pay out across borders with a set of payment tools – designed to work
-            individually or together.
-          </p>
-        </div>
-
+      <div className="sec">
         <div className="grid">
           <article className="card A w2 rv" data-k="a">
             <h3>
@@ -917,27 +907,7 @@ export function FlexibleSolutionsShowcase() {
             </div>
           </article>
         </div>
-
-        <div className="cta">
-          <Link className="b1" to="/contact">
-            Get a quote{' '}
-            <svg viewBox="0 0 24 24">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </Link>
-          <a
-            className="b2"
-            href={CONTACT.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" style={{ stroke: '#5b4bf5' }}>
-              <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" />
-            </svg>
-            Talk to our FX desk
-          </a>
-        </div>
-      </section>
+      </div>
 
       <dialog id="nx-dlg" aria-labelledby="nx-dt">
         <div className="db">
