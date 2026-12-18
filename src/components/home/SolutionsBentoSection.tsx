@@ -74,7 +74,7 @@ const TRANSFER_STEPS = [
   { label: 'Quote locked', detail: '1 INR = 0.04351 AED' },
   { label: 'Funds received', detail: 'INR 1,00,000' },
   { label: 'Converted', detail: 'AED 4,332.42' },
-  { label: 'Paid out via UAEFTS', detail: 'Recipient credited' },
+  { label: 'Paid by bank transfer', detail: 'Recipient credited' },
 ];
 
 function TransferTrackerVisual() {

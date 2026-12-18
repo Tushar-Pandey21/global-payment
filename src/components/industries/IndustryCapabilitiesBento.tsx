@@ -175,7 +175,7 @@ function FintechPayinPayoutBridge() {
         <div className="mb-3 flex items-center justify-between text-[11px]">
           <span className="font-mono font-bold text-indigo-dark">TWO-WAY LOCAL RAILS</span>
           <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-            30+ countries
+            10 live currencies + INR
           </span>
         </div>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
@@ -334,7 +334,7 @@ function FintechNamedSwiftPlaque() {
             {mode === 0 ? 'FINLOOP TECHNOLOGIES INC.' : 'FINLOOP TREASURY CLIENT'}
           </div>
           <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-indigo-dark">
-            <span>FEDWIRE · 021000021</span>
+            <span>SWIFT · Partner Bank</span>
             <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700">
               100% Match
             </span>
@@ -598,7 +598,7 @@ function PayrollCsvBatchCard() {
         <div className="flex items-center justify-between rounded-xl border border-indigo/25 bg-lavender/75 p-3">
           <div>
             <div className="text-[11px] text-muted-ink">Single batch disbursement</div>
-            <div className="font-heading text-[18px] font-bold text-ink">30+ Countries</div>
+            <div className="font-heading text-[18px] font-bold text-ink">10 Live Currencies</div>
           </div>
           <div className="flex -space-x-1">
             {['ph', 'ae', 'de', 'ke'].map((c) => (
@@ -1083,7 +1083,7 @@ function LuxuryGalleryPlaqueCard() {
           </div>
           <div className="mt-1 font-heading text-[13.5px] font-bold text-ink">{house}</div>
           <div className="mt-2 flex items-center justify-between font-mono text-[10px] text-indigo-dark">
-            <span>Direct Wire · Fedwire/SWIFT</span>
+            <span>Direct Wire · SWIFT / Bank</span>
             <span className="text-emerald-700 font-bold">Verified ✓</span>
           </div>
         </div>

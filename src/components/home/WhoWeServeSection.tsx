@@ -432,7 +432,7 @@ function FamiliesVisual({ ms }: { ms: number }) {
         </div>
 
         <div className="flex items-center justify-center gap-1.5 pt-1">
-          {['Direct IBAN', 'GCash', 'bKash', 'UPI'].map((rail) => (
+          {['Direct IBAN', 'SWIFT', 'Bank transfer'].map((rail) => (
             <span
               key={rail}
               className="rounded-full border border-line/80 bg-lavender/50 px-2 py-0.5 text-[9.5px] font-semibold text-ink-soft"

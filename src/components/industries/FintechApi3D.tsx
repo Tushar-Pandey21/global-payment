@@ -275,7 +275,7 @@ export function FintechApi3D() {
               <b>NixaFin</b>
               <span className="nxk-nx-status">ACTIVE</span>
             </div>
-            <small>One API · 30+ countries</small>
+            <small>API on request · 10 currencies + INR</small>
             <em>POST /v1/…</em>
           </div>
 

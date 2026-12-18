@@ -18,21 +18,21 @@ interface CorridorBin {
 
 const BATCH_ROWS: BatchRow[] = [
   { recipient: 'Kite Commerce Pvt Ltd', rail: 'UPI', amount: '₹4,80,000' },
-  { recipient: 'Al Noor Logistics LLC', rail: 'UAEFTS', amount: 'AED 21,666' },
+  { recipient: 'Al Noor Logistics LLC', rail: 'Bank transfer', amount: 'AED 21,666' },
   { recipient: 'Harbor Systems Pte', rail: 'FAST', amount: 'SGD 14,500' },
-  { recipient: 'Apex Cloud Inc', rail: 'Fedwire', amount: '$18,400' },
+  { recipient: 'Apex Cloud Inc', rail: 'SWIFT', amount: '$18,400' },
   { recipient: 'Harbor Systems Pte', rail: 'Bank transfer', amount: 'SGD 145,000' },
-  { recipient: 'Rhein Precision KG', rail: 'SEPA', amount: '€9,340' },
+  { recipient: 'Rhein Precision KG', rail: 'Bank transfer', amount: '€9,340' },
   { recipient: 'Thames Retail Ltd', rail: 'FPS', amount: '£6,900' },
-  { recipient: 'Nordic Trade GmbH', rail: 'SEPA', amount: '€11,250' },
-  { recipient: 'Gulf Supply Co', rail: 'UAEFTS', amount: 'AED 8,200' },
+  { recipient: 'Nordic Trade GmbH', rail: 'Bank transfer', amount: '€11,250' },
+  { recipient: 'Gulf Supply Co', rail: 'Bank transfer', amount: 'AED 8,200' },
 ];
 
 const CORRIDOR_BINS: CorridorBin[] = [
   { code: 'IN', rail: 'UPI & RTGS', amt: '₹3,92,00,000', accent: '#5850fa', dark: '#3830c9', top: 64, centerY: 110 },
-  { code: 'AED', rail: 'UAEFTS', amt: 'AED 4,18,000', accent: '#0b8894', dark: '#075c65', top: 176, centerY: 222 },
+  { code: 'AED', rail: 'Bank transfer', amt: 'AED 4,18,000', accent: '#0b8894', dark: '#075c65', top: 176, centerY: 222 },
   { code: 'SGD', rail: 'FAST', amt: 'SGD 4,80,000', accent: '#7c3aed', dark: '#5222a8', top: 288, centerY: 334 },
-  { code: 'USD', rail: 'Fedwire', amt: '$5,10,000', accent: '#d4880c', dark: '#8e5806', top: 400, centerY: 446 },
+  { code: 'USD', rail: 'SWIFT', amt: '$5,10,000', accent: '#d4880c', dark: '#8e5806', top: 400, centerY: 446 },
 ];
 
 const LOOP_SEC = 10.4;
@@ -223,7 +223,7 @@ export function PspBatchScanner3D() {
       ref={rootRef}
       className="nxb"
       role="img"
-      aria-label="Illustration: a 1,420-line payout batch file is validated and automatically settled across India UPI, UAE UAEFTS, Singapore FAST, and US Fedwire corridors"
+      aria-label="Illustration: a 1,420-line payout batch file is validated and automatically settled across India, UAE, Singapore, and US corridors"
     >
       <div ref={stageRef} className="nxb-stage" aria-hidden="true">
         <div ref={capRef} className="nxb-cap">

@@ -63,8 +63,8 @@ export const SOLUTIONS: Solution[] = [
       rows: [
         { tag: 'INR', label: 'Kite Commerce Pvt Ltd', sub: 'Bank transfer · UTR matched', value: '+₹ 85,00,000' },
         { tag: 'ACH', label: 'Apex Cloud Inc', sub: 'USD collection · Cleared', value: '+$18,400' },
-        { tag: 'SEPA', label: 'Nordic Trade GmbH', sub: 'SEPA · e-FIRA ready', value: '+€11,250' },
-        { tag: 'FPS', label: 'Thames Retail Ltd', sub: 'Faster Payments · Matched', value: '+£6,900' },
+        { tag: 'EUR', label: 'Nordic Trade GmbH', sub: 'Bank transfer · e-FIRA ready', value: '+€11,250' },
+        { tag: 'GBP', label: 'Thames Retail Ltd', sub: 'Bank transfer · Matched', value: '+£6,900' },
       ],
     },
     story: {
@@ -97,7 +97,7 @@ export const SOLUTIONS: Solution[] = [
       {
         num: '02',
         title: 'Local & SWIFT clearing methods',
-        text: 'Supports SWIFT and regional clearing rails including ACH, Fedwire, SEPA, Faster Payments, FAST, and UAEFTS.',
+        text: 'Supports SWIFT and regional clearing rails including SWIFT and local bank transfers.',
       },
       {
         num: '03',

@@ -21,17 +21,17 @@ const LUXURY_ROWS: LuxuryRow[] = [
   {
     code: 'AED',
     client: 'Dubai Flagship Collector',
-    sub: 'UAEFTS · verified KYB clearance',
+    sub: 'Bank transfer · verified KYB clearance',
     amount: '+AED 8,90,000',
-    toastSub: 'AED 8,90,000 · UAEFTS · same-day credit',
+    toastSub: 'AED 8,90,000 · Bank transfer · same-day credit',
     times: ['09:47', '09:47', '09:48'],
   },
   {
     code: 'GBP',
     client: 'Mayfair Private Acquisition',
-    sub: 'Faster Payments · full net landed',
+    sub: 'Bank transfer · full net landed',
     amount: '+£1,85,000',
-    toastSub: '£1,85,000 · Faster Payments · full value',
+    toastSub: '£1,85,000 · Bank transfer · full value',
     times: ['09:52', '09:53', '09:53'],
   },
   {

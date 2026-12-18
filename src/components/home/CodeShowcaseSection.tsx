@@ -94,7 +94,7 @@ curl --request POST \\
     { "step": "Quote locked", "detail": "1 INR = 0.04351 AED" },
     { "step": "Funds received", "detail": "INR 1,00,000" },
     { "step": "Converted", "detail": "AED 4,332.42" },
-    { "step": "Paid out via UAEFTS", "detail": "Recipient credited" }
+    { "step": "Paid by bank transfer", "detail": "Recipient credited" }
   ]
 }`,
   },

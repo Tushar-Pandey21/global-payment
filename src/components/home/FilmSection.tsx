@@ -3,7 +3,7 @@ import { FlexibleSolutionsShowcase } from './FlexibleSolutionsShowcase';
 const FILM_PILLARS = [
   {
     title: 'Different banks',
-    text: 'Pay into your recipient’s bank account in any of the 30 countries we cover.',
+    text: 'Pay into your recipient’s business bank account in any of our 10 live currencies.',
   },
   {
     title: 'Different currencies',

@@ -19,14 +19,14 @@ const SUPPLIER_ROUTES: SupplierRoute[] = [
   {
     code: 'AED',
     party: 'Al Noor Raw Materials LLC',
-    rail: 'UAEFTS',
+    rail: 'Bank transfer',
     landedTime: 'T+0*',
     clearAt: 2.7,
   },
   {
     code: 'EUR',
     party: 'Stuttgart Machinery GmbH',
-    rail: 'SEPA',
+    rail: 'Bank transfer',
     landedTime: '22 min',
     clearAt: 4.0,
   },

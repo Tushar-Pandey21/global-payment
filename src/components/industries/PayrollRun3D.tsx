@@ -12,9 +12,9 @@ const PAYROLL_TEAMS: PayrollTeamRow[] = [
   {
     code: 'PHP',
     team: 'Manila Support Hub (26)',
-    sub: 'InstaPay · under 1 hour',
+    sub: 'Bank transfer · T+0*',
     amount: 'PHP 1,840,000',
-    toastSub: 'PHP 1,840,000 · InstaPay · full net landed',
+    toastSub: 'SGD 45,000 · Bank transfer · T+0*',
   },
   {
     code: 'KES',
@@ -26,16 +26,16 @@ const PAYROLL_TEAMS: PayrollTeamRow[] = [
   {
     code: 'GBP',
     team: 'London Product Desk',
-    sub: 'Faster Payments',
+    sub: 'Bank transfer',
     amount: '£8,400.00',
-    toastSub: '£8,400.00 · Faster Payments · settled',
+    toastSub: '£8,400.00 · Bank transfer · settled',
   },
   {
     code: 'AED',
     team: 'Dubai Commercial Team (8)',
-    sub: 'UAEFTS · same-day',
+    sub: 'Bank transfer · T+0*',
     amount: 'AED 1,68,000',
-    toastSub: 'AED 1,68,000 · UAEFTS · same-day credit',
+    toastSub: 'AED 1,68,000 · Bank transfer · T+0* credit',
   },
 ];
 

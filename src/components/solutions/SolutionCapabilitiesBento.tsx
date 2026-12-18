@@ -269,7 +269,7 @@ function EWalletAutoSweepVisual() {
   const sources = [
     { from: 'Payin · UPI #8841', amt: '+₹2,40,000' },
     { from: 'VA · DE89 Bank transfer', amt: '+€9,500' },
-    { from: 'VA · US Fedwire', amt: '+$14,200' },
+    { from: 'USD Settlement', amt: '+$14,200' },
   ];
   const idx = tick % sources.length;
 
@@ -361,7 +361,7 @@ function PayinCheckoutVisual() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1700);
   const buyers = [
-    { flag: 'us', country: 'US Buyer', rail: 'ACH / Fedwire', paid: '$18,400.00' },
+    { flag: 'us', country: 'US Buyer', rail: 'SWIFT / Bank', paid: '$18,400.00' },
     { flag: 'eu', country: 'EU Buyer', rail: 'Bank transfer', paid: '€9,250.00' },
     { flag: 'gb', country: 'UK Buyer', rail: 'Bank transfer', paid: '£6,400.00' },
     { flag: 'ae', country: 'UAE Buyer', rail: 'Bank transfer', paid: 'AED 38,500' },
@@ -844,7 +844,7 @@ function NamedSwiftArrivalVisual() {
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {[
           { rail: 'SWIFT BIC', id: 'XXXXUS33XXX', desc: 'International wires' },
-          { rail: 'Fedwire / ACH', id: 'Partner Bank', desc: 'Domestic US clearing' },
+          { rail: 'SWIFT / Bank', id: 'Partner Bank', desc: 'Domestic US clearing' },
         ].map((item, i) => (
           <div
             key={item.rail}
@@ -961,7 +961,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
       if (slot === 4) {
         return (
           <RailMatrixVisual
-            title="30+ Payout Rails"
+            title="10+ Live Currencies"
             rails={[
               { name: 'Bank transfer', region: 'UAE', speed: '< 30m' },
               { name: 'FPS', region: 'UK', speed: '< 5m' },
@@ -1006,7 +1006,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
               { name: 'Bank Transfer', region: 'India', speed: 'T+0*' },
               { name: 'Bank transfer', region: 'EU', speed: 'T+0*' },
               { name: 'FPS', region: 'UK', speed: 'T+0*' },
-              { name: 'Fedwire', region: 'USA', speed: 'Same-day' },
+              { name: 'Bank transfer', region: 'USA', speed: 'T+0*' },
             ]}
           />
         );
@@ -1088,7 +1088,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           entries={[
             { tag: 'UETR', label: 'f4c9a120-8b2d-4c11 · SWIFT Copy', value: 'Attached' },
             { tag: 'eFIRA', label: 'Automated export realization advice', value: 'Issued' },
-            { tag: 'FED', label: 'Fedwire IMAD verification log', value: 'Synced' },
+            { tag: 'FED', label: 'SWIFT / Bank verification log', value: 'Synced' },
           ]}
         />
       );

@@ -41,7 +41,7 @@ const BAR_HEIGHTS = [
 ];
 
 const REMIT_RECIPIENTS: [string, string, string, string, string][] = [
-  ['Father', 'HDFC Bank ····2231', 'Bank', '#5b4bf5', 'Father'],
+  ['Father', 'Partner Bank ····2231', 'Bank', '#5b4bf5', 'Father'],
   ['Mother', 'mother@oksbi', 'UPI', '#19a7b8', 'Mother'],
   ['Sister', 'SBI ····8890', 'Bank', '#a56bf5', 'Sister'],
 ];

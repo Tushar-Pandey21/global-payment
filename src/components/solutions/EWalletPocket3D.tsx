@@ -14,7 +14,7 @@ const WALLET_CARDS: WalletCard[] = [
   {
     name: 'AED Gulf Wallet',
     amount: 'AED 9,400',
-    meta: 'UAEFTS ready · Rate locked',
+    meta: 'Bank transfer ready · Rate locked',
     gradient: 'linear-gradient(135deg, #d99320, #a96a08)',
     z: '8px',
     up: '-206px',
@@ -23,7 +23,7 @@ const WALLET_CARDS: WalletCard[] = [
   {
     name: 'GBP Collections Wallet',
     amount: '£6,120.00',
-    meta: 'Faster Payments · Active',
+    meta: 'Bank transfer · Active',
     gradient: 'linear-gradient(135deg, #8b5cf6, #5b2fc4)',
     z: '12px',
     up: '-154px',

@@ -102,7 +102,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         },
         {
           tag: 'RAIL',
-          label: 'UAEFTS Local Disbursement',
+          label: 'Partner Bank Disbursement',
           sub: 'Net credit delivered · Clear settlement',
           value: 'Under 2h',
         },
@@ -158,7 +158,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '05',
         title: 'Named USD SWIFT accounts',
-        text: 'Dedicated SWIFT & Fedwire-reachable USD accounts titled in your legal entity or customer name for wire receipts.',
+        text: 'Dedicated SWIFT-reachable USD accounts titled in your legal entity or customer name for wire receipts.',
         icon: 'landmark',
       },
       {
@@ -240,7 +240,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Named USD SWIFT',
-        text: 'Give enterprise buyers dedicated USD SWIFT and Fedwire details titled in your exact entity name.',
+        text: 'Give enterprise buyers dedicated USD SWIFT details titled in your exact entity name.',
         to: '/solutions/named-usd-swift',
       },
     ],
@@ -269,10 +269,10 @@ export const COMPANY_SECTORS: CompanySector[] = [
       headline: 'Expand your corridors in days, not months.',
       intro:
         'You already process payments. NixaFin gives you the regulated global pay-in and payout infrastructure to reach 10 currencies plus INR — without new banking partners, new licences, or months of integration work.',
-      proofLine: 'Same-day corridor activation · 30+ local rails · Batch API',
+      proofLine: 'Same-day corridor activation · 10 live currencies · Batch API',
       previewTag: 'PSP SETTLEMENT INFRASTRUCTURE',
       previewTitle: 'Multi-Corridor Routing Engine',
-      previewBadge: '30+ active rails',
+      previewBadge: '10 live currencies',
       rows: [
         {
           tag: 'IN',
@@ -283,7 +283,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'AED',
           label: 'GCC Merchant Payout',
-          sub: 'UAEFTS · Sub-2-hour delivery',
+          sub: 'Bank transfer · T+0* cleared',
           value: 'AED 4,18,000',
         },
         {
@@ -295,7 +295,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'USD',
           label: 'Named USD SWIFT Sweep',
-          sub: 'Fedwire & MT103 UETR tracked',
+          sub: 'SWIFT MT103 UETR tracked',
           value: '$5,10,000',
         },
       ],
@@ -453,7 +453,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'PHP',
           label: 'Manila Support Hub (26)',
-          sub: 'InstaPay · Delivered under 1 hour',
+          sub: 'Bank transfer · T+0* cleared',
           value: 'PHP 1,840,000',
         },
         {
@@ -465,13 +465,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'GBP',
           label: 'London Product Desk',
-          sub: 'Faster Payments · Sort code cleared',
+          sub: 'Bank transfer · T+0* cleared',
           value: '£8,400.00',
         },
         {
           tag: 'AED',
           label: 'Dubai Commercial Team (8)',
-          sub: 'UAEFTS · Same-day credit',
+          sub: 'Bank transfer · T+0* cleared',
           value: 'AED 1,68,000',
         },
       ],
@@ -612,13 +612,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'AED',
           label: 'Al Noor Raw Materials LLC',
-          sub: 'UAEFTS · Form A2 generated',
+          sub: 'Bank transfer · Form A2 where required',
           value: 'AED 3,85,000',
         },
         {
           tag: 'EUR',
           label: 'Stuttgart Machinery GmbH',
-          sub: 'SEPA · e-FIRA #EF-9042',
+          sub: 'Bank transfer · e-FIRA supported',
           value: '+€1,12,000',
         },
         {
@@ -642,7 +642,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       label: 'Settlement speed',
       value: '<60 min',
       sub: 'typical clearing across core local trade rails',
-      body: 'Supplier transfers that used to sit in correspondent queues for 2–5 business days arrive over direct local rails like UAEFTS, FAST, and SEPA. Suppliers release shipments sooner and working capital stops sitting in transit.',
+      body: 'Supplier transfers that used to sit in correspondent queues for 2–5 business days arrive over direct local rails via SWIFT and local bank transfer. Suppliers release shipments sooner and working capital stops sitting in transit.',
     },
     capabilitiesHeading: 'Capabilities',
     capabilities: [
@@ -763,7 +763,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         date: 'Chennai · UAE & Singapore Suppliers',
         title: 'Saving 2–3 days per container release with direct local vendor payouts',
         summary:
-          'Paying Gulf suppliers via UAEFTS rather than correspondent wires got shipping bills cleared the same afternoon.',
+          'Paying Gulf suppliers by local bank transfer rather than correspondent wires got shipping bills cleared the same afternoon.',
       },
     ],
   },
