@@ -43,9 +43,9 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.1, 0.9, 0.2, 1] }}
-            className="font-heading text-[clamp(44px,6.4vw,88px)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink"
+            className="max-w-5xl font-heading text-[clamp(28px,5.2vw,74px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-ink"
           >
-            Local Feel, Global Reach
+            Seamless finance, across every border.
           </motion.h1>
 
           <motion.p
