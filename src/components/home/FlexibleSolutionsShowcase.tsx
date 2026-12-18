@@ -458,7 +458,11 @@ export function FlexibleSolutionsShowcase() {
     <div ref={rootRef} className="nx-flex">
       <div className="sec">
         <div className="grid">
-          <article className="card A w3 rv" data-k="a" style={{ minHeight: 370 }}>
+          <article
+            className="card A w3 rv"
+            data-k="a"
+            style={{ height: 'auto', minHeight: 0, paddingBottom: 28 }}
+          >
             <h3 style={{ maxWidth: 'none' }}>
               <span className="ey">COLLECT</span>Collect from overseas buyers by bank transfer
             </h3>
@@ -472,13 +476,37 @@ export function FlexibleSolutionsShowcase() {
               </svg>
             </button>
             <div className="wedge grain" />
-            <div className="brw ui" style={{ left: 26, right: 26, top: 120 }}>
-              <div className="bar" style={{ justifyContent: 'space-between' }}>
+            <div
+              className="brw ui"
+              style={{
+                position: 'relative',
+                left: 'auto',
+                right: 'auto',
+                top: 'auto',
+                bottom: 'auto',
+                margin: '22px 26px 0',
+                borderRadius: 14,
+                border: '1px solid var(--line)',
+              }}
+            >
+              <div className="bar" style={{ justifyContent: 'space-between', borderRadius: '14px 14px 0 0' }}>
                 <div className="flex items-center gap-1.5">
                   <i />
                   <i />
                   <i />
-                  <div className="url">🔒 pay.nixafin.ai</div>
+                  <div
+                    className="url"
+                    style={{
+                      position: 'static',
+                      margin: '0 0 0 10px',
+                      width: 'auto',
+                      height: 'auto',
+                      padding: '4px 12px',
+                      borderRadius: 999,
+                    }}
+                  >
+                    🔒 pay.nixafin.ai
+                  </div>
                 </div>
                 <IllustrativeTag />
               </div>
