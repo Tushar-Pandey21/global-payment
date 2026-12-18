@@ -7,11 +7,11 @@ const FILM_PILLARS = [
   },
   {
     title: 'Different currencies',
-    text: 'Rupee, dollar, euro, pound, dirham and more, at a locked rate.',
+    text: 'USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, plus INR and BTN at one all-in quoted rate.',
   },
   {
     title: 'Different rails',
-    text: 'UPI, SWIFT, local transfers, cards and wallets, on one route.',
+    text: 'SWIFT and bank transfers, on one route.',
   },
 ];
 

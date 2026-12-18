@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Loader2, ShieldCheck } from 'lucide-react';
 import { CONTACT } from '../../data/content';
+import { EXAMPLE_RATES } from '../../data/config';
 import { FlagIcon } from '../ui/FlagIcon';
+import { IllustrativeTag } from '../ui/IllustrativeTag';
 import { NetworkGlobe } from '../ui/NetworkGlobe';
 
 function useInViewport(ref: React.RefObject<HTMLElement | null>, threshold = 0.25) {
@@ -71,9 +73,9 @@ function CurrencyCoinsVisual() {
 }
 
 const TRANSFER_STEPS = [
-  { label: 'Quote locked', detail: '1 INR = 0.04351 AED' },
-  { label: 'Funds received', detail: 'INR 1,00,000' },
-  { label: 'Converted', detail: 'AED 4,332.42' },
+  { label: 'Example rate, not a quote', detail: `1 INR = ${EXAMPLE_RATES.INR_AED} AED` },
+  { label: 'Funds received', detail: 'INR 1,00,00,000' },
+  { label: 'Converted', detail: 'AED 4,39,800' },
   { label: 'Paid by bank transfer', detail: 'Recipient credited' },
 ];
 
@@ -94,13 +96,7 @@ function TransferTrackerVisual() {
             <FlagIcon code="ae" className="w-5 rounded-[3px]" />
             <span>Transfer #4821</span>
           </span>
-          <span
-            className={`rounded-full px-2 py-0.5 text-[11px] font-semibold transition-colors duration-300 ${
-              delivered ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-tint text-indigo-dark'
-            }`}
-          >
-            {delivered ? 'Delivered' : 'In progress'}
-          </span>
+          <IllustrativeTag />
         </div>
 
         <ol className="relative flex flex-col gap-3">
@@ -149,8 +145,8 @@ const RAILS_LIST = [
   { flag: 'gb', name: 'United Kingdom', short: 'GBP', cur: '£ / GBP' },
   { flag: 'us', name: 'United States', short: 'USD', cur: '$ / USD' },
   { flag: 'sg', name: 'Singapore', short: 'SGD', cur: 'S$ / SGD' },
-  { flag: 'ke', name: 'Kenya', short: 'KES', cur: 'KSh / KES' },
-  { flag: 'sa', name: 'Saudi Arabia', short: 'SAR', cur: '﷼ / SAR' },
+  { flag: 'au', name: 'Australia', short: 'AUD', cur: 'A$ / AUD' },
+  { flag: 'hk', name: 'Hong Kong', short: 'HKD', cur: 'HK$ / HKD' },
 ];
 
 function LocalRailsVisual() {

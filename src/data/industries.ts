@@ -98,7 +98,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
           tag: 'FX',
           label: 'POST /v1/quotes/lock',
           sub: 'INR → AED · All-in quoted rate',
-          value: '0.04351',
+          value: '0.04398',
         },
         {
           tag: 'RAIL',

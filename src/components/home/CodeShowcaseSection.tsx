@@ -25,7 +25,7 @@ const SHOWCASE_TABS: TabPayload[] = [
     status: 'API access on request',
     requestCode: `// API access on request — contact sales@nixafin.ai
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/payouts/batch \\
+  --url https://api.nixafin.com/v1/payouts/batch \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -33,14 +33,14 @@ curl --request POST \\
     "source_currency": "INR",
     "quote_id": "qt_98a42f",
     "payouts": [
-      { "recipient": "Al Noor Trading", "rail": "BANK_TRANSFER", "amount_aed": 440000.00 }
+      { "recipient": "Al Noor Trading", "rail": "BANK_TRANSFER", "amount_aed": 439800.00 }
     ]
   }'`,
     responseCode: `{
   "batch_id": "2026-11-14",
   "status": "quoted_and_queued",
   "corridor": "INR -> AED",
-  "quoted_rate": 0.04397,
+  "quoted_rate": 0.04398,
   "fee_inr": 2000.00,
   "rail": "BANK_TRANSFER",
   "settlement": "T+0* on cleared funds",
@@ -57,7 +57,7 @@ curl --request POST \\
     status: 'API access on request',
     requestCode: `// API access on request — contact sales@nixafin.ai
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/quotes/lock \\
+  --url https://api.nixafin.com/v1/quotes/lock \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --header 'Content-Type: application/json' \\
   --data '{
@@ -70,8 +70,8 @@ curl --request POST \\
   "quote_id": "qt_in_ae_4821",
   "send_amount": "INR 1,00,00,000.00",
   "transfer_fee": "Quoted upfront",
-  "quoted_rate": 0.04397,
-  "recipient_receives": "AED 4,39,700.00",
+  "quoted_rate": 0.04398,
+  "recipient_receives": "AED 4,39,800.00",
   "note": "Illustrative quote example only"
 }`,
   },
@@ -84,14 +84,14 @@ curl --request POST \\
     endpoint: '/v1/transfers/4821 (API access on request)',
     status: 'API access on request',
     requestCode: `curl --request GET \\
-  --url https://api.nixafin.ai/v1/transfers/4821 \\
+  --url https://api.nixafin.com/v1/transfers/4821 \\
   --header 'Authorization: Bearer $NIXAFIN_KEY'`,
     responseCode: `{
   "transfer": "#4821",
   "corridor": "India -> UAE",
   "state": "recipient_credited",
   "timeline": [
-    { "step": "Quote locked", "detail": "1 INR = 0.04351 AED" },
+    { "step": "Quote locked", "detail": "1 INR = 0.04398 AED" },
     { "step": "Funds received", "detail": "INR 1,00,000" },
     { "step": "Converted", "detail": "AED 4,332.42" },
     { "step": "Paid by bank transfer", "detail": "Recipient credited" }

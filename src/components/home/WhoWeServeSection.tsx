@@ -185,7 +185,7 @@ function PspVisual({ ms }: { ms: number }) {
         </div>
 
         <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-muted-ink">
-          <span>Auto-Routed via Best Rail</span>
+          <span>Partner Bank Routing</span>
           <span className="font-semibold text-indigo">10 Live Currencies</span>
         </div>
       </div>
@@ -307,7 +307,7 @@ function BrokersVisual({ ms }: { ms: number }) {
 const SUPPLIER_BATCH = [
   { flag: 'vn', label: 'Engineering Team', amount: '$8,450.00 USD' },
   { flag: 'de', label: 'Cloud Infra Supplier', amount: '€3,200.00 EUR' },
-  { flag: 'br', label: 'São Paulo Contractors', amount: 'R$ 14,200 BRL' },
+  { flag: 'au', label: 'Sydney Logistics Pty', amount: 'A$ 160,000 AUD' },
 ];
 
 function BusinessesVisual() {

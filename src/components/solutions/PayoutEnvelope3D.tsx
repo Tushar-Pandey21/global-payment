@@ -34,12 +34,12 @@ const PAYOUT_EVENTS: PayoutEvent[] = [
   },
   {
     rail: 'Bank transfer',
-    amt: 'KES 410,000',
-    name: 'Savanna Freight Ltd',
-    type: 'Mobile wallet',
+    amt: 'AUD 155,000',
+    name: 'Sydney Trade Pty',
+    type: 'Bank account',
     acct: '•••• 1964',
-    place: 'Kenya wallet',
-    kind: 'wallet',
+    place: 'Australia bank',
+    kind: 'bank',
     left: 338,
   },
   {

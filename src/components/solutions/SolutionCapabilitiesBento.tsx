@@ -179,7 +179,7 @@ function GovernanceVisual({
    ========================================================= */
 
 const EWALLET_BALANCES = [
-  { flag: 'us', code: 'USD', name: 'US Dollar Wallet', bal: '$48,250.00', rail: 'ACH & SWIFT' },
+  { flag: 'us', code: 'USD', name: 'US Dollar Wallet', bal: '$48,250.00', rail: 'SWIFT & Bank transfer' },
   { flag: 'eu', code: 'EUR', name: 'Euro Trade Wallet', bal: '€12,840.00', rail: 'Bank transfer' },
   { flag: 'gb', code: 'GBP', name: 'British Pound Wallet', bal: '£6,120.00', rail: 'Bank transfer' },
   { flag: 'ae', code: 'AED', name: 'UAE Dirham Wallet', bal: 'AED 34,900', rail: 'Bank transfer' },
@@ -267,7 +267,7 @@ function EWalletAutoSweepVisual() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1500);
   const sources = [
-    { from: 'Payin · UPI #8841', amt: '+₹2,40,000' },
+    { from: 'Payin · Bank #8841', amt: '+₹2,40,000' },
     { from: 'VA · DE89 Bank transfer', amt: '+€9,500' },
     { from: 'USD Settlement', amt: '+$14,200' },
   ];
@@ -569,8 +569,8 @@ function PayoutMobileWalletsVisual() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1600);
   const wallets = [
-    { flag: 'ke', label: 'Bank transfer Wallet', amt: 'KES 4,25,000' },
-    { flag: 'ph', label: 'Bank transfer', amt: 'PHP 1,84,000' },
+    { flag: 'au', label: 'Australia Bank', amt: 'AUD 1,55,000' },
+    { flag: 'sg', label: 'Singapore Bank', amt: 'SGD 1,35,000' },
     { flag: 'sg', label: 'Bank transfer', amt: 'SGD 14,500' },
   ];
   const active = tick % wallets.length;
@@ -705,7 +705,7 @@ function VirtualIdentifiersVisual() {
   const accounts = [
     { flag: 'us', cur: 'USD', detail: 'Partner Bank · #8821' },
     { flag: 'eu', cur: 'EUR', detail: 'EUR Settlement · Bank transfer IBAN' },
-    { flag: 'gb', cur: 'GBP', detail: 'Sort 04-00-75 · FPS #4401' },
+    { flag: 'gb', cur: 'GBP', detail: 'GBP Settlement · #4401' },
     { flag: 'ae', cur: 'AED', detail: 'AE07 0331 2345 · Bank transfer' },
   ];
   const active = tick % accounts.length;
@@ -839,7 +839,7 @@ function NamedSwiftArrivalVisual() {
     <div ref={ref} aria-hidden="true" className="w-full max-w-[400px] rounded-[22px] border border-line bg-white p-4 shadow-[0_22px_44px_-28px_rgba(21,20,43,0.42)]">
       <div className="mb-3 flex items-center justify-between font-mono text-[10.5px] font-bold text-indigo-dark">
         <span>GLOBAL USD RAIL ROUTING</span>
-        <span className="text-emerald-700">MT103 · Same day</span>
+        <span className="text-emerald-700">MT103 · T+0* cleared</span>
       </div>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {[
@@ -881,7 +881,7 @@ function NamedUsdVaultVisual() {
       <div className="mt-1 text-[12.5px] text-white/85">Registered in your exact legal entity name</div>
       <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-2.5 font-mono text-[10.5px] opacity-85">
         <span>•••• 4821</span>
-        <span>Segregated Custody</span>
+        <span>Entity-Named Account</span>
       </div>
     </div>
   );
@@ -964,7 +964,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
             title="10+ Live Currencies"
             rails={[
               { name: 'Bank transfer', region: 'UAE', speed: '< 30m' },
-              { name: 'FPS', region: 'UK', speed: '< 5m' },
+              { name: 'Bank transfer', region: 'UK', speed: 'T+0*' },
               { name: 'Bank transfer', region: 'SG', speed: '< 2m' },
               { name: 'Bank transfer', region: 'EU', speed: 'Same-day' },
             ]}
@@ -1005,7 +1005,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
             rails={[
               { name: 'Bank Transfer', region: 'India', speed: 'T+0*' },
               { name: 'Bank transfer', region: 'EU', speed: 'T+0*' },
-              { name: 'FPS', region: 'UK', speed: 'T+0*' },
+              { name: 'Bank transfer', region: 'UK', speed: 'T+0*' },
               { name: 'Bank transfer', region: 'USA', speed: 'T+0*' },
             ]}
           />
@@ -1056,8 +1056,8 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           status="201 Active in 1.2s"
           entries={[
             { tag: 'IBAN', label: 'EUR Settlement · Bank transfer', value: 'ACTIVE' },
-            { tag: 'ACH', label: 'US Dollar · Partner Settlement', value: 'ACTIVE' },
-            { tag: 'FPS', label: 'Sort Code 04-00-75 · GBP Clearing', value: 'ACTIVE' },
+            { tag: 'USD', label: 'US Dollar · Partner Settlement', value: 'ACTIVE' },
+            { tag: 'GBP', label: 'British Pound · Partner Settlement', value: 'ACTIVE' },
           ]}
         />
       );

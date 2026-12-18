@@ -14,20 +14,20 @@ interface PayinEvent {
 
 const PAYIN_EVENTS: PayinEvent[] = [
   {
-    rail: 'UPI',
+    rail: 'Bank transfer',
     country: 'India',
-    amt: '₹4,80,000',
+    amt: '₹85,00,000',
     name: 'Kite Commerce Pvt Ltd',
     inv: 'INV-1041',
-    inr: 480000,
+    inr: 8500000,
     color: '#5850fa',
     x: 132,
     railLeft: 73,
   },
   {
-    rail: 'ACH',
+    rail: 'SWIFT',
     country: 'United States',
-    amt: '$18,400',
+    amt: '$1,10,000',
     name: 'Apex Cloud Inc',
     inv: 'INV-1042',
     inr: 1656000,
@@ -47,9 +47,9 @@ const PAYIN_EVENTS: PayinEvent[] = [
     railLeft: 337,
   },
   {
-    rail: 'FPS',
+    rail: 'Bank transfer',
     country: 'United Kingdom',
-    amt: '£6,900',
+    amt: '£82,000',
     name: 'Thames Retail Ltd',
     inv: 'INV-1044',
     inr: 814200,
@@ -254,7 +254,7 @@ export function PayinMachine3D() {
       ref={rootRef}
       className="nxp"
       role="img"
-      aria-label="Illustration: payments from UPI, ACH, Bank transfer and Bank transfer are collected, matched to invoices and written to a payin ledger"
+      aria-label="Illustration: SWIFT and bank transfer payments are collected, matched to invoices and written to a payin ledger"
     >
       <div ref={stageRef} className="nxp-stage" aria-hidden="true">
         <div ref={worldRef} className="nxp-world">
@@ -329,7 +329,7 @@ export function PayinMachine3D() {
               </div>
               <div className="nxp-line">
                 <div>
-                  Apex Cloud Inc<small>ACH</small>
+                  Apex Cloud Inc<small>SWIFT</small>
                 </div>
                 <em>
                   +$18,400<small>✓ Matched · e-FIRA</small>
@@ -337,7 +337,7 @@ export function PayinMachine3D() {
               </div>
               <div className="nxp-line">
                 <div>
-                  Kite Commerce Pvt Ltd<small>UPI</small>
+                  Kite Commerce Pvt Ltd<small>Bank transfer</small>
                 </div>
                 <em>
                   +₹4,80,000<small>✓ UTR matched</small>

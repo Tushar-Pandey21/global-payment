@@ -505,7 +505,7 @@ export function FlexibleSolutionsShowcase() {
                       borderRadius: 999,
                     }}
                   >
-                    🔒 pay.nixafin.ai
+                    🔒 pay.nixafin.com
                   </div>
                 </div>
                 <IllustrativeTag />

@@ -62,7 +62,7 @@ export const SOLUTIONS: Solution[] = [
       total: '₹ 46,18,900',
       rows: [
         { tag: 'INR', label: 'Kite Commerce Pvt Ltd', sub: 'Bank transfer · UTR matched', value: '+₹ 85,00,000' },
-        { tag: 'ACH', label: 'Apex Cloud Inc', sub: 'USD collection · Cleared', value: '+$18,400' },
+        { tag: 'USD', label: 'Apex Cloud Inc', sub: 'USD collection · Cleared', value: '+$1,10,000' },
         { tag: 'EUR', label: 'Nordic Trade GmbH', sub: 'Bank transfer · e-FIRA ready', value: '+€11,250' },
         { tag: 'GBP', label: 'Thames Retail Ltd', sub: 'Bank transfer · Matched', value: '+£6,900' },
       ],
@@ -161,7 +161,7 @@ export const SOLUTIONS: Solution[] = [
       endpoint: '/v1/payins/intents (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/payins/intents \\
+  --url https://api.nixafin.com/v1/payins/intents \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "invoice_id": "INV-1042",
@@ -293,7 +293,7 @@ curl --request POST \\
       endpoint: '/v1/payouts/batch (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/payouts/batch \\
+  --url https://api.nixafin.com/v1/payouts/batch \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "corridor": "IN_AE",
@@ -426,7 +426,7 @@ curl --request POST \\
       endpoint: '/v1/settlement-accounts (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for integration specs
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/settlement-accounts \\
+  --url https://api.nixafin.com/v1/settlement-accounts \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "entity_name": "Acme Exports Pvt Ltd",
@@ -557,7 +557,7 @@ curl --request POST \\
       endpoint: '/v1/accounts/named-usd (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.ai/v1/accounts/named-usd \\
+  --url https://api.nixafin.com/v1/accounts/named-usd \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "legal_entity_name": "Acme Exports Pvt Ltd",

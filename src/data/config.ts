@@ -1,4 +1,4 @@
-export const SITE_DOMAIN = 'nixafin.ai';
+export const SITE_DOMAIN = 'nixafin.com';
 export const SITE_URL = `https://${SITE_DOMAIN}`;
 
 export const LIVE_CURRENCIES = [
@@ -33,7 +33,7 @@ export const INDICATIVE_TERMS = {
 export const EXAMPLE_RATES = {
   USD_INR: 83.5,
   AED_INR: 22.74,
-  INR_AED: 0.04397,
+  INR_AED: 0.04398,
   EUR_INR: 90.76,
   GBP_INR: 105.7,
 } as const;

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = 'https://nixafin.ai';
+const SITE_URL = 'https://nixafin.com';
 
 // Read live slugs directly from data files to keep sitemap & prerender in sync
 const countriesSrc = fs.readFileSync(path.resolve('src/data/countries.ts'), 'utf8');

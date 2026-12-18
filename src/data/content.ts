@@ -334,7 +334,7 @@ export const POLICIES: Policy[] = [
       },
       {
         heading: 'Currency differences',
-        body: 'If a returned payment has already been converted, it is converted back at the prevailing rate. We absorb any loss where the failure was our error.',
+        body: 'If a returned payment has already been converted, it is converted back at the prevailing rate.',
       },
       {
         heading: 'Timelines',
