@@ -52,7 +52,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.18, ease: [0.1, 0.9, 0.2, 1] }}
-            className="mt-5 max-w-[34rem] text-[15.5px] leading-relaxed text-ink-soft sm:text-[17px]"
+            className="mt-5 max-w-[29rem] text-[15.5px] leading-relaxed text-ink-soft sm:text-[17px]"
           >
             Send, collect and pay out globally with NixaFin — fee, rate and landing amount shown upfront.
           </motion.p>
