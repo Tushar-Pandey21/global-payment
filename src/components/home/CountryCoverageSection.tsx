@@ -15,13 +15,13 @@ export function CountryCoverageSection() {
         <div className="flex flex-col gap-5 lg:pr-6">
           <div>
             <h2 className="font-heading text-[clamp(26px,3vw,38px)] leading-[1.08] font-semibold tracking-[-0.03em] text-ink">
-              {COUNTRIES.length} countries.
+              10 live currencies.
               <br />
-              Local payout rails.
+              One settlement account.
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-muted-ink">
-              Pick a region to see its currencies, local clearing rails, and typical settlement
-              timings.
+              Pick a region to see live currencies, settlement timing, and bank transfer support.
+              Other corridors on request. Ask our team.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export function CountryCoverageSection() {
             to="/countries"
             className="inline-flex w-fit items-center gap-1.5 text-[14px] font-bold text-indigo-dark hover:underline"
           >
-            <span>See all {COUNTRIES.length} countries</span>
+            <span>See all currencies and corridors</span>
             <ArrowRight className="size-4" />
           </Link>
         </div>

@@ -7,7 +7,7 @@ import { HashPatternCanvas } from '../ui/HashPatternCanvas';
 const HERO_PILLARS = [
   {
     eyebrow: 'SEND',
-    title: 'Pay someone abroad',
+    title: 'Pay suppliers abroad',
     text: 'See the fee and rate first, then confirm your transfer.',
   },
   {
@@ -18,7 +18,7 @@ const HERO_PILLARS = [
   {
     eyebrow: 'PAY OUT',
     title: 'Pay many recipients',
-    text: 'Send payouts to your team, vendors or sellers across borders.',
+    text: 'Send payouts to vendors, partners and teams across borders.',
   },
 ] as const;
 
@@ -52,9 +52,9 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.18, ease: [0.1, 0.9, 0.2, 1] }}
-            className="mt-5 max-w-[29rem] text-[15.5px] leading-relaxed text-ink-soft sm:text-[17px]"
+            className="mt-5 max-w-[32rem] text-[15.5px] leading-relaxed text-ink-soft sm:text-[17px]"
           >
-            Send, collect and pay out globally with NixaFin — fee, rate and landing amount shown upfront.
+            Collect, convert and pay out across borders for your business — fee, rate and landing amount shown upfront.
           </motion.p>
 
           <motion.div
@@ -72,6 +72,10 @@ export function HeroSection() {
               <span>Talk to our FX desk</span>
             </ActionButton>
           </motion.div>
+
+          <p className="mt-4 text-[13px] font-medium text-muted-ink">
+            For businesses only. Every payment is tied to an invoice or contract.
+          </p>
 
           {/* 3-Column Action Summary Cards */}
           <motion.ul

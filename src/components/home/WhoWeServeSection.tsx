@@ -55,13 +55,13 @@ const DISBURSE_ROUTES = [
     from: { flag: 'gb', bank: 'Barclays Bank', cur: 'GBP' },
     to: { flag: 'ae', bank: 'Emirates NBD', cur: 'AED' },
     latency: '18ms',
-    rail: 'UAEFTS Direct Rail',
+    rail: 'Bank Transfer',
   },
   {
-    from: { flag: 'sg', bank: 'DBS Bank', cur: 'SGD' },
-    to: { flag: 'ph', bank: 'BDO Unibank', cur: 'PHP' },
-    latency: '11ms',
-    rail: 'FAST & InstaPay Direct',
+    from: { flag: 'sg', bank: 'Partner Bank', cur: 'SGD' },
+    to: { flag: 'ae', bank: 'Partner Bank', cur: 'AED' },
+    latency: 'T+0*',
+    rail: 'SWIFT & Bank Transfer',
   },
 ];
 
@@ -129,9 +129,9 @@ function FintechVisual({ ms }: { ms: number }) {
 }
 
 const PSP_RAILS = [
-  { flag: 'ae', name: 'UAE Dirham', rail: 'UAEFTS', status: 'T+0* cleared', cur: 'AED' },
-  { flag: 'gb', name: 'British Pound', rail: 'FPS Rails', status: 'T+0* cleared', cur: 'GBP' },
-  { flag: 'sg', name: 'Singapore Dollar', rail: 'FAST Rails', status: 'T+0* cleared', cur: 'SGD' },
+  { flag: 'ae', name: 'UAE Dirham', rail: 'Bank transfer', status: 'T+0* cleared', cur: 'AED' },
+  { flag: 'gb', name: 'British Pound', rail: 'Bank transfer', status: 'T+0* cleared', cur: 'GBP' },
+  { flag: 'sg', name: 'Singapore Dollar', rail: 'Bank transfer', status: 'T+0* cleared', cur: 'SGD' },
 ];
 
 function PspVisual({ ms }: { ms: number }) {
@@ -186,7 +186,7 @@ function PspVisual({ ms }: { ms: number }) {
 
         <div className="mt-3 flex items-center justify-between text-[11px] font-medium text-muted-ink">
           <span>Auto-Routed via Best Rail</span>
-          <span className="font-semibold text-indigo">30+ Local Corridors</span>
+          <span className="font-semibold text-indigo">10 Live Currencies</span>
         </div>
       </div>
     </div>
@@ -194,7 +194,7 @@ function PspVisual({ ms }: { ms: number }) {
 }
 
 const REMIT_PAIRS = [
-  { fromFlag: 'qa', fromCur: 'QAR', toFlag: 'ph', toCur: 'PHP', rate: '1 QAR = 15.48 PHP' },
+  { fromFlag: 'us', fromCur: 'USD', toFlag: 'in', toCur: 'INR', rate: '1 USD = ₹83.50' },
   { fromFlag: 'sa', fromCur: 'SAR', toFlag: 'in', toCur: 'INR', rate: '1 SAR = 22.42 INR' },
   { fromFlag: 'ae', fromCur: 'AED', toFlag: 'pk', toCur: 'PKR', rate: '1 AED = 75.80 PKR' },
 ];
@@ -269,7 +269,7 @@ function BrokersVisual({ ms }: { ms: number }) {
             {t.rate}
           </span>
           <span className="rounded bg-indigo-tint px-1.5 py-0.5 text-[10.5px] font-bold text-indigo-dark">
-            All-in Quote
+            All-in quote
           </span>
         </div>
 
@@ -296,8 +296,8 @@ function BrokersVisual({ ms }: { ms: number }) {
         </div>
 
         <div className="flex items-center justify-between text-[10.5px] font-medium text-muted-ink">
-          <span>Execution: &lt;10ms</span>
-          <span className="font-semibold text-emerald-600">Deep Liquidity Book</span>
+          <span>Indicative quote</span>
+          <span className="font-semibold text-emerald-600">All-in quote</span>
         </div>
       </div>
     </div>
@@ -346,7 +346,7 @@ function BusinessesVisual() {
 
         <div className="mt-2.5 flex items-center justify-between text-[10.5px] font-medium text-muted-ink">
           <span>Transparent Fee Quote</span>
-          <span className="font-semibold text-indigo">Same-Day Payout</span>
+          <span className="font-semibold text-indigo">Quoted payout</span>
         </div>
       </div>
     </div>

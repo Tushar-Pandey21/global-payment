@@ -1,5 +1,8 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/solutions/e-wallets", "destination": "/solutions", "permanent": false },
+    { "source": "/company/luxury", "destination": "/", "permanent": false },
+    { "source": "/regulatory", "destination": "/", "permanent": false }
   ]
 }

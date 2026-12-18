@@ -13,7 +13,7 @@ interface PayoutEvent {
 
 const PAYOUT_EVENTS: PayoutEvent[] = [
   {
-    rail: 'UAEFTS',
+    rail: 'Bank transfer',
     amt: 'AED 21,666.66',
     name: 'Al Noor Logistics LLC',
     type: 'Bank account',
@@ -23,7 +23,7 @@ const PAYOUT_EVENTS: PayoutEvent[] = [
     left: 14,
   },
   {
-    rail: 'FAST',
+    rail: 'Bank transfer',
     amt: 'SGD 14,500.00',
     name: 'Harbor Systems Pte',
     type: 'Bank account',
@@ -33,7 +33,7 @@ const PAYOUT_EVENTS: PayoutEvent[] = [
     left: 176,
   },
   {
-    rail: 'M-Pesa',
+    rail: 'Bank transfer',
     amt: 'KES 410,000',
     name: 'Savanna Freight Ltd',
     type: 'Mobile wallet',
@@ -43,7 +43,7 @@ const PAYOUT_EVENTS: PayoutEvent[] = [
     left: 338,
   },
   {
-    rail: 'SEPA',
+    rail: 'Bank transfer',
     amt: '€9,340.00',
     name: 'Rhein Precision KG',
     type: 'Bank account',

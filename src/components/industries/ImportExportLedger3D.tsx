@@ -13,14 +13,14 @@ const SUPPLIER_ROUTES: SupplierRoute[] = [
     code: 'USD',
     party: 'Pacific Apparel Inc · PO-891',
     rail: 'Named USD SWIFT',
-    landedTime: '8 min',
+    landedTime: 'T+0*',
     clearAt: 1.5,
   },
   {
     code: 'AED',
     party: 'Al Noor Raw Materials LLC',
     rail: 'UAEFTS',
-    landedTime: '14 min',
+    landedTime: 'T+0*',
     clearAt: 2.7,
   },
   {

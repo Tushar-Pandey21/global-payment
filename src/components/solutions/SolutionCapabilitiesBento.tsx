@@ -180,9 +180,9 @@ function GovernanceVisual({
 
 const EWALLET_BALANCES = [
   { flag: 'us', code: 'USD', name: 'US Dollar Wallet', bal: '$48,250.00', rail: 'ACH & SWIFT' },
-  { flag: 'eu', code: 'EUR', name: 'Euro Trade Wallet', bal: '€12,840.00', rail: 'SEPA' },
-  { flag: 'gb', code: 'GBP', name: 'British Pound Wallet', bal: '£6,120.00', rail: 'Faster Payments' },
-  { flag: 'ae', code: 'AED', name: 'UAE Dirham Wallet', bal: 'AED 34,900', rail: 'UAEFTS' },
+  { flag: 'eu', code: 'EUR', name: 'Euro Trade Wallet', bal: '€12,840.00', rail: 'Bank transfer' },
+  { flag: 'gb', code: 'GBP', name: 'British Pound Wallet', bal: '£6,120.00', rail: 'Bank transfer' },
+  { flag: 'ae', code: 'AED', name: 'UAE Dirham Wallet', bal: 'AED 34,900', rail: 'Bank transfer' },
 ];
 
 function EWalletSubLedgersVisual() {
@@ -244,7 +244,7 @@ function EWalletInternalSwapVisual() {
           >
             {phase === 2 ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
           </span>
-          <span className="font-mono text-[10px] font-bold text-indigo-dark">0.4s</span>
+          <span className="font-mono text-[10px] font-bold text-indigo-dark">T+0*</span>
         </div>
         <div className="flex-1 rounded-2xl border border-line bg-white p-3.5 shadow-xs">
           <div className="font-mono text-[10.5px] font-bold text-muted-ink">TO WALLET</div>
@@ -253,7 +253,7 @@ function EWalletInternalSwapVisual() {
         </div>
       </div>
       <div className="flex items-center justify-between rounded-xl border border-line bg-white/85 px-4 py-2 font-mono text-[11.5px]">
-        <span className="text-muted-ink">Internal FX · $0 transfer fee</span>
+        <span className="text-muted-ink">Internal FX · Quoted fee upfront</span>
         <span className="font-bold text-emerald-700">
           {phase === 0 ? 'Checking…' : phase === 1 ? 'Converting…' : 'Settled ✓'}
         </span>
@@ -268,7 +268,7 @@ function EWalletAutoSweepVisual() {
   const tick = useTicker(visible, 1500);
   const sources = [
     { from: 'Payin · UPI #8841', amt: '+₹2,40,000' },
-    { from: 'VA · DE89 SEPA', amt: '+€9,500' },
+    { from: 'VA · DE89 Bank transfer', amt: '+€9,500' },
     { from: 'VA · US Fedwire', amt: '+$14,200' },
   ];
   const idx = tick % sources.length;
@@ -362,9 +362,9 @@ function PayinCheckoutVisual() {
   const tick = useTicker(visible, 1700);
   const buyers = [
     { flag: 'us', country: 'US Buyer', rail: 'ACH / Fedwire', paid: '$18,400.00' },
-    { flag: 'eu', country: 'EU Buyer', rail: 'SEPA', paid: '€9,250.00' },
-    { flag: 'gb', country: 'UK Buyer', rail: 'Faster Payments', paid: '£6,400.00' },
-    { flag: 'ae', country: 'UAE Buyer', rail: 'UAEFTS', paid: 'AED 38,500' },
+    { flag: 'eu', country: 'EU Buyer', rail: 'Bank transfer', paid: '€9,250.00' },
+    { flag: 'gb', country: 'UK Buyer', rail: 'Bank transfer', paid: '£6,400.00' },
+    { flag: 'ae', country: 'UAE Buyer', rail: 'Bank transfer', paid: 'AED 38,500' },
   ];
   const active = tick % buyers.length;
 
@@ -530,9 +530,9 @@ function PayoutRouteBypassVisual() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1500);
   const routes = [
-    { corridor: 'INR → AED', rail: 'UAEFTS', eta: '14 min' },
-    { corridor: 'INR → GBP', rail: 'Faster Payments', eta: '8 min' },
-    { corridor: 'INR → SGD', rail: 'FAST', eta: 'T+0*' },
+    { corridor: 'INR → AED', rail: 'Bank transfer', eta: 'T+0*' },
+    { corridor: 'INR → GBP', rail: 'Bank transfer', eta: 'T+0*' },
+    { corridor: 'INR → SGD', rail: 'Bank transfer', eta: 'T+0*' },
   ];
   const idx = tick % routes.length;
 
@@ -540,7 +540,7 @@ function PayoutRouteBypassVisual() {
     <div ref={ref} aria-hidden="true" className="w-full max-w-[400px] rounded-[22px] border border-line bg-white p-4 shadow-[0_22px_44px_-28px_rgba(21,20,43,0.4)]">
       <div className="mb-3 flex items-center justify-between font-mono text-[11px] font-bold text-indigo-dark">
         <span>DIRECT LOCAL CLEARING</span>
-        <span className="text-emerald-700">Zero SWIFT hops</span>
+        <span className="text-emerald-700">Direct partner route</span>
       </div>
       <div className="flex flex-col gap-2">
         {routes.map((r, i) => (
@@ -569,9 +569,9 @@ function PayoutMobileWalletsVisual() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1600);
   const wallets = [
-    { flag: 'ke', label: 'M-Pesa Wallet', amt: 'KES 4,25,000' },
-    { flag: 'ph', label: 'InstaPay / GCash', amt: 'PHP 1,84,000' },
-    { flag: 'sg', label: 'PayNow Mobile', amt: 'SGD 14,500' },
+    { flag: 'ke', label: 'Bank transfer Wallet', amt: 'KES 4,25,000' },
+    { flag: 'ph', label: 'Bank transfer', amt: 'PHP 1,84,000' },
+    { flag: 'sg', label: 'Bank transfer', amt: 'SGD 14,500' },
   ];
   const active = tick % wallets.length;
 
@@ -580,7 +580,7 @@ function PayoutMobileWalletsVisual() {
       <div className="w-full max-w-[300px] rounded-[22px] border border-line bg-white p-4 shadow-[0_22px_44px_-28px_rgba(21,20,43,0.4)]">
         <div className="mb-3 flex items-center gap-2 font-mono text-[11px] font-bold text-indigo-dark">
           <Smartphone className="size-4 text-indigo" />
-          <span>MOBILE WALLET PAYOUTS</span>
+          <span>BANK TRANSFER PAYOUTS</span>
         </div>
         <div className="flex flex-col gap-2">
           {wallets.map((w, i) => (
@@ -704,9 +704,9 @@ function VirtualIdentifiersVisual() {
   const tick = useTicker(visible, 1600);
   const accounts = [
     { flag: 'us', cur: 'USD', detail: 'Partner Bank · #8821' },
-    { flag: 'eu', cur: 'EUR', detail: 'EUR Settlement · SEPA IBAN' },
+    { flag: 'eu', cur: 'EUR', detail: 'EUR Settlement · Bank transfer IBAN' },
     { flag: 'gb', cur: 'GBP', detail: 'Sort 04-00-75 · FPS #4401' },
-    { flag: 'ae', cur: 'AED', detail: 'AE07 0331 2345 · UAEFTS' },
+    { flag: 'ae', cur: 'AED', detail: 'AE07 0331 2345 · Bank transfer' },
   ];
   const active = tick % accounts.length;
 
@@ -843,7 +843,7 @@ function NamedSwiftArrivalVisual() {
       </div>
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {[
-          { rail: 'SWIFT BIC', id: 'CMFGUS33XXX', desc: 'International wires' },
+          { rail: 'SWIFT BIC', id: 'XXXXUS33XXX', desc: 'International wires' },
           { rail: 'Fedwire / ACH', id: 'Partner Bank', desc: 'Domestic US clearing' },
         ].map((item, i) => (
           <div
@@ -921,8 +921,8 @@ function NamedUsdDisburseFanVisual() {
   const tick = useTicker(visible, 1400);
   const targets = [
     { flag: 'in', label: 'INR · IMPS', amt: '₹40,00,000' },
-    { flag: 'ae', label: 'AED · UAEFTS', amt: 'AED 1,20,000' },
-    { flag: 'sg', label: 'SGD · FAST', amt: 'SGD 42,000' },
+    { flag: 'ae', label: 'AED · Bank transfer', amt: 'AED 1,20,000' },
+    { flag: 'sg', label: 'SGD · Bank transfer', amt: 'SGD 42,000' },
   ];
   const active = tick % targets.length;
 
@@ -963,10 +963,10 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           <RailMatrixVisual
             title="30+ Payout Rails"
             rails={[
-              { name: 'UAEFTS', region: 'UAE', speed: '< 30m' },
+              { name: 'Bank transfer', region: 'UAE', speed: '< 30m' },
               { name: 'FPS', region: 'UK', speed: '< 5m' },
-              { name: 'FAST', region: 'SG', speed: '< 2m' },
-              { name: 'SEPA', region: 'EU', speed: 'Same-day' },
+              { name: 'Bank transfer', region: 'SG', speed: '< 2m' },
+              { name: 'Bank transfer', region: 'EU', speed: 'Same-day' },
             ]}
           />
         );
@@ -1003,8 +1003,8 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           <RailMatrixVisual
             title="Local Collection Rails"
             rails={[
-              { name: 'UPI Intent', region: 'India', speed: 'T+0*' },
-              { name: 'SEPA', region: 'EU', speed: 'T+0*' },
+              { name: 'Bank Transfer', region: 'India', speed: 'T+0*' },
+              { name: 'Bank transfer', region: 'EU', speed: 'T+0*' },
               { name: 'FPS', region: 'UK', speed: 'T+0*' },
               { name: 'Fedwire', region: 'USA', speed: 'Same-day' },
             ]}
@@ -1055,7 +1055,7 @@ function renderVisualForSolution(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           title="POST /V1/VIRTUAL-ACCOUNTS"
           status="201 Active in 1.2s"
           entries={[
-            { tag: 'IBAN', label: 'EUR Settlement · SEPA', value: 'ACTIVE' },
+            { tag: 'IBAN', label: 'EUR Settlement · Bank transfer', value: 'ACTIVE' },
             { tag: 'ACH', label: 'US Dollar · Partner Settlement', value: 'ACTIVE' },
             { tag: 'FPS', label: 'Sort Code 04-00-75 · GBP Clearing', value: 'ACTIVE' },
           ]}

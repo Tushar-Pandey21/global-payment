@@ -21,7 +21,7 @@ const BATCH_ROWS: BatchRow[] = [
   { recipient: 'Al Noor Logistics LLC', rail: 'UAEFTS', amount: 'AED 21,666' },
   { recipient: 'Harbor Systems Pte', rail: 'FAST', amount: 'SGD 14,500' },
   { recipient: 'Apex Cloud Inc', rail: 'Fedwire', amount: '$18,400' },
-  { recipient: 'Savanna Freight Ltd', rail: 'M-Pesa', amount: 'KES 410,000' },
+  { recipient: 'Harbor Systems Pte', rail: 'Bank transfer', amount: 'SGD 145,000' },
   { recipient: 'Rhein Precision KG', rail: 'SEPA', amount: '€9,340' },
   { recipient: 'Thames Retail Ltd', rail: 'FPS', amount: '£6,900' },
   { recipient: 'Nordic Trade GmbH', rail: 'SEPA', amount: '€11,250' },

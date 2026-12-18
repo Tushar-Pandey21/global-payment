@@ -36,7 +36,7 @@ const PAYIN_EVENTS: PayinEvent[] = [
     railLeft: 205,
   },
   {
-    rail: 'SEPA',
+    rail: 'Bank transfer',
     country: 'Europe',
     amt: '€11,250',
     name: 'Nordic Trade GmbH',
@@ -254,7 +254,7 @@ export function PayinMachine3D() {
       ref={rootRef}
       className="nxp"
       role="img"
-      aria-label="Illustration: payments from UPI, ACH, SEPA and Faster Payments are collected, matched to invoices and written to a payin ledger"
+      aria-label="Illustration: payments from UPI, ACH, Bank transfer and Bank transfer are collected, matched to invoices and written to a payin ledger"
     >
       <div ref={stageRef} className="nxp-stage" aria-hidden="true">
         <div ref={worldRef} className="nxp-world">
@@ -313,7 +313,7 @@ export function PayinMachine3D() {
             <div ref={paperRef} className="nxp-paper">
               <div className="nxp-line">
                 <div>
-                  Thames Retail Ltd<small>Faster Payments</small>
+                  Thames Retail Ltd<small>Bank transfer</small>
                 </div>
                 <em>
                   +£6,900<small>✓ Matched · e-FIRA</small>
@@ -321,7 +321,7 @@ export function PayinMachine3D() {
               </div>
               <div className="nxp-line">
                 <div>
-                  Nordic Trade GmbH<small>SEPA</small>
+                  Nordic Trade GmbH<small>Bank transfer</small>
                 </div>
                 <em>
                   +€11,250<small>✓ Matched · e-FIRA</small>

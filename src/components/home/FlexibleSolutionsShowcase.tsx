@@ -1,30 +1,27 @@
 import { useEffect, useRef } from 'react';
+import { EXAMPLE_RATES } from '../../data/config';
+import { IllustrativeTag } from '../ui/IllustrativeTag';
 
 const MODAL_INFO: Record<string, [string, string, string[]]> = {
   a: [
-    'Collect and pay out across borders',
-    'Take payments and send payouts on the rail that suits each customer, with the fee shown before they pay.',
-    ['UPI, bank transfer, cards and wallets', 'Fee and rate on the quote', 'One checkout for every country'],
+    'Collect from overseas buyers by bank transfer',
+    'Receive international business payments by SWIFT or bank transfer into your settlement account, matched to your invoice.',
+    ['SWIFT and bank transfer', 'Fee and rate on the quote', 'Matched to your invoice'],
   ],
   b: [
     'Lock the rate and know what lands',
     'See the rate, the fee and the exact amount the receiver gets before you confirm.',
-    ['Rate locked for the quote window', 'Mid-market rate history', 'No surprises after you confirm'],
+    ['All-in quoted rate', 'Example rate, not a quote', 'No surprises after you confirm'],
   ],
   c: [
     'Catch transfer issues before money moves',
     'Check account details, names and limits up front, so payments do not bounce or sit pending.',
     ['Account name matching', 'Sanctions screening', 'Limit checks before you send'],
   ],
-  d: [
-    'Send money home to family',
-    'Send money to family in a few taps. They get the amount shown on your quote, and you see when it lands.',
-    ['Rate and fee shown before you confirm', 'Delivered confirmation for you', 'Bank transfer or UPI for the receiver'],
-  ],
   e: [
-    'Reach banks and wallets around the world',
-    'Connect to many banks, currencies and payment rails through a single integration.',
-    ['UPI, SWIFT and local rails', 'Cards and wallets', 'Major world currencies'],
+    'Reach business bank accounts in 10 currencies',
+    'Connect to business bank accounts across 10 live currencies plus INR and BTN through our banking partners.',
+    ['SWIFT', 'Bank transfer', '10 live currencies plus INR'],
   ],
   f: [
     'Embed cross-border payments in your platform',
@@ -34,10 +31,8 @@ const MODAL_INFO: Record<string, [string, string, string[]]> = {
 };
 
 const METHODS: [string, string, string, string][] = [
-  ['UPI', 'Pay from any UPI app', '$6.00', '$1,206.00'],
-  ['Bank transfer', 'Account details shown on the next step', '$9.60', '$1,209.60'],
-  ['Card', 'Visa, Mastercard and RuPay', '$24.00', '$1,224.00'],
-  ['Wallets', 'Pay from your wallet balance', '$12.00', '$1,212.00'],
+  ['SWIFT', 'International wire to your settlement account', 'Quoted', 'Matched'],
+  ['Bank transfer', 'Account details shown on your quote', 'Quoted', 'Matched'],
 ];
 
 const BAR_HEIGHTS = [
@@ -465,94 +460,56 @@ export function FlexibleSolutionsShowcase() {
         <div className="grid">
           <article className="card A w2 rv" data-k="a">
             <h3>
-              <span className="ey">COLLECT</span>Collect and pay out across borders – by bank, UPI,
-              card or wallet
+              <span className="ey">COLLECT</span>Collect from overseas buyers by bank transfer
             </h3>
-            <button className="xp" type="button" aria-label="Open: Collect and pay out across borders">
+            <button
+              className="xp"
+              type="button"
+              aria-label="Open: Collect from overseas buyers by bank transfer"
+            >
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 2h5v5M7 14H2V9" />
               </svg>
             </button>
             <div className="wedge grain" />
-            <div className="phone">
-              <div className="scr ui">
-                <svg className="nfc" viewBox="0 0 34 34">
-                  <circle cx="17" cy="17" r="3" />
-                  <path d="M22 12a7 7 0 010 10" />
-                  <path d="M26 8a13 13 0 010 18" />
-                </svg>
-                <small>Pay Acme Imports</small>
-                <div className="amt">$1,200.00</div>
-                <small>
-                  Tap, insert or scan
-                  <br />
-                  to pay
-                </small>
-                <div className="ln">
-                  <span>Invoice #4021</span>
-                  <span>$1,200.00</span>
+            <div className="brw ui" style={{ left: 26, right: 26, top: 108 }}>
+              <div className="bar" style={{ justifyContent: 'space-between' }}>
+                <div className="flex items-center gap-1.5">
+                  <i />
+                  <i />
+                  <i />
+                  <div className="url">🔒 pay.nixafin.ai</div>
                 </div>
-                <div className="ln">
-                  <span>Total</span>
-                  <span>$1,200.00</span>
-                </div>
-                <div className="go">Continue</div>
+                <IllustrativeTag />
               </div>
-            </div>
-            <div className="brw ui">
-              <div className="bar">
-                <i />
-                <i />
-                <i />
-                <div className="url">🔒 pay.nixafin.com/checkout</div>
-              </div>
-              <div className="bd2">
-                <div className="fm">
-                  <div className="brand">
-                    <b />
-                    Acme Imports
-                  </div>
-                  <span className="fl">Email</span>
-                  <div className="fi">meera@acmeimports.com</div>
-                  <div className="bt">
-                    <span style={{ background: '#5b4bf5' }}>Pay with UPI</span>
-                    <span style={{ background: '#eceaff', color: '#5b4bf5' }}>Card</span>
-                  </div>
-                  <div className="or">or choose a method</div>
-                  <div className="ml" id="nx-ml">
-                    {METHODS.map((m, i) => (
-                      <button key={m[0]} type="button" className="mt" data-i={i}>
-                        {m[0]}
-                        <em>{m[2]} fee</em>
-                        <small>{m[1]}</small>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="sm">
-                  <h5>Order summary</h5>
-                  <div className="it">
-                    <i />
-                    <div>
-                      <b>Invoice #4021</b>
-                      <span className="m">Acme Imports</span>
+              <div className="p-5 sm:p-6">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl border border-line bg-lavender/45 p-4">
+                    <span className="font-mono text-[10.5px] font-bold text-indigo-dark">01 · SWIFT / BANK</span>
+                    <div className="mt-1.5 font-heading text-[15px] font-semibold text-ink">
+                      Buyer pays by SWIFT
                     </div>
+                    <p className="mt-1 text-[12.5px] text-muted-ink">
+                      Overseas buyer sends USD, EUR, GBP or AED with invoice reference.
+                    </p>
                   </div>
-                  <div className="sr">
-                    <span>Subtotal</span>
-                    <b>$1,200.00</b>
+                  <div className="rounded-xl border border-line bg-lavender/45 p-4">
+                    <span className="font-mono text-[10.5px] font-bold text-indigo-dark">02 · SETTLEMENT</span>
+                    <div className="mt-1.5 font-heading text-[15px] font-semibold text-ink">
+                      Funds land in your account
+                    </div>
+                    <p className="mt-1 text-[12.5px] text-muted-ink">
+                      Cleared into your company-named settlement account at one all-in rate.
+                    </p>
                   </div>
-                  <div className="sr">
-                    <span>Fee</span>
-                    <b id="nx-sf" />
-                  </div>
-                  <div className="sr">
-                    <span>Rate</span>
-                    <b>1 USD = ₹83.50</b>
-                  </div>
-                  <div className="sr t">
-                    <span>Total</span>
-                    <b id="nx-st" />
+                  <div className="rounded-xl border border-line bg-lavender/45 p-4">
+                    <span className="font-mono text-[10.5px] font-bold text-indigo-dark">03 · RECONCILED</span>
+                    <div className="mt-1.5 font-heading text-[15px] font-semibold text-ink">
+                      Matched to invoice
+                    </div>
+                    <p className="mt-1 text-[12.5px] text-muted-ink">
+                      Supporting invoice and e-FIRA / e-BRC records tied to each credit.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -570,25 +527,31 @@ export function FlexibleSolutionsShowcase() {
             </button>
             <div className="wash grain" />
             <div className="q pnl ui">
-              <div className="qh">
-                <i>$</i>
-                <div>
-                  <b>USD to INR quote</b>
-                  <span className="m">Rate locked</span>
+              <div className="qh" style={{ justifyContent: 'space-between' }}>
+                <div className="flex items-center gap-2.5">
+                  <i>$</i>
+                  <div>
+                    <b>USD to INR example</b>
+                    <span className="m">Example rate, not a quote</span>
+                  </div>
                 </div>
+                <IllustrativeTag />
               </div>
-              <div className="qb">Amount that lands</div>
-              <div className="qv">₹1,00,200</div>
+              <div className="qb">Amount that lands (illustrative)</div>
+              <div className="qv">₹83,50,000</div>
               <div className="meter">
                 <i />
               </div>
-              <div className="m" style={{ marginTop: 8, fontSize: 12 }}>
-                Quote valid for <span id="nx-qt">0:30</span>
+              <div className="m" style={{ marginTop: 8, fontSize: 11.5 }}>
+                Min. USD 100,000 equivalent per conversion
               </div>
             </div>
             <div className="r pnl ui">
-              <div className="m">Mid-market rate, last 30 days</div>
-              <div className="big">₹83.52</div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="m">Example rate (1 USD)</div>
+                <IllustrativeTag />
+              </div>
+              <div className="big">₹{EXAMPLE_RATES.USD_INR.toFixed(2)}</div>
               <div className="ch" id="nx-ch">
                 {BAR_HEIGHTS.map((h, i) => (
                   <i key={i} style={{ '--i': i, height: `${h}%` } as React.CSSProperties} />
@@ -628,7 +591,10 @@ export function FlexibleSolutionsShowcase() {
               </div>
             </div>
             <div className="an pnl ui">
-              <h6>Transfer check</h6>
+              <div className="flex items-center justify-between gap-2">
+                <h6>Transfer check</h6>
+                <IllustrativeTag />
+              </div>
               <div className="stt">
                 <span>CHECKS COMPLETE</span>
                 <span className="pc" />
@@ -651,155 +617,14 @@ export function FlexibleSolutionsShowcase() {
             </div>
           </article>
 
-          <article className="card D rv" data-k="d">
-            <h3>
-              <span className="ey">REMIT</span>Send money home to family
-            </h3>
-            <button className="xp" type="button" aria-label="Open: Send money home to family">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 2h5v5M7 14H2V9" />
-              </svg>
-            </button>
-            <div className="wash" />
-            <div className="rem ui" id="nx-remBox">
-              <div className="pnl rp1">
-                <div className="rh">
-                  <b>Send money home</b>
-                  <span className="dvp" id="nx-dvp">
-                    T+0* on cleared funds
-                  </span>
-                </div>
-                <svg viewBox="0 0 330 126" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="nx-gr" x1="0" x2="1">
-                      <stop offset="0" stopColor="#19c3d1" />
-                      <stop offset="1" stopColor="#5b4bf5" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M74 70 C 120 4, 210 4, 256 70"
-                    fill="none"
-                    stroke="#d9d6f3"
-                    strokeWidth="2"
-                    strokeDasharray="2 7"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    className="tr"
-                    pathLength={1}
-                    d="M74 70 C 120 4, 210 4, 256 70"
-                    fill="none"
-                    stroke="url(#nx-gr)"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                  <g id="nx-pn">
-                    <circle cx="50" cy="76" r="26" fill="#fff" stroke="#e4e1f6" />
-                    <circle cx="50" cy="69" r="7" fill="none" stroke="#14112e" strokeWidth="2" />
-                    <path
-                      d="M36 91c2-9 8-12 14-12s12 3 14 12"
-                      fill="none"
-                      stroke="#14112e"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </g>
-                  <circle cx="280" cy="76" r="26" fill="#fff" stroke="#e4e1f6" />
-                  <circle cx="280" cy="69" r="7" fill="none" stroke="#14112e" strokeWidth="2" />
-                  <path
-                    d="M266 91c2-9 8-12 14-12s12 3 14 12"
-                    fill="none"
-                    stroke="#14112e"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <text
-                    x="50"
-                    y="122"
-                    fontSize="12"
-                    fontWeight="600"
-                    textAnchor="middle"
-                    fill="#14112e"
-                  >
-                    You, UAE
-                  </text>
-                  <text
-                    id="nx-rn2"
-                    x="280"
-                    y="122"
-                    fontSize="12"
-                    fontWeight="600"
-                    textAnchor="middle"
-                    fill="#14112e"
-                  >
-                    Father, India
-                  </text>
-                  <g className="tick2">
-                    <circle cx="300" cy="52" r="10" fill="#19c3d1" stroke="#fff" strokeWidth="2" />
-                    <path
-                      d="M295.5 52l3.2 3.2 5.2-6.4"
-                      fill="none"
-                      stroke="#fff"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                  <g
-                    className="coin2"
-                    style={{ offsetPath: "path('M74 70 C 120 4, 210 4, 256 70')" }}
-                  >
-                    <circle r="13" fill="#fff" stroke="#c9c3fa" />
-                    <text
-                      y="4.5"
-                      fontSize="12"
-                      fontWeight="700"
-                      textAnchor="middle"
-                      fill="#5b4bf5"
-                    >
-                      ₹
-                    </text>
-                  </g>
-                </svg>
-              </div>
-              <div className="pnl rp2">
-                <div className="two2">
-                  <div>
-                    <span className="m">You send</span>
-                    <b>AED 2,000.00</b>
-                  </div>
-                  <div>
-                    <span className="m">They get</span>
-                    <b>₹45,128</b>
-                  </div>
-                </div>
-                <div className="m" style={{ fontSize: 11.5, margin: '10px 0 8px' }}>
-                  Rate locked: 1 AED = ₹22.70 · Fee AED 12.00
-                </div>
-                <div id="nx-rl">
-                  {REMIT_RECIPIENTS.map((r, i) => (
-                    <button key={r[0]} type="button" className="rc2" data-i={i}>
-                      <i style={{ background: r[3] }}>{r[0][0]}</i>
-                      <div>
-                        {r[0]}
-                        <span>{r[1]}</span>
-                      </div>
-                      <em>{r[2]}</em>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
-
           <article className="card E rv" data-k="e">
             <h3>
-              <span className="ey">REACH</span>Reach banks and wallets around the world
+              <span className="ey">REACH</span>Reach business bank accounts in 10 currencies
             </h3>
             <button
               className="xp"
               type="button"
-              aria-label="Open: Reach banks and wallets around the world"
+              aria-label="Open: Reach business bank accounts in 10 currencies"
             >
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 2h5v5M7 14H2V9" />
@@ -807,12 +632,8 @@ export function FlexibleSolutionsShowcase() {
             </button>
             <canvas id="nx-gl" aria-hidden="true" />
             <div className="lg">
-              <span>UPI</span>
               <span>SWIFT</span>
               <span>Bank transfer</span>
-              <span>Cards</span>
-              <span>Wallets</span>
-              <span>Local rails</span>
             </div>
           </article>
 
@@ -862,11 +683,14 @@ export function FlexibleSolutionsShowcase() {
               </div>
             </div>
             <div className="brw ui">
-              <div className="bar">
-                <i />
-                <i />
-                <i />
-                <div className="url">🔒 dashboard.marketco.com</div>
+              <div className="bar" style={{ justifyContent: 'space-between' }}>
+                <div className="flex items-center gap-1.5">
+                  <i />
+                  <i />
+                  <i />
+                  <div className="url">🔒 dashboard.marketco.com</div>
+                </div>
+                <IllustrativeTag />
               </div>
               <div className="dsh">
                 <div className="sb">

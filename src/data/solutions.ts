@@ -47,165 +47,34 @@ export interface Solution {
 
 export const SOLUTIONS: Solution[] = [
   {
-    slug: 'e-wallets',
-    name: 'E-Wallets',
-    tone: { tile: 'bg-sky-50', icon: 'text-sky-700' },
-    summary:
-      'Hold, manage, and transfer multi-currency business balances inside programmable e-wallets with ledger controls.',
-    headline: 'Programmable business E-Wallets for global trade',
-    intro:
-      'Manage multi-currency business e-wallets across 10+ live currencies with structured treasury controls.',
-    proofLine: 'Multi-currency balances · Maker-checker controls · API access on request',
-    preview: {
-      title: 'E-Wallet ledger',
-      badge: '4 active currencies',
-      total: '$ 74,315.20',
-      rows: [
-        { tag: 'USD', label: 'USD Operating Wallet', sub: 'Funded via banking partner · Active', value: '$48,250.00' },
-        { tag: 'EUR', label: 'EUR Trade Wallet', sub: 'Funded via SEPA', value: '€12,840.00' },
-        { tag: 'GBP', label: 'GBP Collections Wallet', sub: 'Faster Payments · Active', value: '£6,120.00' },
-        { tag: 'AED', label: 'AED Gulf Wallet', sub: 'UAEFTS ready · Quoted rate', value: 'AED 9,400' },
-      ],
-    },
-    story: {
-      title: 'The programmable account layer between Payin and Payout rails',
-      lead: 'NixaFin E-Wallets sit cleanly between incoming buyer collections and global disbursements. Hold funds in supported currencies, track every balance event via ledger controls, and enforce custom approval rules across entities.',
-      pillars: [
-        {
-          num: '01',
-          title: 'Reduce unnecessary conversion',
-          text: 'Collect in USD or EUR into your wallet and settle foreign bills in the same currency where supported.',
-        },
-        {
-          num: '02',
-          title: 'Controlled internal transfers',
-          text: 'Move balances across internal business units, treasury pools, or sub-wallets with full audit trails.',
-        },
-        {
-          num: '03',
-          title: 'Transaction & spend controls',
-          text: 'Configure transfer limits, maker-checker approvals, and conversion workflows per e-wallet.',
-        },
-      ],
-    },
-    capabilities: [
-      {
-        num: '01',
-        title: 'Multi-currency wallet balances',
-        text: 'Hold USD, EUR, GBP, AED, SGD, and other live currencies cleanly inside isolated business e-wallets.',
-      },
-      {
-        num: '02',
-        title: 'Ledger-tracked wallet settlement',
-        text: 'Transfer funds between treasury sub-wallets with clear settlement records and double-entry history.',
-      },
-      {
-        num: '03',
-        title: 'Fund straight from Payin & Global Accounts',
-        text: 'Every supported collection settles into your designated e-wallet once funds clear and documents match.',
-      },
-      {
-        num: '04',
-        title: 'Disburse over live Payout rails',
-        text: 'Push funds from any e-wallet to supplier bank accounts across live corridors and on-request markets.',
-      },
-      {
-        num: '05',
-        title: 'Programmable limits & approvals',
-        text: 'Set velocity caps, team permissions, and multi-signatory rules via dashboard or API (on request).',
-      },
-      {
-        num: '06',
-        title: 'Audit-ready transaction ledger',
-        text: 'Query full double-entry wallet history, FX conversions, and monthly statements anytime.',
-      },
-    ],
-    useCases: [
-      {
-        title: 'Marketplaces & buyer/seller flows',
-        text: 'Track buyer funds cleanly inside segregated seller e-wallets and release payouts upon shipment milestones.',
-      },
-      {
-        title: 'SaaS & global IT agencies',
-        text: 'Collect US and EU client retainers in USD/EUR e-wallets and pay overseas vendor bills directly.',
-      },
-      {
-        title: 'Payroll & contractor staging',
-        text: 'Stage employer multi-currency prefunding before dispatching monthly B2B or team disbursements.',
-      },
-      {
-        title: 'Neobanks & fintech platforms',
-        text: 'Embed regulated multi-currency wallet infrastructure through licensed partner rails (API access on request).',
-      },
-    ],
-    steps: [
-      {
-        title: 'Complete KYB & request E-Wallet',
-        text: 'Complete business KYB once and set up single or multi-currency e-wallets.',
-      },
-      {
-        title: 'Fund via Payin rails',
-        text: 'Receive incoming buyer receipts or settlement sweeps directly into wallet balances.',
-      },
-      {
-        title: 'Apply controls & confirm FX quote',
-        text: 'Review your all-in quoted rate and fee before confirming cross-currency conversions.',
-      },
-      {
-        title: 'Pay out or sweep to INR',
-        text: 'Disburse to supplier accounts or sweep INR with supporting e-FIRA / e-BRC / e-VRC documentation.',
-      },
-    ],
-    apiSnippet: {
-      method: 'POST',
-      endpoint: '/v1/ewallets (API access on request)',
-      code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
-curl --request POST \\
-  --url https://api.nixafin.com/v1/ewallets \\
-  --header 'Authorization: Bearer $NIXAFIN_KEY' \\
-  --data '{
-    "entity": "Acme Exports Pvt Ltd",
-    "currencies": ["USD", "EUR", "AED"],
-    "approval_policy": "dual_signoff"
-  }'`,
-    },
-    compliancePoints: [
-      'Segregated client ledgering',
-      'Sanctions & KYB screening built in',
-      'Supporting e-FIRA & e-VRC documentation',
-    ],
-    price: 'Corridor & volume based',
-    priceNote: 'Pricing depends on corridor and volume. Fee and quoted rate are shown before every conversion or payout.',
-  },
-  {
     slug: 'payin',
     name: 'Payin',
     tone: { tile: 'bg-indigo-tint', icon: 'text-indigo-dark' },
     summary:
-      'Collect cross-border B2B payments across 10+ live currencies with clear transaction visibility and supporting trade documents.',
+      'Collect cross-border B2B payments across 10 currencies plus INR with clear transaction visibility and supporting trade documents.',
     headline: 'Collect globally. Clear tracking. T+0* on cleared funds.',
     intro:
       'Collect across USD, EUR, GBP, AED, SGD, and INR — matched against invoices with transparent status and document workflows.',
-    proofLine: '10+ live currencies · Invoice matched · e-FIRA & e-VRC support',
+    proofLine: '10 currencies plus INR · Invoice matched · e-FIRA & e-VRC support',
     preview: {
       title: 'Payin ledger (illustrative)',
       badge: 'Cleared stream',
       total: '₹ 46,18,900',
       rows: [
-        { tag: 'UPI', label: 'Kite Commerce Pvt Ltd', sub: 'Settled · UTR matched', value: '+₹ 4,80,000' },
+        { tag: 'INR', label: 'Kite Commerce Pvt Ltd', sub: 'Bank transfer · UTR matched', value: '+₹ 85,00,000' },
         { tag: 'ACH', label: 'Apex Cloud Inc', sub: 'USD collection · Cleared', value: '+$18,400' },
         { tag: 'SEPA', label: 'Nordic Trade GmbH', sub: 'SEPA · e-FIRA ready', value: '+€11,250' },
         { tag: 'FPS', label: 'Thames Retail Ltd', sub: 'Faster Payments · Matched', value: '+£6,900' },
       ],
     },
     story: {
-      title: 'Payin: collect through licensed partner rails with full visibility',
+      title: 'Payin: collect through our banking partners with full visibility',
       lead: 'When overseas customers send cross-border payments, invoices can get delayed in reconciliation queues without clear tracking. NixaFin gives B2B teams structured collection instructions, transaction visibility from initiation to credit, and document-backed settlement.',
       pillars: [
         {
           num: '01',
           title: 'Supported partner rails',
-          text: 'Collect in USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, BTN, and INR through licensed banking partners.',
+          text: 'Collect in USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, BTN, and INR through our banking partners.',
         },
         {
           num: '02',
@@ -223,7 +92,7 @@ curl --request POST \\
       {
         num: '01',
         title: 'Multi-currency pay-in acceptance',
-        text: 'Collect from overseas buyers across 10+ live currencies and domestic INR via banking partners.',
+        text: 'Collect from overseas buyers across 10 currencies plus INR and domestic INR via banking partners.',
       },
       {
         num: '02',
@@ -292,17 +161,17 @@ curl --request POST \\
       endpoint: '/v1/payins/intents (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.com/v1/payins/intents \\
+  --url https://api.nixafin.ai/v1/payins/intents \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "invoice_id": "INV-1042",
     "currency": "EUR",
     "amount": 11250.00,
-    "rail": "SEPA"
+    "rail": "BANK_TRANSFER"
   }'`,
     },
     compliancePoints: [
-      'IFSCA-authorised provider & banking partners',
+      'Our banking partners',
       'Document-backed e-FIRA & e-VRC support',
       'Sanctions & sender KYB verified',
     ],
@@ -318,21 +187,21 @@ curl --request POST \\
     headline: 'Global B2B payouts on partner rails with clear settlement',
     intro:
       'Collect INR and pay out abroad to suppliers and partners across live currencies with upfront quoted rates.',
-    proofLine: '10+ live currencies · T+0* on cleared funds · Document-backed',
+    proofLine: '10 currencies plus INR · T+0* on cleared funds · Document-backed',
     preview: {
       title: 'Payout queue (illustrative)',
       badge: 'Partner rails',
       total: 'AED 84,250.00',
       rows: [
-        { tag: 'AED', label: 'Al Noor Logistics LLC', sub: 'UAEFTS · T+0* cleared', value: 'AED 21,666.66' },
-        { tag: 'SGD', label: 'Harbor Systems Pte', sub: 'FAST · Settled', value: 'SGD 14,500' },
-        { tag: 'GBP', label: 'Thames Industrial Ltd', sub: 'Faster Payments · Settled', value: '£9,200.00' },
-        { tag: 'EUR', label: 'Rhein Precision KG', sub: 'SEPA · Rate quoted', value: '€9,340.00' },
+        { tag: 'AED', label: 'Al Noor Logistics LLC', sub: 'Bank transfer · T+0* cleared', value: 'AED 21,666.66' },
+        { tag: 'SGD', label: 'Harbor Systems Pte', sub: 'Bank transfer · T+0* cleared', value: 'SGD 14,500' },
+        { tag: 'GBP', label: 'Thames Industrial Ltd', sub: 'Bank transfer · T+0* cleared', value: '£9,200.00' },
+        { tag: 'EUR', label: 'Rhein Precision KG', sub: 'Bank transfer · Rate quoted', value: '€9,340.00' },
       ],
     },
     story: {
       title: 'Payout: smart routing with upfront FX quotes',
-      lead: 'Cross-border supplier payouts often suffer from opaque correspondent deductions and uncertain delivery timelines. NixaFin routes disbursements through licensed banking partners — giving your finance team one all-in quoted rate, clear cut-offs, and full payment visibility.',
+      lead: 'Cross-border supplier payouts often suffer from opaque correspondent deductions and uncertain delivery timelines. NixaFin routes disbursements through our banking partners — giving your finance team one all-in quoted rate, clear cut-offs, and full payment visibility.',
       pillars: [
         {
           num: '01',
@@ -355,7 +224,7 @@ curl --request POST \\
       {
         num: '01',
         title: 'Direct-to-bank payouts in live markets',
-        text: 'Pay overseas suppliers, vendors, and offices across 10+ live currencies (additional corridors on request).',
+        text: 'Pay overseas suppliers, vendors, and offices across 10 currencies plus INR (additional corridors on request).',
       },
       {
         num: '02',
@@ -424,13 +293,13 @@ curl --request POST \\
       endpoint: '/v1/payouts/batch (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.com/v1/payouts/batch \\
+  --url https://api.nixafin.ai/v1/payouts/batch \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "corridor": "IN_AE",
     "quote_id": "qt_98a42f",
     "payouts": [
-      { "recipient": "Al Noor Logistics", "rail": "UAEFTS", "amount_aed": 21666.66 }
+      { "recipient": "Al Noor Logistics", "rail": "BANK_TRANSFER", "amount_aed": 21666.66 }
     ]
   }'`,
     },
@@ -447,10 +316,10 @@ curl --request POST \\
     name: 'Multi-Currency Account',
     tone: { tile: 'bg-sky-50', icon: 'text-sky-700' },
     summary:
-      'One settlement account in your own company name through an IFSCA-authorised provider and its banking partners — across 10+ currencies and INR.',
+      'One settlement account in your own company name through an our banking partners — across 10+ currencies and INR.',
     headline: 'One multi-currency settlement account in your company name.',
     intro:
-      'Collect abroad and pay out in INR, or collect INR and pay out abroad — at one all-in quoted rate through an IFSCA-authorised provider and its banking partners.',
+      'Collect abroad and pay out in INR, or collect INR and pay out abroad — at one all-in quoted rate through an our banking partners.',
     proofLine: 'USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED · T+0* on cleared funds',
     preview: {
       title: 'Multi-Currency Settlement Account',
@@ -465,7 +334,7 @@ curl --request POST \\
     },
     story: {
       title: 'Why businesses use a single client-named settlement account',
-      lead: 'Problem statement: Cross-border B2B teams often juggle fragmented banking relationships, opaque FX markups, delayed INR credits, and manual document follow-ups. NixaFin provides one settlement account in your own company name through an IFSCA-authorised provider and its banking partners — supporting USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF and AED, alongside INR collection and payout.',
+      lead: 'Problem statement: Cross-border B2B teams often juggle fragmented banking relationships, opaque FX markups, delayed INR credits, and manual document follow-ups. NixaFin provides one settlement account in your own company name through an our banking partners — supporting USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF and AED, alongside INR collection and payout.',
       pillars: [
         {
           num: '01',
@@ -541,7 +410,7 @@ curl --request POST \\
       },
       {
         title: 'KYB & compliance review',
-        text: 'Our compliance desk and IFSCA-authorised partner review your entity and business model.',
+        text: 'Our compliance desk and banking partner review your entity and business model.',
       },
       {
         title: 'Account opens in your name',
@@ -557,7 +426,7 @@ curl --request POST \\
       endpoint: '/v1/settlement-accounts (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for integration specs
 curl --request POST \\
-  --url https://api.nixafin.com/v1/settlement-accounts \\
+  --url https://api.nixafin.ai/v1/settlement-accounts \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "entity_name": "Acme Exports Pvt Ltd",
@@ -566,7 +435,7 @@ curl --request POST \\
   }'`,
     },
     compliancePoints: [
-      'IFSCA-authorised provider & banking partners',
+      'Our banking partners',
       'Every payment backed by supporting documents',
       'e-FIRA & e-BRC / e-VRC documentation support',
     ],
@@ -590,7 +459,7 @@ curl --request POST \\
       rows: [
         { tag: 'NAME', label: 'Acme Exports Pvt Ltd', sub: 'Legal beneficiary match: Verified', value: 'Verified' },
         { tag: 'BIC', label: 'SWIFT / BIC · Partner Bank', sub: 'Dedicated entity account', value: 'Active' },
-        { tag: 'WIRE', label: 'Meridian Oilfield Corp', sub: 'MT103 settled · T+0* cleared', value: '+$1,45,000' },
+        { tag: 'WIRE', label: 'Meridian Oilfield Corp', sub: 'MT103 · T+0* cleared', value: '+$1,45,000' },
         { tag: 'DOC', label: 'e-FIRA & e-VRC Pack', sub: 'Purpose P0102 attached', value: 'Supported' },
       ],
     },
@@ -650,7 +519,7 @@ curl --request POST \\
     useCases: [
       {
         title: 'Fintechs & global platforms',
-        text: 'Offer named USD receiving capabilities to treasury clients through licensed partner rails.',
+        text: 'Offer named USD receiving capabilities to treasury clients through our banking partners.',
       },
       {
         title: 'Exporters & commodity traders',
@@ -688,7 +557,7 @@ curl --request POST \\
       endpoint: '/v1/accounts/named-usd (API access on request)',
       code: `// API access on request — contact sales@nixafin.ai for sandbox credentials
 curl --request POST \\
-  --url https://api.nixafin.com/v1/accounts/named-usd \\
+  --url https://api.nixafin.ai/v1/accounts/named-usd \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --data '{
     "legal_entity_name": "Acme Exports Pvt Ltd",

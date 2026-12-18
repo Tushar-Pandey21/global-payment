@@ -83,7 +83,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       headline: 'The payments infrastructure your fintech doesn’t have to build.',
       intro:
         'Embed global pay-ins, global accounts, and locked FX into your product — without assembling a patchwork of banking partners, licences, and integrations.',
-      proofLine: 'One API · 30+ countries · Live in weeks',
+      proofLine: 'One API · 10 currencies plus INR · Live in weeks',
       previewTag: 'NIXAFIN EMBEDDED RAILS',
       previewTitle: 'Live Treasury & API Flow',
       previewBadge: '99.98% uptime',
@@ -121,7 +121,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         'Meanwhile, your users are waiting and your competitors are shipping.',
       ],
       highlight:
-        'NixaFin collapses that timeline into a single integration. You get access to 30+ countries, local payout rails, global accounts, and transparent locked FX — from day one.',
+        'NixaFin collapses that timeline into a single integration. You get access to 10 currencies plus INR, local payout rails, global accounts, and transparent locked FX — from day one.',
     },
     stat: {
       label: 'Time to market',
@@ -140,7 +140,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '02',
         title: 'Global pay-in and payout',
-        text: 'Collect locally and send payouts across 30+ countries over domestic clearing rails instead of slow correspondent hops.',
+        text: 'Collect locally and send payouts across 10 currencies plus INR over domestic clearing rails instead of slow correspondent hops.',
         icon: 'globe',
       },
       {
@@ -204,7 +204,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         feature: 'Banking licences',
         legacy: 'Your own, in every jurisdiction',
-        nixafin: 'NixaFin’s licensed partners cover you',
+        nixafin: 'NixaFin’s our banking partners cover you',
       },
       {
         feature: 'Compliance & e-FIRA',
@@ -230,7 +230,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Payin',
-        text: 'Collect globally via UPI, ACH, SEPA, Faster Payments, and virtual references with live webhook notifications.',
+        text: 'Collect globally via SWIFT and bank transfers, and virtual references with live webhook notifications.',
         to: '/solutions/payin',
       },
       {
@@ -250,7 +250,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         date: 'GIFT City · India ↔ UAE & Europe',
         title: 'How Kite Treasury launched 12 international payout corridors in three weeks',
         summary:
-          'Kite needed local UAEFTS, SEPA, and Faster Payments disbursements for Indian exporters without spending a year negotiating direct bank rails. One NixaFin API integration enabled locked-rate payouts with automated Form A2 filings.',
+          'Kite needed local SWIFT or local bank transfer disbursements for Indian exporters without spending a year negotiating direct bank rails. One NixaFin API integration enabled locked-rate payouts with automated Form A2 filings.',
       },
       {
         tag: 'Case study · Cross-Border Credit',
@@ -268,7 +268,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     hero: {
       headline: 'Expand your corridors in days, not months.',
       intro:
-        'You already process payments. NixaFin gives you the regulated global pay-in and payout infrastructure to reach 30+ countries — without new banking partners, new licences, or months of integration work.',
+        'You already process payments. NixaFin gives you the regulated global pay-in and payout infrastructure to reach 10 currencies plus INR — without new banking partners, new licences, or months of integration work.',
       proofLine: 'Same-day corridor activation · 30+ local rails · Batch API',
       previewTag: 'PSP SETTLEMENT INFRASTRUCTURE',
       previewTitle: 'Multi-Corridor Routing Engine',
@@ -307,12 +307,12 @@ export const COMPANY_SECTORS: CompanySector[] = [
         'Every quarter spent negotiating a single corridor slows merchant expansion.',
       ],
       highlight:
-        'NixaFin’s network is already connected across 30+ countries with direct local rail access. PSPs plug in via one API and activate new markets the very same day.',
+        'NixaFin’s network is already connected across 10 currencies plus INR with direct local rail access. PSPs plug in via one API and activate new markets the very same day.',
     },
     stat: {
       label: 'Expansion at API speed',
       value: 'Same day',
-      sub: 'corridor activation across 30+ countries',
+      sub: 'corridor activation across 10 currencies plus INR',
       body: 'Once integrated into NixaFin, switching on a new local rail is a configuration change — not a six-month banking relationship. Expand from India into UAE, Saudi Arabia, Singapore, Europe, UK, Africa, and the Americas seamlessly.',
     },
     capabilitiesHeading: 'How PSPs use NixaFin',
@@ -320,13 +320,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '01',
         title: 'Add new payout destinations',
-        text: 'Launch 30+ countries over domestic clearing rails without negotiating bilateral correspondent accounts.',
+        text: 'Launch 10 currencies plus INR over domestic clearing rails without negotiating bilateral correspondent accounts.',
         icon: 'globe',
       },
       {
         num: '02',
         title: 'Fast local rail settlement',
-        text: 'Settle sub-merchants over UAEFTS, FAST, SEPA, Faster Payments, M-Pesa, PIX, and SPEI.',
+        text: 'Settle sub-merchants over SWIFT and local bank transfers.',
         icon: 'send',
       },
       {
@@ -401,7 +401,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     worksWith: [
       {
         title: 'Payin',
-        text: 'Accept domestic and cross-border pay-ins over UPI, ACH, SEPA, and FPS with webhook matching.',
+        text: 'Accept domestic and cross-border pay-ins over SWIFT and bank transfers with webhook matching.',
         to: '/solutions/payin',
       },
       {
@@ -444,8 +444,8 @@ export const COMPANY_SECTORS: CompanySector[] = [
     hero: {
       headline: 'Pay your global team in their local currency.',
       intro:
-        'NixaFin powers payout infrastructure for payroll platforms and companies with distributed teams — delivering salaries to local bank accounts and mobile wallets in 30+ countries, on time, at transparent rates.',
-      proofLine: '30+ countries · All-in quoted rate · Single batch funding',
+        'NixaFin powers payout infrastructure for payroll platforms and companies with distributed teams — delivering salaries to local bank accounts and mobile wallets in 10 currencies plus INR, on time, at transparent rates.',
+      proofLine: '10 currencies plus INR · All-in quoted rate · Single batch funding',
       previewTag: 'GLOBAL PAYROLL ENGINE',
       previewTitle: 'Monthly Payroll Run',
       previewBadge: '84 team members paid',
@@ -459,7 +459,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'KES',
           label: 'Nairobi Eng Team (14)',
-          sub: 'M-Pesa & PesaLink · Full net landed',
+          sub: 'Bank transfer · T+0* cleared',
           value: 'KES 4,250,000',
         },
         {
@@ -489,20 +489,20 @@ export const COMPANY_SECTORS: CompanySector[] = [
       label: 'Predictable payday delivery',
       value: '<2 hours',
       sub: 'average local delivery across major corridors',
-      body: 'Fund one domestic transfer with a locked exchange rate and route salaries directly over FAST, InstaPay, M-Pesa, Faster Payments, SEPA, PIX, SPEI, and UAEFTS so every team member gets paid on payday.',
+      body: 'Fund one domestic transfer with a locked exchange rate and route salaries directly over SWIFT and local bank transfers so every team member gets paid on payday.',
     },
     capabilitiesHeading: 'Capabilities',
     capabilities: [
       {
         num: '01',
         title: 'Batch payouts in one request',
-        text: 'Upload a CSV or trigger one API batch call to pay your entire global workforce across 30+ countries.',
+        text: 'Upload a CSV or trigger one API batch call to pay your entire global workforce across 10 currencies plus INR.',
         icon: 'webhook',
       },
       {
         num: '02',
         title: 'Local bank & mobile money rails',
-        text: 'Deliver directly into local IBANs, sort codes, CLABE accounts, or mobile wallets like M-Pesa.',
+        text: 'Deliver directly into local IBANs, sort codes, CLABE accounts, through our banking partners.',
         icon: 'send',
       },
       {
@@ -554,7 +554,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     worksWith: [
       {
         title: 'Payout',
-        text: 'Disburse local-currency salaries and contractor invoices over local rails in 30+ countries.',
+        text: 'Disburse local-currency salaries and contractor invoices over local rails in 10 currencies plus INR.',
         to: '/solutions/payout',
       },
       {
@@ -597,7 +597,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     hero: {
       headline: 'Move trade payments across borders — faster and cheaper.',
       intro:
-        'NixaFin replaces slow, expensive SWIFT chains with direct routes to banks in 30+ countries. Collect export invoices in your company’s name, pay overseas suppliers locally, and automate e-FIRA & Form A2.',
+        'NixaFin replaces slow, expensive SWIFT chains with direct routes to banks in 10 currencies plus INR. Collect export invoices in your company’s name, pay overseas suppliers locally, and automate e-FIRA & Form A2.',
       proofLine: '10+ live currencies · Client-named account · e-FIRA & e-VRC support',
       previewTag: 'CROSS-BORDER TRADE LEDGER',
       previewTitle: 'Import & Export Settlement',
@@ -649,7 +649,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '01',
         title: 'Multi-currency trade payments',
-        text: 'Collect from buyers and pay manufacturers across 30+ countries without double INR conversion.',
+        text: 'Collect from buyers and pay manufacturers across 10 currencies plus INR without double INR conversion.',
         icon: 'globe',
       },
       {
@@ -741,7 +741,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Payout',
-        text: 'Pay raw-material suppliers and freight partners over domestic rails across 30+ countries.',
+        text: 'Pay raw-material suppliers and freight partners over domestic rails across 10 currencies plus INR.',
         to: '/solutions/payout',
       },
       {
@@ -764,163 +764,6 @@ export const COMPANY_SECTORS: CompanySector[] = [
         title: 'Saving 2–3 days per container release with direct local vendor payouts',
         summary:
           'Paying Gulf suppliers via UAEFTS rather than correspondent wires got shipping bills cleared the same afternoon.',
-      },
-    ],
-  },
-  {
-    slug: 'luxury',
-    name: 'Luxury',
-    summary: 'High-value client collections and discreet, white-glove treasury settlement.',
-    hero: {
-      headline: 'Cross-border payments built for high-value commerce.',
-      intro:
-        'Your clients are global. Their payment experience should be too. NixaFin moves high-value transactions across currencies and borders with the speed, discretion, and regulatory precision luxury houses expect.',
-      proofLine: 'Named entity accounts · White-glove FX desk · Transparent wholesale rates',
-      previewTag: 'PRIVATE CLIENT & BESPOKE TREASURY',
-      previewTitle: 'High-Value Settlements',
-      previewBadge: 'Dedicated FX desk',
-      rows: [
-        {
-          tag: 'SWIFT',
-          label: 'Geneva Boutique Consignment',
-          sub: 'Named USD SWIFT · MT103 settled same day',
-          value: '+$3,20,000',
-        },
-        {
-          tag: 'AED',
-          label: 'Dubai Flagship Collector',
-          sub: 'UAEFTS · Verified KYB clearance',
-          value: '+AED 8,90,000',
-        },
-        {
-          tag: 'GBP',
-          label: 'Mayfair Private Acquisition',
-          sub: 'Faster Payments · Full net landed',
-          value: '+£1,85,000',
-        },
-        {
-          tag: 'EUR',
-          label: 'Milan Craft Atelier Settlement',
-          sub: 'SEPA · Rate locked',
-          value: '€1,40,000',
-        },
-      ],
-    },
-    story: {
-      title: 'Why luxury is different',
-      paragraphs: [
-        'High-value transactions carry requirements standard retail processors were never built to handle. Large ticket sizes stall on arbitrary card limits, multi-jurisdiction clients expect to pay in their home currency, and clumsy wire instructions erode the bespoke purchase experience.',
-        'Failed cards and multi-day SWIFT delays don’t belong beside fine jewellery, art, or private acquisitions.',
-      ],
-      highlight:
-        'NixaFin’s direct banking and named SWIFT network settles large cross-border transfers with institutional FX clarity, dedicated relationship managers, and streamlined compliance.',
-    },
-    stat: {
-      label: 'Dedicated institutional execution',
-      value: '$0 cut',
-      sub: 'all-in quoted rates shown upfront',
-      body: 'Every high-value transfer is supported by GIFT City & local banking compliance, pre-verified documentation, and named beneficiary details so six-figure receipts clear smoothly without surprise wire deductions.',
-    },
-    capabilitiesHeading: 'Capabilities',
-    capabilities: [
-      {
-        num: '01',
-        title: 'High-value transfer limits',
-        text: 'Settle five- and six-figure commercial and private-client invoices cleanly without retail card caps.',
-        icon: 'landmark',
-      },
-      {
-        num: '02',
-        title: 'Multi-currency client acceptance',
-        text: 'Buyers pay locally in USD, EUR, GBP, AED, or SGD while you hold or settle cleanly in INR.',
-        icon: 'globe',
-      },
-      {
-        num: '03',
-        title: 'Named USD SWIFT accounts',
-        text: 'Clients wire directly to an account titled in your exact house or gallery legal name.',
-        icon: 'layers',
-      },
-      {
-        num: '04',
-        title: 'Wholesale FX transparency',
-        text: 'Access tight dealer FX pricing locked upfront via dashboard or directly with our treasury desk.',
-        icon: 'lock',
-      },
-      {
-        num: '05',
-        title: 'Enhanced compliance built in',
-        text: 'Structured KYB, provenance-ready transaction packs, MT103 UETRs, and e-FIRA / e-VRC files.',
-        icon: 'shield',
-      },
-      {
-        num: '06',
-        title: 'Discreet white-glove support',
-        text: 'Direct WhatsApp and phone coordination with senior FX specialists from quote through settlement.',
-        icon: 'send',
-      },
-    ],
-    useCasesHeading: 'Use cases',
-    useCasesIntro:
-      'Trusted for high-value cross-border settlements where timing, legal naming, and discrete support matter.',
-    useCases: [
-      {
-        title: 'Fine jewellery & gems',
-        text: 'Settle international wholesale consignments and private collector commissions across Dubai, Antwerp, Geneva, and US buyers.',
-      },
-      {
-        title: 'Art & auctions',
-        text: 'Enable overseas collectors and auction galleries to settle high-ticket invoices locally or by named USD SWIFT.',
-      },
-      {
-        title: 'Luxury retail & bespoke ateliers',
-        text: 'Accept multi-currency deposits and pay European or Gulf artisans promptly with locked FX margins.',
-      },
-      {
-        title: 'Real estate & premium assets',
-        text: 'Handle cross-border reservation deposits and closing milestones with full compliance audit trails.',
-      },
-      {
-        title: 'Private client concierge',
-        text: 'Coordinate urgent multi-currency disbursements across 30+ countries with dedicated desk backing.',
-      },
-    ],
-    worksWith: [
-      {
-        title: 'Named USD SWIFT',
-        text: 'Give international buyers and auction houses dedicated USD SWIFT accounts in your legal house name.',
-        to: '/solutions/named-usd-swift',
-      },
-      {
-        title: 'Payin',
-        text: 'Provide clean domestic wire or local rail payment instructions tailored to each client currency.',
-        to: '/solutions/payin',
-      },
-      {
-        title: 'E-Wallets',
-        text: 'Hold USD, EUR, GBP, and AED client receipts and settle artisan or partner bills directly.',
-        to: '/solutions/e-wallets',
-      },
-      {
-        title: 'Global Account',
-        text: 'Provision bespoke virtual client accounts per transaction or boutique showroom.',
-        to: '/solutions/virtual-account',
-      },
-    ],
-    stories: [
-      {
-        tag: 'Case study · Fine Jewellery Exports',
-        date: 'Mumbai · Geneva & Dubai Corridors',
-        title: 'Settling $300k+ international boutique consignments on the same day',
-        summary:
-          'Named USD SWIFT accounts paired with bank verification letters passed strict Swiss buyer compliance checks immediately, with full invoice value credited without deductions.',
-      },
-      {
-        tag: 'Case study · Luxury Interior & Design',
-        date: 'New Delhi · Milan & London Studios',
-        title: 'Coordinating multi-currency artisan retainers across Europe and the Gulf',
-        summary:
-          'Holding EUR and AED balances eliminated double conversion losses across bespoke architectural commission milestones.',
       },
     ],
   },

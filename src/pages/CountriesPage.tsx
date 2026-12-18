@@ -24,12 +24,11 @@ export function CountriesPage() {
       <section className="border-b border-line bg-lavender/65 pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 sm:px-6 lg:px-10">
           <h1 className="max-w-4xl font-heading text-[clamp(38px,5.6vw,74px)] leading-[0.98] font-semibold tracking-[-0.045em] text-ink">
-            Pay and get paid in {COUNTRIES.length} countries.
+            10 live currencies plus INR collection and payout.
           </h1>
           <p className="max-w-2xl text-[18px] leading-relaxed text-muted-ink">
             Live settlement across USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, BTN and INR
-            via our banking partners. Additional corridors across Asia, the Middle East, Africa,
-            Europe and the Americas are marked Coming soon or available on request.
+            through our banking partners. Other corridors on request. Ask our team.
           </p>
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-4">

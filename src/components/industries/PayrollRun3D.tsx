@@ -19,9 +19,9 @@ const PAYROLL_TEAMS: PayrollTeamRow[] = [
   {
     code: 'KES',
     team: 'Nairobi Eng Team (14)',
-    sub: 'M-Pesa & PesaLink',
+    sub: 'Bank transfer · AED',
     amount: 'KES 4,250,000',
-    toastSub: 'KES 4,250,000 · M-Pesa · full net landed',
+    toastSub: 'AED 1,25,000 · Bank transfer · T+0* cleared',
   },
   {
     code: 'GBP',
@@ -241,7 +241,7 @@ export function PayrollRun3D() {
                 <span className="nxy-ts-live" />
               </span>
               <span ref={toastSubRef} className="nxy-t2">
-                KES 4,250,000 · M-Pesa · full net landed
+                AED 1,25,000 · Bank transfer · T+0* cleared
               </span>
             </div>
           </div>

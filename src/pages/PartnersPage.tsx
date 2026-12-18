@@ -51,7 +51,7 @@ export function PartnersPage() {
             {
               Icon: Globe2,
               title: 'Exchange Houses & PSPs',
-              body: 'Expand INR collection and payout reach as well as 10+ live settlement currencies through our licensed partner network.',
+              body: 'Expand INR collection and payout reach as well as 10 live settlement currencies through our banking partners.',
             },
             {
               Icon: Building2,

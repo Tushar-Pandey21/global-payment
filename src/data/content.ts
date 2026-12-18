@@ -42,15 +42,15 @@ export const LICENSED_PARTNERS = [
 export const PILLARS = [
   {
     title: 'Different banks',
-    text: 'Pay into your recipient’s bank account in any of the 30 countries we cover.',
+    text: 'Pay into your recipient’s business bank account in any of our 10 live currencies.',
   },
   {
     title: 'Different currencies',
-    text: 'Rupee, dollar, euro, pound, dirham and more, at a locked rate.',
+    text: 'USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, plus INR and BTN at one all-in quoted rate.',
   },
   {
     title: 'Different rails',
-    text: 'UPI, SWIFT, local transfers, cards and wallets, on one route.',
+    text: 'SWIFT and bank transfers, on one route.',
   },
 ];
 
@@ -91,14 +91,19 @@ export const TESTIMONIALS: {
 
 export const HOME_FAQS = [
   {
-    question: 'Which countries and currencies are live?',
+    question: 'Which currencies and corridors are live?',
     answer:
-      'We operate live settlement across 10 major currencies — USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF and AED — plus BTN and INR collection and payout through our banking partners. Other corridors on our countries page are available on request or coming soon.',
+      'Live today: 10 account currencies (USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED) plus INR and BTN collection and payout through our banking partners. Other corridors are on request.',
+  },
+  {
+    question: 'Is there a minimum amount?',
+    answer:
+      'Yes. The indicative minimum is USD 100,000 equivalent per conversion.',
   },
   {
     question: 'How long does a transfer take?',
     answer:
-      'Indicative settlement is T+0* on cleared funds when complete supporting documents are submitted before the 1:30 PM IST conversion cut-off (with INR credit typically by 3:30 PM IST). Timelines vary by corridor, receiving bank, and compliance checks.',
+      'T+0* on cleared funds with complete documents when received before the 1:30 PM IST conversion cut-off (indicative INR credit at 3:30 PM IST). Typical times vary by corridor.',
   },
   {
     question: 'What does it cost?',
@@ -117,12 +122,12 @@ export const HOME_FAQS = [
   },
   {
     question: 'Who provides the service?',
-    answer: 'NixaFin services are provided through licensed partners, including an IFSCA-authorised provider and its banking partners.',
+    answer: 'NixaFin works with banking partners. Accounts are held in your company’s own name.',
   },
   {
     question: 'What if something goes wrong or I need a refund?',
     answer:
-      'If a transfer can’t be completed, the full amount is returned to your account. Our refund policy sets out timelines for each case.',
+      'If a transfer can’t be completed, we return the funds as set out in our refund policy.',
   },
 ];
 
@@ -169,50 +174,50 @@ export const COMPLIANCE_CARDS = [
   {
     country: 'India',
     flag: 'in',
-    authority: 'GIFT City IFSC · FIU-IND',
+    authority: 'GIFT City · FIU-IND',
     rail: 'INR collection & payout via banking partner',
     photo: '/photos/india-1.jpg',
-    to: '/countries',
+    to: '/countries/india',
   },
   {
     country: 'UAE',
     flag: 'ae',
     authority: 'Live corridor · AED',
-    rail: 'T+0* on cleared funds & documents',
+    rail: 'T+0* on cleared funds',
     photo: '/photos/uae-1.jpg',
     to: '/countries/united-arab-emirates',
   },
   {
-    country: 'Saudi Arabia',
-    flag: 'sa',
-    authority: 'SARIE corridor',
-    rail: 'On request · Coming soon',
-    photo: '/photos/saudi-arabia-1.jpg',
-    to: '/countries/saudi-arabia',
+    country: 'United States',
+    flag: 'us',
+    authority: 'Live corridor · USD',
+    rail: 'T+0* on cleared funds',
+    photo: '/photos/usa-1.jpg',
+    to: '/countries/united-states',
   },
   {
-    country: 'Qatar',
-    flag: 'qa',
-    authority: 'QPS corridor',
-    rail: 'On request · Coming soon',
-    photo: '/photos/qatar-1.jpg',
-    to: '/countries/qatar',
+    country: 'United Kingdom',
+    flag: 'gb',
+    authority: 'Live corridor · GBP',
+    rail: 'T+0* on cleared funds',
+    photo: '/photos/uk-1.jpg',
+    to: '/countries/united-kingdom',
   },
   {
-    country: 'Kenya',
-    flag: 'ke',
-    authority: 'M-Pesa & PesaLink',
-    rail: 'Coming soon',
-    photo: '/photos/kenya-1.jpg',
-    to: '/countries/kenya',
+    country: 'Eurozone',
+    flag: 'eu',
+    authority: 'Live corridor · EUR',
+    rail: 'T+0* on cleared funds',
+    photo: '/photos/eurozone-1.jpg',
+    to: '/countries/eurozone',
   },
   {
-    country: 'Philippines',
-    flag: 'ph',
-    authority: 'InstaPay corridor',
-    rail: 'Coming soon',
-    photo: '/photos/philippines-1.jpg',
-    to: '/countries/philippines',
+    country: 'Singapore',
+    flag: 'sg',
+    authority: 'Live corridor · SGD',
+    rail: 'T+0* on cleared funds',
+    photo: '/photos/singapore-1.jpg',
+    to: '/countries/singapore',
   },
 ];
 
@@ -242,7 +247,7 @@ export const POLICIES: Policy[] = [
       },
       {
         heading: 'Who we share it with',
-        body: 'Licensed banking and payment partners that process your transfers, identity verification providers, and regulators or law enforcement when the law requires it. Each partner is bound by confidentiality obligations.',
+        body: 'Our banking partners that process your transfers, identity verification providers, and regulators or law enforcement when the law requires it. Each partner is bound by confidentiality obligations.',
       },
       {
         heading: 'How long we keep it',
@@ -263,7 +268,7 @@ export const POLICIES: Policy[] = [
     sections: [
       {
         heading: 'Our services',
-        body: 'Nixafin arranges cross-border collections, payouts and currency conversion through licensed partner institutions. We are not a bank and do not accept deposits.',
+        body: 'Nixafin arranges cross-border collections, payouts and currency conversion through our banking partners. We are not a bank and do not accept deposits.',
       },
       {
         heading: 'Eligibility',
@@ -325,7 +330,7 @@ export const POLICIES: Policy[] = [
       },
       {
         heading: 'Cancelling a transfer',
-        body: 'You can cancel a transfer free of charge until it has been sent to the payout partner. After that, cancellation depends on the recipient bank and may not be possible.',
+        body: 'You can cancel a transfer at no cost until it has been sent to the payout partner. After that, cancellation depends on the recipient bank and may not be possible.',
       },
       {
         heading: 'Currency differences',

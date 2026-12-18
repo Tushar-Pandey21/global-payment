@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { IllustrativeTag } from '../ui/IllustrativeTag';
 
 interface VirtualAccountItem {
   buyer: string;
@@ -37,7 +38,7 @@ const ACCOUNTS: VirtualAccountItem[] = [
     no: 'Client-named EUR',
     detailKey: 'Flow',
     detailVal: 'Collect → INR',
-    rail: 'SEPA / SWIFT',
+    rail: 'Bank transfer',
     amt: '€48,600.00',
     accent: 'linear-gradient(135deg, #0b7f89, #09626b)',
   },
@@ -50,7 +51,7 @@ const ACCOUNTS: VirtualAccountItem[] = [
     no: 'Client-named GBP',
     detailKey: 'Flow',
     detailVal: 'Collect → INR',
-    rail: 'Faster Payments',
+    rail: 'Bank transfer',
     amt: '£22,150.00',
     accent: 'linear-gradient(135deg, #6d28d9, #5422ab)',
   },
@@ -63,7 +64,7 @@ const ACCOUNTS: VirtualAccountItem[] = [
     no: 'Client-named AED',
     detailKey: 'Flow',
     detailVal: 'INR → AED',
-    rail: 'UAEFTS',
+    rail: 'Bank transfer',
     amt: 'AED 64,000',
     accent: 'linear-gradient(135deg, #b45309, #8d3f06)',
   },
@@ -255,7 +256,10 @@ export function VirtualAccount3D() {
       role="img"
       aria-label="Illustration: each buyer pays into their own global account number, and every payment is identified in one main business account"
     >
-      <div ref={stageRef} className="nxa-stage" aria-hidden="true">
+      <div ref={stageRef} className="nxa-stage relative" aria-hidden="true">
+        <div className="pointer-events-none absolute top-3 right-3 z-20">
+          <IllustrativeTag />
+        </div>
         <div ref={worldRef} className="nxa-world">
           {/* Buyer incoming trigger notification */}
           <div ref={buyerRef} className="nxa-buyer">
@@ -335,7 +339,7 @@ export function VirtualAccount3D() {
             <div className="nxa-bh">
               <div>
                 Your company settlement account
-                <small>Client-named · IFSCA-authorised partner</small>
+                <small>Client-named · Banking partner · Illustrative</small>
               </div>
               <span ref={countRef} className="nxa-count">
                 0 of 4 reconciled

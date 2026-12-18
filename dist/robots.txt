@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /solutions/e-wallets
+Disallow: /company/luxury
+Disallow: /regulatory
+
+Sitemap: https://nixafin.ai/sitemap.xml

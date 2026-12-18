@@ -67,8 +67,7 @@ function CountriesPanel() {
             Explore our coverage
           </span>
           <span className="text-[14.5px] leading-relaxed text-muted-ink">
-            Collect and pay out in {COUNTRIES.length} countries across {REGIONS.length} regions, over
-            local payment rails.
+            10 live currencies plus INR and BTN collection and payout, through our banking partners.
           </span>
         </div>
       </Link>
@@ -341,7 +340,6 @@ function ResourcesPanel() {
         </span>
         {[
           { to: '/onboarding', title: 'Onboarding documents' },
-          { to: '/regulatory', title: 'Regulatory status' },
           { to: '/pricing', title: 'Pricing explained' },
           { to: '/grievance', title: 'Complaints & grievance' },
         ].map((item) => (

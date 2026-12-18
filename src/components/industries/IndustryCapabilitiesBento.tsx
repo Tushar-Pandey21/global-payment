@@ -122,9 +122,9 @@ function FintechVirtualIbanDrawer() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1450);
   const items = [
-    { flag: 'eu', ccy: 'EUR · SEPA', acct: 'DE89 3704 0044 ·· 8120', bal: '€64,200' },
+    { flag: 'eu', ccy: 'EUR · Bank transfer', acct: 'DE89 3704 0044 ·· 8120', bal: '€64,200' },
     { flag: 'us', ccy: 'USD · ACH', acct: '0260 7315 0 ·· 4491', bal: '$118,500' },
-    { flag: 'ae', ccy: 'AED · UAEFTS', acct: 'AE07 0331 2345 ·· 0019', bal: 'AED 92,000' },
+    { flag: 'ae', ccy: 'AED · Bank transfer', acct: 'AE07 0331 2345 ·· 0019', bal: 'AED 92,000' },
     { flag: 'gb', ccy: 'GBP · FPS', acct: '04-00-75 ·· 391042', bal: '£41,800' },
   ];
   const active = tick % items.length;
@@ -189,7 +189,7 @@ function FintechPayinPayoutBridge() {
               <FlagIcon code="us" className="w-4 rounded-[2px]" />
               <FlagIcon code="eu" className="w-4 rounded-[2px]" />
             </div>
-            <div className="mt-1 text-[10.5px] font-semibold text-ink">ACH / SEPA</div>
+            <div className="mt-1 text-[10.5px] font-semibold text-ink">ACH / Bank transfer</div>
           </div>
 
           <div className="grid size-9 place-items-center rounded-full bg-indigo text-white shadow-sm">
@@ -206,7 +206,7 @@ function FintechPayinPayoutBridge() {
               <FlagIcon code="ae" className="w-4 rounded-[2px]" />
               <FlagIcon code="sg" className="w-4 rounded-[2px]" />
             </div>
-            <div className="mt-1 text-[10.5px] font-semibold text-ink">UAEFTS / FAST</div>
+            <div className="mt-1 text-[10.5px] font-semibold text-ink">Bank transfer / Bank transfer</div>
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between rounded-xl bg-lavender/70 px-3 py-2 font-mono text-[10.5px]">
@@ -355,10 +355,10 @@ function PspDestinationsMatrix() {
   const tick = useTicker(visible, 1250);
   const active = tick % 6;
   const markets = [
-    { flag: 'ae', code: 'UAE', rail: 'UAEFTS' },
-    { flag: 'sg', code: 'SGP', rail: 'FAST' },
+    { flag: 'ae', code: 'UAE', rail: 'Bank transfer' },
+    { flag: 'sg', code: 'SGP', rail: 'Bank transfer' },
     { flag: 'gb', code: 'GBR', rail: 'FPS' },
-    { flag: 'ke', code: 'KEN', rail: 'M-Pesa' },
+    { flag: 'ke', code: 'KEN', rail: 'Bank transfer' },
     { flag: 'br', code: 'BRA', rail: 'PIX' },
     { flag: 'mx', code: 'MEX', rail: 'SPEI' },
   ];
@@ -412,10 +412,10 @@ function PspLocalRailSpeed() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1300);
   const rails = [
-    { name: 'SEPA', region: 'Europe', time: 'T+0*', pct: '96%' },
-    { name: 'Faster Payments', region: 'UK', time: '12s', pct: '92%' },
-    { name: 'M-Pesa / PIX', region: 'KE · BR', time: '8s', pct: '94%' },
-    { name: 'UAEFTS', region: 'Dubai / UAE', time: '<45m', pct: '85%' },
+    { name: 'Bank transfer', region: 'Europe', time: 'T+0*', pct: '96%' },
+    { name: 'Bank transfer', region: 'UK', time: '12s', pct: '92%' },
+    { name: 'Bank transfer / PIX', region: 'KE · BR', time: '8s', pct: '94%' },
+    { name: 'Bank transfer', region: 'Dubai / UAE', time: '<45m', pct: '85%' },
   ];
   const active = tick % rails.length;
 
@@ -620,8 +620,8 @@ function PayrollLocalWalletsCard() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1300);
   const channels = [
-    { flag: 'ke', rail: 'M-Pesa Wallet', target: '+254 ·· 8192', tag: 'Mobile Money' },
-    { flag: 'de', rail: 'Local IBAN', target: 'DE89 ·· 4410', tag: 'SEPA' },
+    { flag: 'ke', rail: 'Bank transfer Wallet', target: '+254 ·· 8192', tag: 'Mobile Money' },
+    { flag: 'de', rail: 'Local IBAN', target: 'DE89 ·· 4410', tag: 'Bank transfer' },
     { flag: 'mx', rail: 'CLABE Bank', target: '0121 ·· 9031', tag: 'SPEI' },
     { flag: 'gb', rail: 'Sort Code', target: '04-00-75 ·· 218', tag: 'FPS' },
   ];
@@ -1025,9 +1025,9 @@ function LuxuryClientCurrencyRibbon() {
   const tick = useTicker(visible, 1300);
   const clients = [
     { flag: 'ch', city: 'Geneva', ccy: 'USD SWIFT', val: '+$320K' },
-    { flag: 'ae', city: 'Dubai', ccy: 'AED UAEFTS', val: '+AED 890K' },
+    { flag: 'ae', city: 'Dubai', ccy: 'AED Bank transfer', val: '+AED 890K' },
     { flag: 'gb', city: 'Mayfair', ccy: 'GBP FPS', val: '+£185K' },
-    { flag: 'sg', city: 'Singapore', ccy: 'SGD FAST', val: '+S$240K' },
+    { flag: 'sg', city: 'Singapore', ccy: 'SGD Bank transfer', val: '+S$240K' },
   ];
   const active = tick % clients.length;
 
@@ -1253,8 +1253,8 @@ function renderVisualForIndustry(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           badge="30-min Batch Lock Active"
           rows={[
             { tag: 'USD/INR', label: 'Wholesale Dealer Corridor Rate', value: '85.4200' },
-            { tag: 'EUR/INR', label: 'SEPA Batch Clearing Rate', value: '92.1400' },
-            { tag: 'AED/INR', label: 'UAEFTS Direct Treasury Rate', value: '23.2550' },
+            { tag: 'EUR/INR', label: 'Bank transfer Batch Clearing Rate', value: '92.1400' },
+            { tag: 'AED/INR', label: 'Bank transfer Direct Treasury Rate', value: '23.2550' },
           ]}
         />
       );
@@ -1289,7 +1289,7 @@ function renderVisualForIndustry(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           badge="All Invoices Synced"
           rows={[
             { tag: 'EUR', label: 'Hamburg Precision Mill · UTR #819201', value: '€48,200' },
-            { tag: 'AED', label: 'Jebel Ali Freight Settlement · UAEFTS', value: 'AED 92,500' },
+            { tag: 'AED', label: 'Jebel Ali Freight Settlement · Bank transfer', value: 'AED 92,500' },
             { tag: 'USD', label: 'Singapore Machinery Invoice · FX 85.42', value: '$64,000' },
           ]}
         />

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
+import { INDICATIVE_TERMS } from '../data/config';
 import {
   COUNTRIES,
   INDIA_ENTITY,
-  REGION_PRICING,
   getCorridorEntity,
   getCountryBySlug,
 } from '../data/countries';
@@ -17,7 +17,7 @@ export function CountryDetailPage() {
   const { slug } = useParams();
   const country = getCountryBySlug(slug);
   const [direction, setDirection] = useState<'send' | 'receive'>('send');
-  const [amountRaw, setAmountRaw] = useState('500000');
+  const [amountRaw, setAmountRaw] = useState(String(INDICATIVE_TERMS.defaultInrAmount));
 
   const isSend = direction === 'send';
   const targetEntity = useMemo(
@@ -26,63 +26,22 @@ export function CountryDetailPage() {
   );
 
   if (!country) {
-    return (
-      <div className="mx-auto max-w-2xl px-6 py-28 text-center">
-        <h1 className="font-heading text-4xl font-semibold text-ink">Country not found</h1>
-        <p className="mt-3 text-muted-ink">
-          Browse our 30 supported countries or ask our team about a custom corridor.
-        </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <ActionButton to="/countries" variant="primary">
-            All countries
-          </ActionButton>
-          <ActionButton to="/contact" variant="secondary">
-            Contact us
-          </ActionButton>
-        </div>
-      </div>
-    );
+    return <Navigate to="/countries" replace />;
   }
 
   const from = isSend ? INDIA_ENTITY : targetEntity;
   const to = isSend ? targetEntity : INDIA_ENTITY;
   const quote = calculateQuote(parseAmount(amountRaw), from, to);
-  const pricing = REGION_PRICING[country.region];
 
   const switchDirection = (next: 'send' | 'receive') => {
     if (next === direction) return;
     setDirection(next);
-    setAmountRaw(next === 'send' ? '500000' : String(Math.round(5000 * country.perUsd)));
+    setAmountRaw(
+      next === 'send'
+        ? String(INDICATIVE_TERMS.defaultInrAmount)
+        : String(Math.round(INDICATIVE_TERMS.minConversionUsd * country.perUsd))
+    );
   };
-
-  const fees = [
-    {
-      label: 'Transfer fee',
-      send: `${pricing.sendFee.toFixed(2)}% of amount`,
-      receive: `${pricing.receiveFee.toFixed(2)}% of amount`,
-    },
-    {
-      label: 'FX margin over mid-market',
-      send: `${pricing.margin.toFixed(2)}%`,
-      receive: `${pricing.margin.toFixed(2)}%`,
-    },
-    {
-      label: 'Minimum fee',
-      send: 'INR 421 (about $5)',
-      receive: `${country.currency} equivalent of $5`,
-    },
-    { label: 'Intermediary charges', send: 'None', receive: 'None' },
-    {
-      label: 'Settlement time',
-      send: `${country.settlement} via ${country.rail}`,
-      receive: 'Same day to your INR account',
-    },
-    {
-      label: 'Limit per transfer',
-      send: `Up to ${pricing.limit}`,
-      receive: 'No upper limit for export receipts',
-    },
-  ];
 
   const siblingCountries = COUNTRIES.filter(
     (c) => c.region === country.region && c.slug !== country.slug
@@ -116,8 +75,8 @@ export function CountryDetailPage() {
           </h1>
           <p className="max-w-xl text-[18px] leading-relaxed text-ink-soft">
             {isSend
-              ? `Pay people and businesses in ${country.name} in ${country.currencyName}, over ${country.rail}. See your quote before you confirm.`
-              : `Collect from customers in ${country.name} with local ${country.currency} account details, then convert to INR at a locked rate with an e-FIRA for every receipt.`}
+              ? `Pay businesses in ${country.name} in ${country.currencyName}, via ${country.rail}. See your quote before you confirm.`
+              : `Collect from customers in ${country.name} in ${country.currency}, then convert to INR at an all-in quoted rate with e-FIRA support for eligible transactions.`}
           </p>
 
           <dl className="grid grid-cols-2 gap-3">
@@ -203,32 +162,28 @@ export function CountryDetailPage() {
 
             <dl className="divide-y divide-line border-t border-line text-[14.5px]">
               <div className="flex justify-between py-3">
-                <dt className="text-ink-soft">Exchange rate</dt>
+                <dt className="text-ink-soft">Indicative rate (not a quote)</dt>
                 <dd className="font-mono font-bold text-ink">
                   1 {from.currency} = {formatRate(quote.rate)} {to.currency}
                 </dd>
               </div>
               <div className="flex justify-between py-3">
-                <dt className="text-ink-soft">Our fee ({quote.feePct.toFixed(2)}%)</dt>
-                <dd className="font-mono font-bold text-ink">
-                  {formatCurrency(quote.fee, from.currency)}
-                </dd>
-              </div>
-              <div className="flex justify-between py-3">
-                <dt className="text-ink-soft">Typical time</dt>
-                <dd className="font-bold text-emerald-700">
-                  {isSend ? country.settlement : 'Same day'}
-                </dd>
+                <dt className="text-ink-soft">Settlement</dt>
+                <dd className="font-bold text-emerald-700">{country.settlement}</dd>
               </div>
               <div className="flex items-baseline justify-between pt-4">
                 <dt className="font-bold text-ink">
-                  {isSend ? 'Recipient gets' : 'You receive'}
+                  {isSend ? 'Indicative payout' : 'Indicative INR'}
                 </dt>
                 <dd className="font-heading text-[28px] font-semibold tracking-tight text-indigo-dark">
                   {formatCurrency(quote.receive, to.currency)}
                 </dd>
               </div>
             </dl>
+            <p className="text-[12px] leading-relaxed text-muted-ink">
+              Minimum {INDICATIVE_TERMS.minConversionLabel} equivalent per conversion.{' '}
+              {INDICATIVE_TERMS.settlementFootnote}
+            </p>
 
             <ActionButton to="/contact" size="lg" className="w-full">
               {isSend
@@ -239,37 +194,21 @@ export function CountryDetailPage() {
         </div>
       </section>
 
-      {/* Fee Table */}
-      <section className="bg-lavender/65 py-16 sm:py-20">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:px-10">
-          <div>
-            <h2 className="font-heading text-[34px] font-semibold tracking-tight text-ink">
-              Your cost
+      {/* Pricing Summary */}
+      <section className="bg-lavender/65 py-14 sm:py-16">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+          <div className="rounded-[24px] border border-line bg-white p-7 sm:p-9">
+            <h2 className="font-heading text-[28px] font-semibold tracking-tight text-ink">
+              Pricing for {country.name}
             </h2>
-            <p className="mt-2 text-[16px] text-muted-ink">
-              Get a quote for {country.name} to see the fee, the exchange rate and the amount
-              received.
+            <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-muted-ink">
+              Pricing depends on corridor and volume. Your quote shows the fee, the all-in rate and
+              the amount that lands before you confirm.
             </p>
-          </div>
-          <div className="overflow-x-auto rounded-[24px] border border-line bg-white">
-            <table className="w-full min-w-[500px] border-collapse text-[15px]">
-              <thead>
-                <tr className="text-left text-[13px] text-muted-ink">
-                  <th className="px-6 py-4 font-bold">Fee</th>
-                  <th className="px-6 py-4 font-bold">Sending to {country.name}</th>
-                  <th className="px-6 py-4 font-bold">Receiving from {country.name}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fees.map((f) => (
-                  <tr key={f.label} className="border-t border-line">
-                    <th className="px-6 py-4 text-left font-bold text-ink">{f.label}</th>
-                    <td className="px-6 py-4 text-ink-soft">{f.send}</td>
-                    <td className="px-6 py-4 text-ink-soft">{f.receive}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <p className="mt-2 text-[14px] font-medium text-ink-soft">
+              Minimum {INDICATIVE_TERMS.minConversionLabel} equivalent per conversion.{' '}
+              {INDICATIVE_TERMS.settlementFootnote}
+            </p>
           </div>
         </div>
       </section>
@@ -286,7 +225,7 @@ export function CountryDetailPage() {
                   'Invoice, contract or proforma for the payment',
                   `Recipient’s ${country.payoutMethod.toLowerCase()} and full name`,
                   'Purpose of payment code (for example S0802 for software services)',
-                  'Form A2 declaration, generated for you in the dashboard',
+                  'Form A2 declaration, where required',
                 ]
               : [
                   `Export invoice or service agreement with the ${country.name} customer`,

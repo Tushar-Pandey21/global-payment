@@ -29,9 +29,8 @@ export function FilmSection() {
         </div>
 
         <p className="max-w-[46ch] text-[17px] leading-relaxed text-muted-ink lg:pb-2">
-          People and businesses work across borders, but moving money between them is still
-          complicated. NixaFin brings banks, currencies and rails together on one route from sender
-          to receiver.
+          Businesses trade across borders, but moving money between them is still complicated.
+          NixaFin brings banks, currencies and rails together on one route from sender to receiver.
         </p>
       </div>
 

@@ -12,12 +12,13 @@ import { ContactPage } from './pages/ContactPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { CompanySectorPage } from './pages/CompanySectorPage';
 import { AboutPage } from './pages/AboutPage';
-import { RegulatoryPage } from './pages/RegulatoryPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PricingPage } from './pages/PricingPage';
 import { GrievancePage } from './pages/GrievancePage';
 import { PartnersPage } from './pages/PartnersPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { RouteMeta } from './components/layout/RouteMeta';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -85,6 +86,7 @@ function ScrollManager() {
 export function App() {
   return (
     <BrowserRouter>
+      <RouteMeta />
       <ScrollManager />
       <div className="flex min-h-screen flex-col bg-white text-ink">
         <SiteHeader />
@@ -94,10 +96,12 @@ export function App() {
             <Route path="/countries" element={<CountriesPage />} />
             <Route path="/countries/:slug" element={<CountryDetailPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
+            <Route path="/solutions/e-wallets" element={<Navigate to="/solutions" replace />} />
             <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
+            <Route path="/company/luxury" element={<Navigate to="/" replace />} />
             <Route path="/company/:slug" element={<CompanySectorPage />} />
             <Route path="/about" element={<AboutPage />} />
-            <Route path="/regulatory" element={<RegulatoryPage />} />
+            <Route path="/regulatory" element={<Navigate to="/" replace />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/grievance" element={<GrievancePage />} />
@@ -105,7 +109,7 @@ export function App() {
             <Route path="/case-studies" element={<CaseStudiesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/policies/:slug" element={<PolicyPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <SiteFooter />

@@ -105,7 +105,7 @@ export function SiteFooter() {
       title: 'Coverage',
       links: [
         ...REGIONS.map((r) => ({ to: '/countries', label: r })),
-        { to: '/countries', label: `All ${COUNTRIES.length} countries` },
+        { to: '/countries', label: 'Currencies and corridors' },
       ],
     },
     {
@@ -123,7 +123,6 @@ export function SiteFooter() {
     {
       title: 'Legal',
       links: [
-        { to: '/regulatory', label: 'Regulatory status' },
         { to: '/grievance', label: 'Grievance contact' },
         ...POLICIES.map((p) => ({ to: `/policies/${p.slug}`, label: p.title })),
       ],
@@ -324,8 +323,8 @@ export function SiteFooter() {
             ))}
           </ul>
           <p className="max-w-2xl leading-relaxed text-balance md:text-right">
-            © {new Date().getFullYear()} NixaFin. Services are provided through licensed partners.
-            Availability and features vary by country.
+            © {new Date().getFullYear()} NixaFin. Services are provided through our banking
+            partners. Availability and features vary by corridor.
           </p>
         </div>
       </div>

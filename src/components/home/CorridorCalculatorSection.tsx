@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeftRight, ChevronDown, Pencil } from 'lucide-react';
+import { INDICATIVE_TERMS } from '../../data/config';
 import {
   ALL_CORRIDOR_ENTITIES,
   POPULAR_FLAGS,
@@ -14,7 +15,7 @@ import {
 } from '../../lib/fx';
 import { FlagIcon } from '../ui/FlagIcon';
 
-const QUICK_TARGETS = ['ae', 'gb', 'us', 'sg', 'sa', 'ke'] as const;
+const QUICK_TARGETS = ['ae', 'gb', 'us', 'sg', 'au', 'ca'] as const;
 
 export function CorridorCalculatorSection({
   initialFrom = 'in',
@@ -27,7 +28,10 @@ export function CorridorCalculatorSection({
   const [toCode, setToCode] = useState(initialTo);
   const [hoveredTo, setHoveredTo] = useState<string | null>(null);
   const [rawAmount, setRawAmount] = useState(() =>
-    formatEditableAmount('100000', getCorridorEntity(initialFrom, 'in').currency)
+    formatEditableAmount(
+      String(INDICATIVE_TERMS.defaultInrAmount),
+      getCorridorEntity(initialFrom, 'in').currency
+    )
   );
 
   const activeToCode = hoveredTo ?? toCode;
@@ -323,7 +327,7 @@ export function CorridorCalculatorSection({
               })}
             </div>
             <span className="text-[12px] text-muted-ink">
-              Indicative rates. Your quote confirms the exact amount.
+              Indicative only. Minimum {INDICATIVE_TERMS.minConversionLabel} equivalent per conversion.
             </span>
           </div>
 
@@ -386,10 +390,18 @@ export function CorridorCalculatorSection({
               <div className="flex items-center gap-2 text-[12.5px] text-muted-ink">
                 <FlagIcon code={to.flag} className="w-4.5 shrink-0 rounded-full" />
                 <span>
-                  <strong className="font-semibold text-ink">{to.name}</strong> · Paid via {to.rail}
+                  <strong className="font-semibold text-ink">{to.name}</strong> · Paid by bank transfer
                 </span>
               </div>
             </div>
+          </div>
+
+          <div className="mt-5 border-t border-line/70 pt-3 text-[12px] leading-relaxed text-muted-ink">
+            <p className="font-medium text-ink-soft">
+              Indicative only. Minimum {INDICATIVE_TERMS.minConversionLabel} equivalent per
+              conversion. Your quote confirms the exact amount.
+            </p>
+            <p className="mt-0.5">{INDICATIVE_TERMS.settlementFootnote}</p>
           </div>
         </div>
       </div>

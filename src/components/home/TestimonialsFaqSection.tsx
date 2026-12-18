@@ -190,7 +190,20 @@ export function TestimonialsFaqSection() {
                   <div className={`faq-answer ${isOpen ? 'faq-answer--open' : ''}`}>
                     <div className="faq-answer-body">
                       <p className="pb-5 text-[15.5px] leading-relaxed text-muted-ink">
-                        {item.answer}
+                        {item.answer.includes('refund policy') ? (
+                          <>
+                            If a transfer can’t be completed, we return the funds as set out in our{' '}
+                            <Link
+                              to="/policies/refund-policy"
+                              className="font-semibold text-indigo-dark underline hover:text-indigo"
+                            >
+                              refund policy
+                            </Link>
+                            .
+                          </>
+                        ) : (
+                          item.answer
+                        )}
                       </p>
                     </div>
                   </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { IllustrativeTag } from '../ui/IllustrativeTag';
 
 export function NamedSwiftCard3D() {
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -123,23 +124,23 @@ export function NamedSwiftCard3D() {
             </div>
 
             <div className="nxsc-nm">
-              NixaFin Fintech Pvt Ltd
-              <small>Registered in your exact legal name</small>
+              Your Company Pvt Ltd
+              <small>Registered in your exact legal name · Illustrative</small>
             </div>
 
             <div className="nxsc-r nxsc-r-foot">
               <span className="nxsc-bt">•••• 4821</span>
-              <span className="nxsc-rails">SWIFT · Fedwire · ACH</span>
+              <span className="nxsc-rails">SWIFT · Bank transfer</span>
             </div>
           </div>
         </div>
 
-        {/* Floating Chip 1: SWIFT / BIC & Fedwire */}
+        {/* Floating Chip 1: SWIFT / BIC */}
         <div className="nxsc-chip nxsc-c1">
           <i>BIC</i>
           <div>
-            <b>SWIFT / BIC · Partner Bank</b>
-            <small>Active · Dedicated USD</small>
+            <b>SWIFT BIC · XXXXUS33XXX</b>
+            <small>Illustrative · Dedicated USD</small>
           </div>
         </div>
 
@@ -148,8 +149,11 @@ export function NamedSwiftCard3D() {
           <i>WIRE</i>
           <div>
             <b>Meridian Oilfield Corp</b>
-            <small>+$1,45,000 · MT103 same day</small>
+            <small>+$1,45,000 · T+0* cleared · Illustrative</small>
           </div>
+        </div>
+        <div className="pointer-events-none absolute top-3 right-3 z-20">
+          <IllustrativeTag />
         </div>
       </div>
     </div>

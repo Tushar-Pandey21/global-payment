@@ -442,7 +442,7 @@ export function SolutionDetailPage() {
                   Built for B2B compliance
                 </span>
                 <h3 className="mt-2 font-heading text-[clamp(24px,2.6vw,32px)] leading-snug font-semibold">
-                  Provided through licensed partners, with document-backed settlement.
+                  Provided through our banking partners, with document-backed settlement.
                 </h3>
                 <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-white/85">
                   Every business completes KYB verification before transacting. Quotes show the
@@ -456,12 +456,6 @@ export function SolutionDetailPage() {
                 >
                   Onboarding documents
                   <ArrowRight className="size-4" />
-                </Link>
-                <Link
-                  to="/regulatory"
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/25 px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  Regulatory status
                 </Link>
               </div>
             </div>

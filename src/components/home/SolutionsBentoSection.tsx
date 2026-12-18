@@ -261,8 +261,8 @@ export function SolutionsBentoSection() {
           </h2>
           <div className="flex flex-col items-start gap-5">
             <p className="max-w-[46ch] text-[16px] leading-relaxed text-muted-ink">
-              Collect from customers abroad, pay suppliers and staff in their own currency, and see
-              the fee and rate before every transfer, through licensed partners in each country.
+              Collect from customers abroad, pay suppliers and partners in their own currency, and
+              see the fee and rate before every transfer.
             </p>
             <a
               href={CONTACT.whatsappHref}
@@ -307,8 +307,8 @@ export function SolutionsBentoSection() {
                 Cross-border payments.
               </h3>
               <p className="max-w-[46ch] text-[15px] leading-relaxed text-muted-ink">
-                Payouts through local rails in 30 countries across Asia, the Middle East, Africa,
-                Europe and the Americas, on one route with a locked rate.
+                Payouts in 10 currencies plus INR and BTN through our banking partners, on one
+                route at an all-in quoted rate.
               </p>
             </div>
           </li>
@@ -342,11 +342,11 @@ export function SolutionsBentoSection() {
                 Local rails. Local currencies.
               </p>
               <h3 className="font-heading text-[clamp(22px,2.2vw,28px)] leading-tight font-semibold tracking-[-0.025em] text-ink">
-                30 countries, one route.
+                10 currencies, one route.
               </h3>
               <p className="max-w-[46ch] text-[15px] leading-relaxed text-muted-ink">
-                Pay into bank accounts and wallets in your recipient’s own currency, over the rail
-                they already use.
+                Pay into business bank accounts in your recipient’s own currency via SWIFT or local
+                bank transfer.
               </p>
             </div>
           </li>
@@ -361,8 +361,7 @@ export function SolutionsBentoSection() {
                 Built-in compliance.
               </h3>
               <p className="max-w-[46ch] text-[15px] leading-relaxed text-muted-ink">
-                Identity and sanctions checks on every transfer, through licensed partners in each
-                country.
+                Identity and sanctions checks on every transfer.
               </p>
             </div>
           </li>
@@ -374,7 +373,7 @@ export function SolutionsBentoSection() {
             to="/solutions"
             className="text-[14.5px] font-bold text-indigo-dark hover:underline"
           >
-            Compare all 5 NixaFin solutions →
+            Explore NixaFin solutions →
           </Link>
         </div>
       </div>

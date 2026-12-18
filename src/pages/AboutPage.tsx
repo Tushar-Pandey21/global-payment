@@ -25,8 +25,7 @@ export function AboutPage() {
           </h1>
           <p className="max-w-2xl text-[17.5px] leading-relaxed text-muted-ink">
             NixaFin connects Indian exporters, importers, SaaS businesses, and regulated financial
-            institutions to global settlement rails through licensed banking and IFSCA-authorised
-            partners.
+            institutions to global settlement rails through our banking partners.
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             <ActionButton to="/contact" size="lg">
@@ -72,7 +71,7 @@ export function AboutPage() {
 
       <section className="border-t border-line bg-lavender/45 py-14 sm:py-18">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <div className="rounded-[24px] border border-line bg-white p-7">
               <Users className="size-6 text-indigo" />
               <h3 className="mt-4 font-heading text-[20px] font-semibold text-ink">
@@ -81,16 +80,6 @@ export function AboutPage() {
               <p className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">
                 Led by cross-border payments, treasury, and compliance operators across GIFT City
                 (Gandhinagar) and Vadodara, working directly with finance teams and partner banks.
-              </p>
-            </div>
-            <div className="rounded-[24px] border border-line bg-white p-7">
-              <ShieldCheck className="size-6 text-indigo" />
-              <h3 className="mt-4 font-heading text-[20px] font-semibold text-ink">
-                Partner-Led Settlement
-              </h3>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">
-                Services are provided through licensed partners, including an IFSCA-authorised
-                provider and its banking partners, with full KYB and document verification.
               </p>
             </div>
             <div className="rounded-[24px] border border-line bg-white p-7">
