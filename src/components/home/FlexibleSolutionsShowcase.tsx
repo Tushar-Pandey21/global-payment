@@ -458,8 +458,8 @@ export function FlexibleSolutionsShowcase() {
     <div ref={rootRef} className="nx-flex">
       <div className="sec">
         <div className="grid">
-          <article className="card A w2 rv" data-k="a">
-            <h3>
+          <article className="card A w3 rv" data-k="a" style={{ minHeight: 370 }}>
+            <h3 style={{ maxWidth: 'none' }}>
               <span className="ey">COLLECT</span>Collect from overseas buyers by bank transfer
             </h3>
             <button
@@ -472,7 +472,7 @@ export function FlexibleSolutionsShowcase() {
               </svg>
             </button>
             <div className="wedge grain" />
-            <div className="brw ui" style={{ left: 26, right: 26, top: 108 }}>
+            <div className="brw ui" style={{ left: 26, right: 26, top: 120 }}>
               <div className="bar" style={{ justifyContent: 'space-between' }}>
                 <div className="flex items-center gap-1.5">
                   <i />
@@ -512,50 +512,6 @@ export function FlexibleSolutionsShowcase() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </article>
-
-          <article className="card B rv" data-k="b">
-            <h3>
-              <span className="ey">SEND</span>Lock the rate and know what lands
-            </h3>
-            <button className="xp" type="button" aria-label="Open: Lock the rate and know what lands">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 2h5v5M7 14H2V9" />
-              </svg>
-            </button>
-            <div className="wash grain" />
-            <div className="q pnl ui">
-              <div className="qh" style={{ justifyContent: 'space-between' }}>
-                <div className="flex items-center gap-2.5">
-                  <i>$</i>
-                  <div>
-                    <b>USD to INR example</b>
-                    <span className="m">Example rate, not a quote</span>
-                  </div>
-                </div>
-                <IllustrativeTag />
-              </div>
-              <div className="qb">Amount that lands (illustrative)</div>
-              <div className="qv">₹83,50,000</div>
-              <div className="meter">
-                <i />
-              </div>
-              <div className="m" style={{ marginTop: 8, fontSize: 11.5 }}>
-                Min. USD 100,000 equivalent per conversion
-              </div>
-            </div>
-            <div className="r pnl ui">
-              <div className="flex items-center justify-between gap-2">
-                <div className="m">Example rate (1 USD)</div>
-                <IllustrativeTag />
-              </div>
-              <div className="big">₹{EXAMPLE_RATES.USD_INR.toFixed(2)}</div>
-              <div className="ch" id="nx-ch">
-                {BAR_HEIGHTS.map((h, i) => (
-                  <i key={i} style={{ '--i': i, height: `${h}%` } as React.CSSProperties} />
-                ))}
               </div>
             </div>
           </article>
@@ -634,6 +590,50 @@ export function FlexibleSolutionsShowcase() {
             <div className="lg">
               <span>SWIFT</span>
               <span>Bank transfer</span>
+            </div>
+          </article>
+
+          <article className="card B rv" data-k="b">
+            <h3>
+              <span className="ey">SEND</span>Lock the rate and know what lands
+            </h3>
+            <button className="xp" type="button" aria-label="Open: Lock the rate and know what lands">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 2h5v5M7 14H2V9" />
+              </svg>
+            </button>
+            <div className="wash grain" />
+            <div className="q pnl ui">
+              <div className="qh" style={{ justifyContent: 'space-between' }}>
+                <div className="flex items-center gap-2.5">
+                  <i>$</i>
+                  <div>
+                    <b>USD to INR example</b>
+                    <span className="m">Example rate, not a quote</span>
+                  </div>
+                </div>
+                <IllustrativeTag />
+              </div>
+              <div className="qb">Amount that lands (illustrative)</div>
+              <div className="qv">₹83,50,000</div>
+              <div className="meter">
+                <i />
+              </div>
+              <div className="m" style={{ marginTop: 8, fontSize: 11.5 }}>
+                Min. USD 100,000 equivalent per conversion
+              </div>
+            </div>
+            <div className="r pnl ui">
+              <div className="flex items-center justify-between gap-2">
+                <div className="m">Example rate (1 USD)</div>
+                <IllustrativeTag />
+              </div>
+              <div className="big">₹{EXAMPLE_RATES.USD_INR.toFixed(2)}</div>
+              <div className="ch" id="nx-ch">
+                {BAR_HEIGHTS.map((h, i) => (
+                  <i key={i} style={{ '--i': i, height: `${h}%` } as React.CSSProperties} />
+                ))}
+              </div>
             </div>
           </article>
 
