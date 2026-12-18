@@ -43,7 +43,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: [0.1, 0.9, 0.2, 1] }}
-            className="w-full max-w-none font-heading text-[clamp(28px,4.6vw,70px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-ink"
+            className="max-w-5xl font-heading text-[clamp(28px,5.2vw,74px)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-ink"
           >
             Seamless finance, across every border.
           </motion.h1>
