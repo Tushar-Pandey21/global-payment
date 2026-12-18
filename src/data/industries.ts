@@ -92,24 +92,24 @@ export const COMPANY_SECTORS: CompanySector[] = [
           tag: 'VA',
           label: 'Global Account Provisioned',
           sub: 'USD · EUR · GBP · AED issued via /v1/accounts',
-          value: 'Instant',
+          value: 'T+0* cleared',
         },
         {
           tag: 'FX',
           label: 'POST /v1/quotes/lock',
-          sub: 'INR → AED · 30-min guaranteed rate',
+          sub: 'INR → AED · All-in quoted rate',
           value: '0.04351',
         },
         {
           tag: 'RAIL',
           label: 'UAEFTS Local Disbursement',
-          sub: 'Net credit delivered · Zero intermediary cut',
+          sub: 'Net credit delivered · Clear settlement',
           value: 'Under 2h',
         },
         {
           tag: 'DOC',
-          label: 'Compliance & e-FIRA Webhook',
-          sub: 'Sanctions clear · Form A2 & e-FIRA signed',
+          label: 'Compliance & e-FIRA Advice',
+          sub: 'Sanctions clear · Form A2 & e-FIRA supported',
           value: '200 OK',
         },
       ],
@@ -146,13 +146,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '03',
         title: 'Real-time locked FX',
-        text: 'Publish transparent exchange rates on every conversion with guaranteed 30-minute locks and 6-month forward locks.',
+        text: 'Publish transparent exchange rates on every conversion with all-in quoted rates shown upfront.',
         icon: 'lock',
       },
       {
         num: '04',
         title: 'Built-in compliance',
-        text: 'Automated KYB/KYC checks, sanctions screening, RBI Form A2 filings, and instant e-FIRA export certificates.',
+        text: 'Automated KYB/KYC checks, sanctions screening, RBI Form A2 filings, and e-FIRA & e-VRC export documentation support.',
         icon: 'shield',
       },
       {
@@ -178,7 +178,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Lending & trade finance',
-        text: 'Disburse working capital internationally in local supplier currencies with guaranteed net landing and live UETR tracking.',
+        text: 'Disburse working capital internationally in local supplier currencies with clear UETR tracking and upfront quotes.',
       },
       {
         title: 'Treasury & wealth apps',
@@ -230,7 +230,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         title: 'Payin',
-        text: 'Collect globally via UPI, ACH, SEPA Instant, Faster Payments, and virtual references with live webhook notifications.',
+        text: 'Collect globally via UPI, ACH, SEPA, Faster Payments, and virtual references with live webhook notifications.',
         to: '/solutions/payin',
       },
       {
@@ -250,7 +250,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         date: 'GIFT City · India ↔ UAE & Europe',
         title: 'How Kite Treasury launched 12 international payout corridors in three weeks',
         summary:
-          'Kite needed local UAEFTS, SEPA Instant, and Faster Payments disbursements for Indian exporters without spending a year negotiating direct bank rails. One NixaFin API integration enabled locked-rate payouts with automated Form A2 filings.',
+          'Kite needed local UAEFTS, SEPA, and Faster Payments disbursements for Indian exporters without spending a year negotiating direct bank rails. One NixaFin API integration enabled locked-rate payouts with automated Form A2 filings.',
       },
       {
         tag: 'Case study · Cross-Border Credit',
@@ -326,7 +326,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '02',
         title: 'Fast local rail settlement',
-        text: 'Settle sub-merchants over UAEFTS, FAST, SEPA Instant, Faster Payments, M-Pesa, PIX, and SPEI.',
+        text: 'Settle sub-merchants over UAEFTS, FAST, SEPA, Faster Payments, M-Pesa, PIX, and SPEI.',
         icon: 'send',
       },
       {
@@ -401,7 +401,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     worksWith: [
       {
         title: 'Payin',
-        text: 'Accept domestic and cross-border pay-ins over UPI, ACH, SEPA Instant, and FPS with webhook matching.',
+        text: 'Accept domestic and cross-border pay-ins over UPI, ACH, SEPA, and FPS with webhook matching.',
         to: '/solutions/payin',
       },
       {
@@ -431,7 +431,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         tag: 'Case study · Enterprise Orchestrator',
         date: 'Bengaluru · Batch API',
-        title: '4,000+ weekly vendor settlements automated with zero name-mismatch rejects',
+        title: '4,000+ weekly vendor settlements automated with clear beneficiary validation',
         summary:
           'Pre-payout beneficiary validation and real-time webhook status updates eliminated manual bank-file re-uploads across 14 destination currencies.',
       },
@@ -445,7 +445,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       headline: 'Pay your global team in their local currency.',
       intro:
         'NixaFin powers payout infrastructure for payroll platforms and companies with distributed teams — delivering salaries to local bank accounts and mobile wallets in 30+ countries, on time, at transparent rates.',
-      proofLine: '30+ countries · Guaranteed net landing · Single batch funding',
+      proofLine: '30+ countries · All-in quoted rate · Single batch funding',
       previewTag: 'GLOBAL PAYROLL ENGINE',
       previewTitle: 'Monthly Payroll Run',
       previewBadge: '84 team members paid',
@@ -483,13 +483,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
         'Yet most global payroll runs still travel through correspondent SWIFT chains that take days, cost extra at every hop, and arrive short.',
       ],
       highlight:
-        'NixaFin’s direct local-rail network delivers salaries in minutes to hours with all-in upfront pricing — zero hidden FX markup, zero surprise bank deductions.',
+        'NixaFin’s direct local-rail network delivers salaries in minutes to hours with all-in upfront pricing — clear fees and exchange rates before you confirm.',
     },
     stat: {
       label: 'Predictable payday delivery',
       value: '<2 hours',
       sub: 'average local delivery across major corridors',
-      body: 'Fund one domestic transfer with a locked exchange rate and route salaries directly over FAST, InstaPay, M-Pesa, Faster Payments, SEPA Instant, PIX, SPEI, and UAEFTS so every team member gets paid on payday.',
+      body: 'Fund one domestic transfer with a locked exchange rate and route salaries directly over FAST, InstaPay, M-Pesa, Faster Payments, SEPA, PIX, SPEI, and UAEFTS so every team member gets paid on payday.',
     },
     capabilitiesHeading: 'Capabilities',
     capabilities: [
@@ -508,7 +508,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '03',
         title: 'All-in transparent FX',
-        text: 'See the exact published fee and guaranteed exchange rate before confirming every payroll cycle.',
+        text: 'See the exact published fee and all-in exchange rate before confirming every payroll cycle.',
         icon: 'lock',
       },
       {
@@ -539,7 +539,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         text: 'Plug global disbursement capabilities directly into your own HR, EOR, or contractor portal via one API.',
       },
       {
-        title: 'Better rates & guaranteed take-home',
+        title: 'Better rates & upfront landing amounts',
         text: 'Replace opaque SWIFT wires with direct local routes so recipients receive the exact figure on their payslip.',
       },
       {
@@ -579,7 +579,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         date: 'Pune · Africa & Southeast Asia Payroll',
         title: 'Same-day contractor payroll across Kenya, Nigeria, and the Philippines',
         summary:
-          'A fast-growing product studio moved Friday contractor batches to NixaFin Payouts, cutting wire deductions to zero and sharing live WhatsApp/tracking confirmations with every recipient.',
+          'A fast-growing product studio moved Friday contractor batches to NixaFin Payouts, cutting wire deductions to minimum and sharing live WhatsApp/tracking confirmations with every recipient.',
       },
       {
         tag: 'Case study · Global EOR Platform',
@@ -593,12 +593,12 @@ export const COMPANY_SECTORS: CompanySector[] = [
   {
     slug: 'import-export',
     name: 'Import/Export',
-    summary: 'Trade invoice collections, supplier payouts, Form A2, and automated e-FIRA.',
+    summary: 'Trade invoice collections, supplier payouts, Form A2, and e-FIRA & e-VRC support.',
     hero: {
       headline: 'Move trade payments across borders — faster and cheaper.',
       intro:
         'NixaFin replaces slow, expensive SWIFT chains with direct routes to banks in 30+ countries. Collect export invoices in your company’s name, pay overseas suppliers locally, and automate e-FIRA & Form A2.',
-      proofLine: 'Under 60 min supplier rails · Named USD SWIFT · Instant e-FIRA',
+      proofLine: '10+ live currencies · Client-named account · e-FIRA & e-VRC support',
       previewTag: 'CROSS-BORDER TRADE LEDGER',
       previewTitle: 'Import & Export Settlement',
       previewBadge: 'e-FIRA & Form A2 ready',
@@ -618,7 +618,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'EUR',
           label: 'Stuttgart Machinery GmbH',
-          sub: 'SEPA Instant · e-FIRA #EF-9042',
+          sub: 'SEPA · e-FIRA #EF-9042',
           value: '+€1,12,000',
         },
         {
@@ -642,7 +642,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       label: 'Settlement speed',
       value: '<60 min',
       sub: 'typical clearing across core local trade rails',
-      body: 'Supplier transfers that used to sit in correspondent queues for 2–5 business days arrive over direct local rails like UAEFTS, FAST, and SEPA Instant. Suppliers release shipments sooner and working capital stops sitting in transit.',
+      body: 'Supplier transfers that used to sit in correspondent queues for 2–5 business days arrive over direct local rails like UAEFTS, FAST, and SEPA. Suppliers release shipments sooner and working capital stops sitting in transit.',
     },
     capabilitiesHeading: 'Capabilities',
     capabilities: [
@@ -666,7 +666,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       },
       {
         num: '04',
-        title: 'Automated e-FIRA & Form A2',
+        title: 'e-FIRA, e-VRC & Form A2 support',
         text: 'Export certificates and purpose-code documentation issued cleanly per transaction for CA & AD bank closure.',
         icon: 'shield',
       },
@@ -715,7 +715,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         feature: 'Intermediary cuts',
         legacy: '$25–$45 lost per wire',
-        nixafin: 'Zero hidden deductions · Net guaranteed',
+        nixafin: 'All-in quoted rate · Transparent fees',
       },
       {
         feature: 'FX pricing',
@@ -725,13 +725,13 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         feature: 'Compliance docs',
         legacy: 'Manual branch follow-up for e-FIRA',
-        nixafin: 'Automated e-FIRA & Form A2 per receipt',
+        nixafin: 'e-FIRA, e-VRC & Form A2 support per receipt',
       },
     ],
     worksWith: [
       {
         title: 'Named USD SWIFT',
-        text: 'Receive international USD trade wires in your exact company name with instant MT103 tracking.',
+        text: 'Receive international USD trade wires in your exact company name with MT103 tracking.',
         to: '/solutions/named-usd-swift',
       },
       {
@@ -756,7 +756,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         date: 'Surat · Germany & UK Corridors',
         title: 'Ending €30+ short-payments on European textile export invoices',
         summary:
-          'Switching German buyers from international wires to local EUR IBAN pay-ins meant 100% of every invoice value landed on time with automated e-FIRA generation.',
+          'Switching German buyers from international wires to local EUR IBAN pay-ins meant 100% of every invoice value landed on time with e-FIRA & e-VRC support generation.',
       },
       {
         tag: 'Case study · Engineering Procurement',
@@ -801,7 +801,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
         {
           tag: 'EUR',
           label: 'Milan Craft Atelier Settlement',
-          sub: 'SEPA Instant · Rate locked',
+          sub: 'SEPA · Rate locked',
           value: '€1,40,000',
         },
       ],
@@ -818,7 +818,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
     stat: {
       label: 'Dedicated institutional execution',
       value: '$0 cut',
-      sub: 'zero silent intermediary fees on published quotes',
+      sub: 'all-in quoted rates shown upfront',
       body: 'Every high-value transfer is supported by GIFT City & local banking compliance, pre-verified documentation, and named beneficiary details so six-figure receipts clear smoothly without surprise wire deductions.',
     },
     capabilitiesHeading: 'Capabilities',
@@ -850,7 +850,7 @@ export const COMPANY_SECTORS: CompanySector[] = [
       {
         num: '05',
         title: 'Enhanced compliance built in',
-        text: 'Structured KYB, provenance-ready transaction packs, MT103 UETRs, and instant e-FIRA files.',
+        text: 'Structured KYB, provenance-ready transaction packs, MT103 UETRs, and e-FIRA / e-VRC files.',
         icon: 'shield',
       },
       {

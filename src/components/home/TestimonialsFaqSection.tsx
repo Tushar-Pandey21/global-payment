@@ -86,7 +86,8 @@ export function TestimonialsFaqSection() {
         </div>
       </section>
 
-      {/* Fin.com-style Tabbed Customer Testimonials */}
+      {/* Tabbed Customer Testimonials (only rendered when signed-off client testimonials exist) */}
+      {TESTIMONIALS.length > 0 && current && (
       <section className="border-t border-line bg-lavender/55 py-12 sm:py-16">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-12 px-4 sm:px-6 lg:px-10">
           <div className="min-h-[210px]">
@@ -140,6 +141,7 @@ export function TestimonialsFaqSection() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Fin.com-style Dotted-Hairline FAQ Accordion */}
       <section id="faq" className="scroll-mt-24 bg-white py-14 sm:py-20">

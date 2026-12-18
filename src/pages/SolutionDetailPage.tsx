@@ -7,6 +7,7 @@ import {
   Building2,
   Check,
   Copy,
+  Download,
   Globe2,
   Layers,
   MessageCircle,
@@ -189,6 +190,16 @@ export function SolutionDetailPage() {
                   <MessageCircle className="size-4.5 text-indigo" />
                   <span>WhatsApp our FX desk</span>
                 </ActionButton>
+                {solution.slug === 'virtual-account' && (
+                  <a
+                    href="/docs/nixafin-multi-currency-account-overview.pdf"
+                    download="nixafin-multi-currency-account-overview.pdf"
+                    className="inline-flex h-13 items-center justify-center gap-2.5 rounded-xl border border-line bg-white px-6 text-[16px] font-semibold text-ink transition-colors hover:border-indigo/40 hover:bg-lavender/50"
+                  >
+                    <Download className="size-4.5 text-indigo" />
+                    <span>Overview PDF</span>
+                  </a>
+                )}
               </div>
             </motion.div>
           </div>
@@ -222,6 +233,89 @@ export function SolutionDetailPage() {
           </div>
         </div>
       </section>
+
+      {/* S2.5: Indicative Key Terms & Currencies for Multi-Currency Account */}
+      {solution.slug === 'virtual-account' && (
+        <section className="mx-auto max-w-[1280px] px-4 pb-12 sm:px-6 lg:px-10">
+          <div className="rounded-[28px] border border-line bg-lavender/65 p-6 sm:p-9">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr]">
+              <div>
+                <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-indigo-dark">
+                  Indicative terms &amp; cut-offs
+                </span>
+                <h2 className="mt-2 font-heading text-[24px] font-semibold tracking-tight text-ink sm:text-[28px]">
+                  Clear rules before every conversion
+                </h2>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-muted-ink">
+                  Open to businesses, and regulated institutions on a case-by-case basis. Every
+                  payment requires supporting trade or service documents.
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    { k: 'Min. conversion', v: 'USD 100,000*' },
+                    { k: 'Conversion cut-off', v: '1:30 PM IST' },
+                    { k: 'INR credit', v: '3:30 PM IST' },
+                    { k: 'Settlement', v: 'T+0* cleared' },
+                  ].map((item) => (
+                    <div
+                      key={item.k}
+                      className="rounded-2xl border border-line bg-white px-4 py-3"
+                    >
+                      <span className="block text-[11.5px] font-semibold text-muted-ink">
+                        {item.k}
+                      </span>
+                      <strong className="mt-1 block font-heading text-[16px] font-semibold text-ink">
+                        {item.v}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-[12px] text-muted-ink">
+                  *Indicative terms. T+0 applies on cleared funds with complete supporting
+                  documents received before the daily cut-off.
+                </p>
+              </div>
+
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+                <div>
+                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-wider text-indigo-dark">
+                    Supported currencies
+                  </span>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'SGD', 'HKD', 'CAD', 'CHF', 'AED', 'BTN', 'INR'].map(
+                      (cur) => (
+                        <span
+                          key={cur}
+                          className="rounded-lg bg-lavender px-3 py-1 font-mono text-[12.5px] font-bold text-ink"
+                        >
+                          {cur}
+                        </span>
+                      )
+                    )}
+                  </div>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-muted-ink">
+                    Two-way flows: <strong>Collect abroad, pay out in INR</strong> and{' '}
+                    <strong>Collect INR, pay out abroad</strong> at one all-in quoted rate.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4 border-t border-line pt-4 text-[13.5px] font-semibold">
+                  <Link to="/onboarding" className="text-indigo-dark hover:underline">
+                    View onboarding checklist →
+                  </Link>
+                  <a
+                    href="/docs/nixafin-multi-currency-account-overview.pdf"
+                    download
+                    className="inline-flex items-center gap-1.5 text-ink hover:text-indigo-dark"
+                  >
+                    <Download className="size-3.5" />
+                    Download overview PDF
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* S3: Capabilities (Bento Visual Showcase) */}
       <section className="border-t border-line bg-white pt-12 pb-6 sm:pt-16 sm:pb-8">
@@ -329,17 +423,49 @@ export function SolutionDetailPage() {
         </div>
       </section>
 
-      {/* S6: Quote + Compliance & Pricing */}
+      {/* S6: Compliance & Pricing */}
       <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14 lg:px-10">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.6fr_1fr]">
-          <figure className="flex flex-col justify-between gap-6 rounded-[28px] bg-indigo p-8 text-white sm:p-10">
-            <blockquote className="font-heading text-[clamp(22px,2.4vw,28px)] leading-snug font-medium">
-              “{solution.quote.text}”
-            </blockquote>
-            <figcaption className="text-[15px] text-white/90">
-              <strong>{solution.quote.name}</strong>, {solution.quote.role}
-            </figcaption>
-          </figure>
+          {solution.quote ? (
+            <figure className="flex flex-col justify-between gap-6 rounded-[28px] bg-indigo p-8 text-white sm:p-10">
+              <blockquote className="font-heading text-[clamp(22px,2.4vw,28px)] leading-snug font-medium">
+                “{solution.quote.text}”
+              </blockquote>
+              <figcaption className="text-[15px] text-white/90">
+                <strong>{solution.quote.name}</strong>, {solution.quote.role}
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="flex flex-col justify-between gap-6 rounded-[28px] bg-indigo p-8 text-white sm:p-10">
+              <div>
+                <span className="font-mono text-[12px] font-bold uppercase tracking-wider text-white/80">
+                  Built for B2B compliance
+                </span>
+                <h3 className="mt-2 font-heading text-[clamp(24px,2.6vw,32px)] leading-snug font-semibold">
+                  Provided through licensed partners, with document-backed settlement.
+                </h3>
+                <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-white/85">
+                  Every business completes KYB verification before transacting. Quotes show the
+                  fee, exchange rate, and landing amount upfront.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/onboarding"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-[14.5px] font-semibold text-indigo-dark transition-colors hover:bg-lavender"
+                >
+                  Onboarding documents
+                  <ArrowRight className="size-4" />
+                </Link>
+                <Link
+                  to="/regulatory"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/25 px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Regulatory status
+                </Link>
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-col justify-between gap-5 rounded-[28px] border border-line bg-lavender p-8">
             <div className="flex flex-col gap-2">

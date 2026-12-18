@@ -88,7 +88,7 @@ export function NamedSwiftCard3D() {
       ref={rootRef}
       className="nxsc"
       role="img"
-      aria-label="3D corporate Named USD SWIFT bank card titled NixaFin Fintech Pvt Ltd with SWIFT BIC, Fedwire routing 026073150, and inbound MT103 wire confirmation"
+      aria-label="3D corporate Named USD SWIFT bank card titled NixaFin Fintech Pvt Ltd with SWIFT BIC and inbound MT103 wire confirmation"
     >
       <div ref={stageRef} className="nxsc-stage" aria-hidden="true">
         <div className="nxsc-floor" />
@@ -138,8 +138,8 @@ export function NamedSwiftCard3D() {
         <div className="nxsc-chip nxsc-c1">
           <i>BIC</i>
           <div>
-            <b>SWIFT / BIC · Fedwire</b>
-            <small>Active · Routing 026073150</small>
+            <b>SWIFT / BIC · Partner Bank</b>
+            <small>Active · Dedicated USD</small>
           </div>
         </div>
 

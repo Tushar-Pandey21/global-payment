@@ -226,8 +226,11 @@ function SolutionsPanel() {
 }
 
 const COMPANY_LINKS = [
+  { to: '/about', label: 'About us', text: 'Our two entities, leadership & GIFT City desk.' },
+  { to: '/pricing', label: 'Pricing', text: 'How quotes, minimums & corridor pricing work.' },
+  { to: '/partners', label: 'Partners', text: 'Programme for exchange houses, PSPs & banks.' },
+  { to: '/case-studies', label: 'Case studies', text: 'Signed-off client engagements.' },
   { to: '/#process', label: 'How it works', text: 'From quote to payout in four steps.' },
-  { to: '/#corridors', label: 'Pricing', text: 'What you pay, and how quotes work.' },
   { to: '/contact', label: 'Contact', text: 'Talk to our FX desk about your needs.' },
 ];
 
@@ -333,7 +336,30 @@ function ResourcesPanel() {
         </span>
       </Link>
       <div className="flex flex-col gap-1 p-5">
-        <span className="px-3 pb-2 text-[13px] font-semibold text-muted-ink">Legal</span>
+        <span className="px-3 pb-1 text-[13px] font-semibold text-muted-ink">
+          Compliance &amp; Guides
+        </span>
+        {[
+          { to: '/onboarding', title: 'Onboarding documents' },
+          { to: '/regulatory', title: 'Regulatory status' },
+          { to: '/pricing', title: 'Pricing explained' },
+          { to: '/grievance', title: 'Complaints & grievance' },
+        ].map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className="group flex items-center justify-between rounded-xl px-3 py-2 text-[14.5px] font-medium text-ink-soft transition-colors hover:bg-lavender hover:text-ink"
+          >
+            <span>{item.title}</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="size-4 text-muted-ink opacity-0 transition-opacity group-hover:opacity-100"
+            />
+          </Link>
+        ))}
+        <span className="mt-2 border-t border-line px-3 pt-2.5 pb-1 text-[13px] font-semibold text-muted-ink">
+          Legal
+        </span>
         {POLICIES.map((p) => (
           <Link
             key={p.slug}

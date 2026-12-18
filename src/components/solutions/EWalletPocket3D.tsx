@@ -32,7 +32,7 @@ const WALLET_CARDS: WalletCard[] = [
   {
     name: 'EUR Trade Wallet',
     amount: '€12,840.00',
-    meta: 'Funded via SEPA Instant',
+    meta: 'Funded via SEPA',
     gradient: 'linear-gradient(135deg, #0f9fab, #086872)',
     z: '16px',
     up: '-102px',

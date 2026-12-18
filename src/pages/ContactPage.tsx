@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Check, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Check, ExternalLink, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { CONTACT } from '../data/content';
 import { ActionButton } from '../components/ui/ChamferFrame';
 import { HashPatternCanvas } from '../components/ui/HashPatternCanvas';
@@ -168,6 +169,12 @@ export function ContactPage() {
                     href: CONTACT.emailHref,
                     Icon: Mail,
                   },
+                  {
+                    label: 'LinkedIn',
+                    value: CONTACT.linkedinHandle,
+                    href: CONTACT.linkedinHref,
+                    Icon: ExternalLink,
+                  },
                 ].map(({ label, value, href, Icon }) => (
                   <li key={label}>
                     <a
@@ -201,6 +208,12 @@ export function ContactPage() {
                     <div className="mt-1 text-[13.5px] text-muted-ink">{o.address}</div>
                   </div>
                 ))}
+              </div>
+              <div className="mt-4 border-t border-line pt-4 text-[13px] text-muted-ink">
+                Have a complaint or escalation?{' '}
+                <Link to="/grievance" className="font-semibold text-indigo-dark hover:underline">
+                  Contact our Grievance Officer →
+                </Link>
               </div>
             </div>
           </div>

@@ -37,9 +37,9 @@ const LUXURY_ROWS: LuxuryRow[] = [
   {
     code: 'EUR',
     client: 'Milan Craft Atelier Settlement',
-    sub: 'SEPA Instant · rate locked',
+    sub: 'SEPA · rate locked',
     amount: '€1,40,000',
-    toastSub: '€1,40,000 · SEPA Instant · rate locked',
+    toastSub: '€1,40,000 · SEPA · rate locked',
     times: ['09:58', '09:58', '09:59'],
   },
 ];
@@ -137,7 +137,7 @@ export function LuxurySettlements3D() {
         footTextRef.current,
         allSettled
           ? 'All four settled in full · e-FIRA & Form A2 ready'
-          : 'Dedicated GIFT City desk · zero correspondent cuts'
+          : 'Dedicated GIFT City desk · clear settlement tracking'
       );
     };
 

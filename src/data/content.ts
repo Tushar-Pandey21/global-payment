@@ -2,8 +2,17 @@ export const CONTACT = {
   phoneDisplay: '+91 88663 75633',
   phoneHref: 'tel:+918866375633',
   whatsappHref: 'https://wa.me/918866375633',
-  email: 'nixafinpayments@gmail.com',
-  emailHref: 'mailto:nixafinpayments@gmail.com',
+  email: 'sales@nixafin.ai',
+  emailHref: 'mailto:sales@nixafin.ai',
+  linkedinHref: 'https://www.linkedin.com/company/nixafinai/',
+  linkedinHandle: 'linkedin.com/company/nixafinai',
+  grievance: {
+    officer: 'Grievance Redressal Officer — NixaFin Compliance Desk',
+    email: 'grievance@nixafin.ai',
+    emailHref: 'mailto:grievance@nixafin.ai',
+    acknowledgement: 'Within 1 business day',
+    resolution: 'Within 7–15 business days (complex partner escalations up to 30 days)',
+  },
   hours: 'Monday to Saturday, 9:00 to 21:00 IST',
   offices: [
     {
@@ -19,7 +28,7 @@ export const CONTACT = {
   ],
 };
 
-export const CERTIFICATIONS = ['RBI compliance', 'FIU-IND', 'PCI DSS', 'IAMAI', 'GIFT City IFSC'];
+export const CERTIFICATIONS = ['FIU-IND', 'IAMAI', 'GIFT City IFSC'];
 
 export const LICENSED_PARTNERS = [
   'Aster Bank',
@@ -72,78 +81,43 @@ export const PROCESS_STEPS = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      'Our buyers in Germany used to short-pay every invoice by €30 or more. Since moving to Nixafin, what they send is what we receive.',
-    name: 'Riya Patel',
-    role: 'Finance lead, textile exporter, Surat',
-    initials: 'RP',
-    company: 'Surat Textiles',
-  },
-  {
-    quote:
-      'We pay contractors in Kenya and Nigeria every Friday. Payouts land the same day, and I can track each one from WhatsApp.',
-    name: 'Arjun Kulkarni',
-    role: 'Co-founder, design agency, Pune',
-    initials: 'AK',
-    company: 'Kulkarni Studio',
-  },
-  {
-    quote:
-      'The locked rate alone saves us real money on large USD invoices. Onboarding was done in a day.',
-    name: 'Sameer Mehta',
-    role: 'CFO, SaaS company, Bengaluru',
-    initials: 'SM',
-    company: 'Stackflow SaaS',
-  },
-  {
-    quote:
-      'Locking the rate when we quote has stopped currency moves wiping out our margin on big orders.',
-    name: 'Kavya Iyer',
-    role: 'Director, engineering exports, Chennai',
-    initials: 'KI',
-    company: 'Iyer Engineering',
-  },
-  {
-    quote:
-      'We moved 4,000 monthly seller payouts to one API call and cut failed payments almost to zero.',
-    name: 'Neha Batra',
-    role: 'Head of payments, B2B marketplace, Gurugram',
-    initials: 'NB',
-    company: 'Batra Trade',
-  },
-];
+export const TESTIMONIALS: {
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
+  company: string;
+}[] = [];
 
 export const HOME_FAQS = [
   {
-    question: 'Which countries can I send to?',
+    question: 'Which countries and currencies are live?',
     answer:
-      'The countries on our countries page: 30 across Asia, the Middle East, Africa, Europe and the Americas. Receive methods vary by country.',
+      'We operate live settlement across 10 major currencies — USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF and AED — plus BTN and INR collection and payout through our banking partners. Other corridors on our countries page are available on request or coming soon.',
   },
   {
     question: 'How long does a transfer take?',
     answer:
-      'It depends on the country, the receiving bank and our checks. Your quote shows an estimate.',
+      'Indicative settlement is T+0* on cleared funds when complete supporting documents are submitted before the 1:30 PM IST conversion cut-off (with INR credit typically by 3:30 PM IST). Timelines vary by corridor, receiving bank, and compliance checks.',
   },
   {
     question: 'What does it cost?',
     answer:
-      'Pricing depends on the country, the amount and your volume. Your quote shows the fee and the exchange rate before you confirm.',
+      'Pricing depends on corridor and volume. Your quote shows the fee, the all-in exchange rate, and the amount that lands before you confirm.',
   },
   {
     question: 'What do I need to get started?',
     answer:
-      'Identity or business documents. Individuals need a valid ID and proof of address. Businesses need company registration, director IDs and the reason for the payment. Requirements vary by country.',
+      'Businesses and regulated institutions complete KYB onboarding — company registration, PAN/GST, constitution documents, beneficial ownership declaration, director IDs, and supporting trade or invoice documents per payment.',
   },
   {
     question: 'How long is my rate locked?',
     answer:
-      'Quotes hold for 30 minutes. If your funds arrive inside that window, you get exactly the rate you confirmed, whatever the market does.',
+      'Quoted rates apply within the validity window shown on your quote, subject to cleared funds arriving before the daily conversion cut-off.',
   },
   {
     question: 'Who provides the service?',
-    answer: 'NixaFin services are delivered through licensed partners.',
+    answer: 'NixaFin services are provided through licensed partners, including an IFSCA-authorised provider and its banking partners.',
   },
   {
     question: 'What if something goes wrong or I need a refund?',
@@ -155,39 +129,39 @@ export const HOME_FAQS = [
 export const INDUSTRY_CARDS = [
   {
     title: 'Exporters of Goods',
-    subtitle: 'Automated e-FIRA & zero short-payments',
+    subtitle: 'Trade collections with e-FIRA & e-BRC / e-VRC support',
     photo: '/photos/india-2.jpg',
-    to: '/solutions/global-collections',
+    to: '/solutions/virtual-account',
   },
   {
     title: 'IT & SaaS Companies',
-    subtitle: 'Local USD, EUR & GBP collection details',
+    subtitle: 'Multi-currency settlement account in your company name',
     photo: '/photos/uae-2.jpg',
-    to: '/solutions/multi-currency-accounts',
+    to: '/solutions/virtual-account',
   },
   {
     title: 'Importers & Suppliers',
-    subtitle: 'Pay Gulf & Asian suppliers via local rails',
+    subtitle: 'Collect INR, pay out abroad at one all-in quoted rate',
     photo: '/photos/uae-1.jpg',
-    to: '/solutions/global-payouts',
+    to: '/solutions/payout',
   },
   {
     title: 'Agencies & Contractors',
-    subtitle: 'Same-day payouts to 30+ countries',
+    subtitle: 'B2B cross-border payouts across live currencies',
     photo: '/photos/kenya-1.jpg',
-    to: '/solutions/global-payouts',
+    to: '/solutions/payout',
   },
   {
     title: 'B2B Marketplaces',
-    subtitle: 'Hundreds of payouts from one API call',
+    subtitle: 'Structured collections and payouts (API access on request)',
     photo: '/photos/philippines-1.jpg',
-    to: '/solutions/bulk-api-payouts',
+    to: '/solutions/payin',
   },
   {
     title: 'Trading Houses',
-    subtitle: 'Lock FX rates up to 6 months ahead',
+    subtitle: 'All-in quoted FX conversion with T+0* cleared settlement',
     photo: '/photos/saudi-arabia-1.jpg',
-    to: '/solutions/fx-rate-lock',
+    to: '/solutions/virtual-account',
   },
 ];
 
@@ -195,32 +169,32 @@ export const COMPLIANCE_CARDS = [
   {
     country: 'India',
     flag: 'in',
-    authority: 'GIFT City IFSC · RBI & FIU-IND',
-    rail: 'UPI & RTGS Direct',
+    authority: 'GIFT City IFSC · FIU-IND',
+    rail: 'INR collection & payout via banking partner',
     photo: '/photos/india-1.jpg',
     to: '/countries',
   },
   {
     country: 'UAE',
     flag: 'ae',
-    authority: 'Licensed UAEFTS corridor',
-    rail: 'Under 2 hours settlement',
+    authority: 'Live corridor · AED',
+    rail: 'T+0* on cleared funds & documents',
     photo: '/photos/uae-1.jpg',
     to: '/countries/united-arab-emirates',
   },
   {
     country: 'Saudi Arabia',
     flag: 'sa',
-    authority: 'SARIE direct rail',
-    rail: 'Same-day settlement',
+    authority: 'SARIE corridor',
+    rail: 'On request · Coming soon',
     photo: '/photos/saudi-arabia-1.jpg',
     to: '/countries/saudi-arabia',
   },
   {
     country: 'Qatar',
     flag: 'qa',
-    authority: 'QPS clearing corridor',
-    rail: 'Same-day settlement',
+    authority: 'QPS corridor',
+    rail: 'On request · Coming soon',
     photo: '/photos/qatar-1.jpg',
     to: '/countries/qatar',
   },
@@ -228,15 +202,15 @@ export const COMPLIANCE_CARDS = [
     country: 'Kenya',
     flag: 'ke',
     authority: 'M-Pesa & PesaLink',
-    rail: 'Instant payout rail',
+    rail: 'Coming soon',
     photo: '/photos/kenya-1.jpg',
     to: '/countries/kenya',
   },
   {
     country: 'Philippines',
     flag: 'ph',
-    authority: 'InstaPay real-time rail',
-    rail: 'Under 1 hour settlement',
+    authority: 'InstaPay corridor',
+    rail: 'Coming soon',
     photo: '/photos/philippines-1.jpg',
     to: '/countries/philippines',
   },

@@ -11,6 +11,13 @@ import { SolutionDetailPage } from './pages/SolutionDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { PolicyPage } from './pages/PolicyPage';
 import { CompanySectorPage } from './pages/CompanySectorPage';
+import { AboutPage } from './pages/AboutPage';
+import { RegulatoryPage } from './pages/RegulatoryPage';
+import { OnboardingPage } from './pages/OnboardingPage';
+import { PricingPage } from './pages/PricingPage';
+import { GrievancePage } from './pages/GrievancePage';
+import { PartnersPage } from './pages/PartnersPage';
+import { CaseStudiesPage } from './pages/CaseStudiesPage';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -89,6 +96,13 @@ export function App() {
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
             <Route path="/company/:slug" element={<CompanySectorPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/regulatory" element={<RegulatoryPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/grievance" element={<GrievancePage />} />
+            <Route path="/partners" element={<PartnersPage />} />
+            <Route path="/case-studies" element={<CaseStudiesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/policies/:slug" element={<PolicyPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

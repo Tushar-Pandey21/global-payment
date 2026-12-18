@@ -21,40 +21,42 @@ const SHOWCASE_TABS: TabPayload[] = [
     label: 'Bulk & API Payouts',
     headline: 'Hundreds of payouts, one API call',
     method: 'POST',
-    endpoint: '/v1/payouts/batch',
-    status: '202 Accepted',
-    requestCode: `curl --request POST \\
+    endpoint: '/v1/payouts/batch (API access on request)',
+    status: 'API access on request',
+    requestCode: `// API access on request — contact sales@nixafin.ai
+curl --request POST \\
   --url https://api.nixafin.com/v1/payouts/batch \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --header 'Content-Type: application/json' \\
   --data '{
     "corridor": "IN_AE",
     "source_currency": "INR",
-    "rate_lock_id": "rl_98a42f",
+    "quote_id": "qt_98a42f",
     "payouts": [
       { "recipient": "Al Noor Trading", "rail": "UAEFTS", "amount_aed": 21666.66 }
     ]
   }'`,
     responseCode: `{
   "batch_id": "2026-11-14",
-  "status": "rate_locked_and_queued",
+  "status": "quoted_and_queued",
   "corridor": "INR -> AED",
-  "locked_rate": 0.04351,
+  "quoted_rate": 0.04351,
   "fee_inr": 2000.00,
   "rail": "UAEFTS",
-  "estimated_arrival": "Under 2 hours",
-  "compliance": ["RBI_FORM_A2", "SANCTIONS_CLEAR"]
+  "settlement": "T+0* on cleared funds",
+  "compliance": ["FORM_A2", "SANCTIONS_CLEAR"]
 }`,
   },
   {
     id: 'quotes',
     num: '02',
-    label: 'Locked Quotes',
-    headline: 'Quote it, lock for 30 min, watch it settle',
+    label: 'All-in Quotes',
+    headline: 'Review fee, rate, and landing amount upfront',
     method: 'POST',
-    endpoint: '/v1/quotes/lock',
-    status: '200 OK',
-    requestCode: `curl --request POST \\
+    endpoint: '/v1/quotes/lock (API access on request)',
+    status: 'API access on request',
+    requestCode: `// API access on request — contact sales@nixafin.ai
+curl --request POST \\
   --url https://api.nixafin.com/v1/quotes/lock \\
   --header 'Authorization: Bearer $NIXAFIN_KEY' \\
   --header 'Content-Type: application/json' \\
@@ -68,10 +70,9 @@ const SHOWCASE_TABS: TabPayload[] = [
   "quote_id": "qt_in_ae_4821",
   "send_amount": "INR 5,00,000.00",
   "transfer_fee": "INR 2,000.00",
-  "guaranteed_rate": 0.04351,
+  "quoted_rate": 0.04351,
   "recipient_receives": "AED 21,666.66",
-  "correspondent_deductions": "0.00",
-  "valid_for_minutes": 30
+  "note": "Illustrative quote example only"
 }`,
   },
   {
@@ -80,8 +81,8 @@ const SHOWCASE_TABS: TabPayload[] = [
     label: 'Live Tracker #4821',
     headline: 'Know where your money is at every step',
     method: 'GET',
-    endpoint: '/v1/transfers/4821',
-    status: '200 OK',
+    endpoint: '/v1/transfers/4821 (API access on request)',
+    status: 'API access on request',
     requestCode: `curl --request GET \\
   --url https://api.nixafin.com/v1/transfers/4821 \\
   --header 'Authorization: Bearer $NIXAFIN_KEY'`,
@@ -101,7 +102,7 @@ const SHOWCASE_TABS: TabPayload[] = [
     id: 'efira',
     num: '04',
     label: 'e-FIRA & Webhooks',
-    headline: 'Automatic e-FIRA and invoice matching',
+    headline: 'e-FIRA, e-VRC & invoice matching support',
     method: 'EVENT',
     endpoint: 'webhook: collection.settled',
     status: 'Verified',

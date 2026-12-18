@@ -18,38 +18,38 @@ const ACCOUNTS: VirtualAccountItem[] = [
   {
     buyer: 'Apex Cloud Inc',
     ini: 'AC',
-    id: 'VA-US-019',
+    id: 'MC-USD-01',
     region: 'United States · USD',
-    label: 'Account number',
-    no: '•••• •••• 4019',
-    detailKey: 'Routing number',
-    detailVal: '026073150',
-    rail: 'ACH & Fedwire',
+    label: 'Settlement currency',
+    no: 'Client-named USD',
+    detailKey: 'Flow',
+    detailVal: 'Collect → INR',
+    rail: 'Partner Bank',
     amt: '$94,200.00',
     accent: 'linear-gradient(135deg, #5850fa, #4338ca)',
   },
   {
     buyer: 'Nordic Trade GmbH',
     ini: 'NT',
-    id: 'VA-DE-882',
-    region: 'Germany · EUR',
-    label: 'IBAN',
-    no: 'DE89 •••• •••• 0882',
-    detailKey: 'Country',
-    detailVal: 'Germany',
-    rail: 'SEPA Instant',
+    id: 'MC-EUR-02',
+    region: 'Eurozone · EUR',
+    label: 'Settlement currency',
+    no: 'Client-named EUR',
+    detailKey: 'Flow',
+    detailVal: 'Collect → INR',
+    rail: 'SEPA / SWIFT',
     amt: '€48,600.00',
     accent: 'linear-gradient(135deg, #0b7f89, #09626b)',
   },
   {
     buyer: 'Thames Retail Ltd',
     ini: 'TR',
-    id: 'VA-UK-410',
+    id: 'MC-GBP-03',
     region: 'United Kingdom · GBP',
-    label: 'Account number',
-    no: '•••• 0410',
-    detailKey: 'Sort code',
-    detailVal: '04-00-75',
+    label: 'Settlement currency',
+    no: 'Client-named GBP',
+    detailKey: 'Flow',
+    detailVal: 'Collect → INR',
     rail: 'Faster Payments',
     amt: '£22,150.00',
     accent: 'linear-gradient(135deg, #6d28d9, #5422ab)',
@@ -57,12 +57,12 @@ const ACCOUNTS: VirtualAccountItem[] = [
   {
     buyer: 'Al Noor Logistics',
     ini: 'AN',
-    id: 'VA-AE-305',
+    id: 'MC-AED-04',
     region: 'UAE · AED',
-    label: 'IBAN',
-    no: 'AE07 •••• •••• 0305',
-    detailKey: 'Country',
-    detailVal: 'United Arab Emirates',
+    label: 'Settlement currency',
+    no: 'Client-named AED',
+    detailKey: 'Flow',
+    detailVal: 'INR → AED',
     rail: 'UAEFTS',
     amt: 'AED 64,000',
     accent: 'linear-gradient(135deg, #b45309, #8d3f06)',
@@ -267,7 +267,7 @@ export function VirtualAccount3D() {
                 Apex Cloud Inc
               </i>
               <small ref={bmRef} className="nxa-bm">
-                Pays $94,200.00 via ACH &amp; Fedwire
+                Pays $94,200.00 · All-in quoted rate
               </small>
             </div>
           </div>
@@ -284,7 +284,7 @@ export function VirtualAccount3D() {
               >
                 <div className="nxa-top" style={{ background: acct.accent }}>
                   <div>
-                    <b>Global account</b>
+                    <b>Multi-currency account</b>
                     <small>{acct.region}</small>
                   </div>
                   <span className="nxa-id">{acct.id}</span>
@@ -327,15 +327,15 @@ export function VirtualAccount3D() {
           <div ref={moneyRef} className="nxa-money">
             <span className="nxa-money-dot" />
             <b ref={moneyAmtRef}>+$94,200.00</b>
-            <small ref={moneySubRef}>VA-US-019</small>
+            <small ref={moneySubRef}>MC-USD-01</small>
           </div>
 
           {/* Machined Slate Main Business Account Ledger */}
           <div className="nxa-book">
             <div className="nxa-bh">
               <div>
-                Your main business account
-                <small>One account · every payment identified</small>
+                Your company settlement account
+                <small>Client-named · IFSCA-authorised partner</small>
               </div>
               <span ref={countRef} className="nxa-count">
                 0 of 4 reconciled

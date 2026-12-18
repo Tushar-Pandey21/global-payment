@@ -26,7 +26,7 @@ const SUPPLIER_ROUTES: SupplierRoute[] = [
   {
     code: 'EUR',
     party: 'Stuttgart Machinery GmbH',
-    rail: 'SEPA Instant',
+    rail: 'SEPA',
     landedTime: '22 min',
     clearAt: 4.0,
   },
@@ -191,7 +191,7 @@ export function ImportExportLedger3D() {
       ref={rootRef}
       className="nxi"
       role="img"
-      aria-label="3D Supplier Rails card clearing USD, AED, EUR, and SAR trade transfers under 60 minutes with zero correspondent deductions"
+      aria-label="3D Supplier Rails card clearing USD, AED, EUR, and SAR trade transfers with clear settlement tracking and upfront quotes"
     >
       <div ref={stageRef} className="nxi-stage" aria-hidden="true">
         <div className="nxi-floor" />
@@ -245,7 +245,7 @@ export function ImportExportLedger3D() {
 
             <div className="nxi-ft">
               <span className="nxi-dot" />
-              Direct local clearing rails · Zero correspondent deductions
+              Direct local clearing rails · Clear settlement tracking
             </div>
 
             <div ref={sheenRef} className="nxi-sheen" />

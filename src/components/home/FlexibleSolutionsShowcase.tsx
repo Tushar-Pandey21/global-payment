@@ -666,7 +666,7 @@ export function FlexibleSolutionsShowcase() {
                 <div className="rh">
                   <b>Send money home</b>
                   <span className="dvp" id="nx-dvp">
-                    Delivered in 41s
+                    T+0* on cleared funds
                   </span>
                 </div>
                 <svg viewBox="0 0 330 126" aria-hidden="true">

@@ -68,13 +68,28 @@ export function CountryCoverageSection() {
             <li key={country.slug}>
               <Link
                 to={`/countries/${country.slug}`}
-                className="group flex h-full flex-col justify-between gap-4 rounded-[20px] border border-line bg-white p-5 transition-all hover:border-indigo/50 hover:shadow-[0_18px_40px_-28px_rgba(88,80,250,0.4)]"
+                className={`group flex h-full flex-col justify-between gap-4 rounded-[20px] border p-5 transition-all hover:border-indigo/50 hover:shadow-[0_18px_40px_-28px_rgba(88,80,250,0.4)] ${
+                  country.status === 'Live'
+                    ? 'border-indigo/35 bg-white shadow-[0_10px_26px_-22px_rgba(88,80,250,0.35)]'
+                    : 'border-line bg-white/80 opacity-85 hover:opacity-100'
+                }`}
               >
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-2">
                   <FlagIcon code={country.flag} className="w-8 rounded-[5px]" />
-                  <span className="rounded-full bg-lavender px-2.5 py-0.5 font-mono text-[11.5px] font-bold text-indigo-dark">
-                    {country.currency}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold ${
+                        country.status === 'Live'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {country.status}
+                    </span>
+                    <span className="rounded-full bg-lavender px-2.5 py-0.5 font-mono text-[11.5px] font-bold text-indigo-dark">
+                      {country.currency}
+                    </span>
+                  </div>
                 </div>
                 <div>
                   <h3 className="font-heading text-[18px] font-semibold text-ink group-hover:text-indigo-dark">
@@ -83,7 +98,9 @@ export function CountryCoverageSection() {
                   <p className="mt-0.5 text-[13px] text-muted-ink">{country.rail}</p>
                 </div>
                 <div className="flex items-center justify-between border-t border-line pt-3 text-[12px] font-medium">
-                  <span className="text-emerald-700">{country.settlement}</span>
+                  <span className={country.status === 'Live' ? 'text-emerald-700' : 'text-muted-ink'}>
+                    {country.settlement}
+                  </span>
                   <ArrowRight className="size-3.5 text-muted-ink transition-transform group-hover:translate-x-0.5 group-hover:text-indigo" />
                 </div>
               </Link>

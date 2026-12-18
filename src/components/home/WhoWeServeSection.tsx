@@ -46,10 +46,10 @@ function useLiveMs(active: boolean) {
 
 const DISBURSE_ROUTES = [
   {
-    from: { flag: 'us', bank: 'JPMorgan Chase', cur: 'USD' },
-    to: { flag: 'in', bank: 'HDFC Bank', cur: 'INR' },
-    latency: '14ms',
-    rail: 'ISO 20022 · RTGS',
+    from: { flag: 'us', bank: 'US Partner Bank', cur: 'USD' },
+    to: { flag: 'in', bank: 'Indian Partner Bank', cur: 'INR' },
+    latency: 'T+0*',
+    rail: 'Partner Settlement',
   },
   {
     from: { flag: 'gb', bank: 'Barclays Bank', cur: 'GBP' },
@@ -120,7 +120,7 @@ function FintechVisual({ ms }: { ms: number }) {
           </span>
           <span className="flex items-center gap-1 font-semibold text-emerald-600">
             <Check className="size-3" strokeWidth={3} />
-            Instant API Payout
+            API access on request
           </span>
         </div>
       </div>
@@ -129,9 +129,9 @@ function FintechVisual({ ms }: { ms: number }) {
 }
 
 const PSP_RAILS = [
-  { flag: 'ae', name: 'UAE Dirham', rail: 'UAEFTS', status: 'Instant · 0s', cur: 'AED' },
-  { flag: 'gb', name: 'British Pound', rail: 'FPS Rails', status: 'Instant · 2s', cur: 'GBP' },
-  { flag: 'sg', name: 'Singapore Dollar', rail: 'FAST Rails', status: 'Instant · 0s', cur: 'SGD' },
+  { flag: 'ae', name: 'UAE Dirham', rail: 'UAEFTS', status: 'T+0* cleared', cur: 'AED' },
+  { flag: 'gb', name: 'British Pound', rail: 'FPS Rails', status: 'T+0* cleared', cur: 'GBP' },
+  { flag: 'sg', name: 'Singapore Dollar', rail: 'FAST Rails', status: 'T+0* cleared', cur: 'SGD' },
 ];
 
 function PspVisual({ ms }: { ms: number }) {
@@ -235,7 +235,7 @@ function RemittanceVisual({ ms }: { ms: number }) {
 
         <div className="mt-2 rounded-xl border border-line/70 bg-lavender/60 px-3 py-2 text-center">
           <div className="text-[12px] font-bold text-indigo-dark">{r.rate}</div>
-          <div className="mt-0.5 text-[10.5px] text-muted-ink">Guaranteed FX Settlement</div>
+          <div className="mt-0.5 text-[10.5px] text-muted-ink">All-in Quoted Rate</div>
         </div>
       </div>
     </div>
@@ -269,7 +269,7 @@ function BrokersVisual({ ms }: { ms: number }) {
             {t.rate}
           </span>
           <span className="rounded bg-indigo-tint px-1.5 py-0.5 text-[10.5px] font-bold text-indigo-dark">
-            Spread: 0.00%
+            All-in Quote
           </span>
         </div>
 
@@ -345,7 +345,7 @@ function BusinessesVisual() {
         </div>
 
         <div className="mt-2.5 flex items-center justify-between text-[10.5px] font-medium text-muted-ink">
-          <span>Zero Correspondent Fees</span>
+          <span>Transparent Fee Quote</span>
           <span className="font-semibold text-indigo">Same-Day Payout</span>
         </div>
       </div>
@@ -515,42 +515,21 @@ export function WhoWeServeSection() {
       visual: <RemittanceVisual ms={ms} />,
       eyebrow: 'Competitive FX & Settlement',
       title: 'Remittance Operators',
-      text: 'Scale your money transfer business with competitive FX rates and fast settlement.',
+      text: 'Scale your money transfer business with all-in quoted FX rates and structured settlement.',
     },
     {
       tone: 'bg-indigo-tint',
       visual: <BrokersVisual ms={ms} />,
-      eyebrow: 'Liquidity & Real-Time Rates',
+      eyebrow: 'Liquidity & Quoted Rates',
       title: 'Brokers & FX Businesses',
-      text: 'Move liquidity and fund client accounts quickly across borders at transparent rates.',
+      text: 'Move liquidity and settle institutional flows across borders with clear cut-offs and supporting docs.',
     },
     {
       tone: 'bg-lavender',
       visual: <BusinessesVisual />,
       eyebrow: 'Global Supplier & Team Payouts',
       title: 'International Businesses',
-      text: 'Pay suppliers, contractors, and teams abroad without high fees or slow transfers.',
-    },
-    {
-      tone: 'bg-indigo-tint',
-      visual: <DiasporaVisual ms={ms} />,
-      eyebrow: 'Safe Family Remittance',
-      title: 'Migrant Workers & Diaspora Communities',
-      text: 'Send money home safely, quickly, and affordably to the people who depend on it.',
-    },
-    {
-      tone: 'bg-lavender',
-      visual: <FamiliesVisual ms={ms} />,
-      eyebrow: 'Direct Bank & Mobile Wallets',
-      title: 'Families & Recipients Abroad',
-      text: 'Receive funds directly to bank accounts or mobile wallets, with clear fees and fast delivery.',
-    },
-    {
-      tone: 'bg-indigo-tint',
-      visual: <StudentsVisual />,
-      eyebrow: 'Transparent Tuition & Freelance Pay',
-      title: 'Students & Freelancers Abroad',
-      text: 'Get tuition, living expenses, and client payments across borders without hidden charges.',
+      text: 'Pay overseas suppliers and collect from global buyers at upfront quoted rates.',
     },
   ];
 
@@ -562,8 +541,7 @@ export function WhoWeServeSection() {
             Who We Serve
           </h2>
           <p className="max-w-[46ch] text-[16px] leading-relaxed text-muted-ink">
-            Fast, secure cross-border payments for businesses and individuals, wherever money
-            needs to move.
+            Structured, compliant cross-border payments for businesses, exporters, and regulated institutions.
           </p>
         </div>
 

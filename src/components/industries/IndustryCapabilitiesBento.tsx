@@ -273,7 +273,7 @@ function FintechComplianceChecklist() {
     { label: 'KYB / Entity Verification', tag: 'Automated' },
     { label: 'OFAC & Sanctions Screen', tag: '0 hits' },
     { label: 'RBI Form A2 Purpose Code', tag: 'Attached' },
-    { label: 'Instant e-FIRA Certificate', tag: 'Issued' },
+    { label: 'e-FIRA & e-VRC Support', tag: 'Issued' },
   ];
 
   return (
@@ -412,7 +412,7 @@ function PspLocalRailSpeed() {
   const visible = useInViewport(ref);
   const tick = useTicker(visible, 1300);
   const rails = [
-    { name: 'SEPA Instant', region: 'Europe', time: '4s', pct: '96%' },
+    { name: 'SEPA', region: 'Europe', time: 'T+0*', pct: '96%' },
     { name: 'Faster Payments', region: 'UK', time: '12s', pct: '92%' },
     { name: 'M-Pesa / PIX', region: 'KE · BR', time: '8s', pct: '94%' },
     { name: 'UAEFTS', region: 'Dubai / UAE', time: '<45m', pct: '85%' },
@@ -621,7 +621,7 @@ function PayrollLocalWalletsCard() {
   const tick = useTicker(visible, 1300);
   const channels = [
     { flag: 'ke', rail: 'M-Pesa Wallet', target: '+254 ·· 8192', tag: 'Mobile Money' },
-    { flag: 'de', rail: 'Local IBAN', target: 'DE89 ·· 4410', tag: 'SEPA Instant' },
+    { flag: 'de', rail: 'Local IBAN', target: 'DE89 ·· 4410', tag: 'SEPA' },
     { flag: 'mx', rail: 'CLABE Bank', target: '0121 ·· 9031', tag: 'SPEI' },
     { flag: 'gb', rail: 'Sort Code', target: '04-00-75 ·· 218', tag: 'FPS' },
   ];
@@ -872,7 +872,7 @@ function ImportForwardMarginCard() {
             }`}
           >
             <div className="font-mono text-[10px] text-indigo">30m Spot</div>
-            <div className="mt-0.5 text-[12px]">Instant Quote</div>
+            <div className="mt-0.5 text-[12px]">All-in Quote</div>
           </div>
           <div
             className={`rounded-xl border p-2 text-center transition-all ${
@@ -1253,7 +1253,7 @@ function renderVisualForIndustry(slug: string, slot: 1 | 2 | 3 | 4 | 5 | 6) {
           badge="30-min Batch Lock Active"
           rows={[
             { tag: 'USD/INR', label: 'Wholesale Dealer Corridor Rate', value: '85.4200' },
-            { tag: 'EUR/INR', label: 'SEPA Instant Batch Clearing Rate', value: '92.1400' },
+            { tag: 'EUR/INR', label: 'SEPA Batch Clearing Rate', value: '92.1400' },
             { tag: 'AED/INR', label: 'UAEFTS Direct Treasury Rate', value: '23.2550' },
           ]}
         />

@@ -43,7 +43,7 @@ const PAYOUT_EVENTS: PayoutEvent[] = [
     left: 338,
   },
   {
-    rail: 'SEPA Instant',
+    rail: 'SEPA',
     amt: '€9,340.00',
     name: 'Rhein Precision KG',
     type: 'Bank account',

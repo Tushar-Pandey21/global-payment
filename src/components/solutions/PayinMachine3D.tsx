@@ -321,7 +321,7 @@ export function PayinMachine3D() {
               </div>
               <div className="nxp-line">
                 <div>
-                  Nordic Trade GmbH<small>SEPA Instant</small>
+                  Nordic Trade GmbH<small>SEPA</small>
                 </div>
                 <em>
                   +€11,250<small>✓ Matched · e-FIRA</small>

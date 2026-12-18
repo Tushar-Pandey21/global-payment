@@ -194,7 +194,7 @@ function LocalRailsVisual() {
 
 const KYC_ENTITIES = [
   { flag: 'in', name: 'Acme Exports Pvt Ltd' },
-  { flag: 'in', name: 'Surat Textiles LLP' },
+  { flag: 'in', name: 'Meridian Exports LLP' },
   { flag: 'in', name: 'Pune Design Studio' },
 ];
 

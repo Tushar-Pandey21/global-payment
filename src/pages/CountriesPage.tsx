@@ -27,8 +27,9 @@ export function CountriesPage() {
             Pay and get paid in {COUNTRIES.length} countries.
           </h1>
           <p className="max-w-2xl text-[18px] leading-relaxed text-muted-ink">
-            Direct local payout rails and collection details across Asia, the Middle East, Africa,
-            Europe and the Americas. Pick any country to inspect its fee schedule and live rate.
+            Live settlement across USD, EUR, GBP, JPY, AUD, SGD, HKD, CAD, CHF, AED, BTN and INR
+            via our banking partners. Additional corridors across Asia, the Middle East, Africa,
+            Europe and the Americas are marked Coming soon or available on request.
           </p>
 
           <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
@@ -74,13 +75,28 @@ export function CountriesPage() {
             <li key={c.slug}>
               <Link
                 to={`/countries/${c.slug}`}
-                className="group flex h-full flex-col justify-between gap-4 rounded-[22px] border border-line bg-white p-6 transition-all hover:border-indigo/50 hover:shadow-[0_20px_45px_-30px_rgba(88,80,250,0.4)]"
+                className={`group flex h-full flex-col justify-between gap-4 rounded-[22px] border p-6 transition-all hover:border-indigo/50 hover:shadow-[0_20px_45px_-30px_rgba(88,80,250,0.4)] ${
+                  c.status === 'Live'
+                    ? 'border-indigo/35 bg-white shadow-[0_12px_30px_-24px_rgba(88,80,250,0.35)]'
+                    : 'border-line bg-white/75 opacity-85 hover:opacity-100'
+                }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <FlagIcon code={c.flag} label={c.name} className="w-10 rounded-[6px]" />
-                  <span className="rounded-full bg-lavender px-3 py-1 font-mono text-[12px] font-bold text-indigo-dark">
-                    {c.currency}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                        c.status === 'Live'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {c.status}
+                    </span>
+                    <span className="rounded-full bg-lavender px-3 py-1 font-mono text-[12px] font-bold text-indigo-dark">
+                      {c.currency}
+                    </span>
+                  </div>
                 </div>
                 <div>
                   <span className="text-[12px] font-semibold text-muted-ink">{c.region}</span>
@@ -92,7 +108,9 @@ export function CountriesPage() {
                   </p>
                 </div>
                 <div className="flex items-center justify-between border-t border-line pt-3 text-[13px] font-semibold">
-                  <span className="text-emerald-700">{c.settlement}</span>
+                  <span className={c.status === 'Live' ? 'text-emerald-700' : 'text-muted-ink'}>
+                    {c.settlement}
+                  </span>
                   <span className="inline-flex items-center gap-1 text-indigo-dark">
                     View corridor <ArrowRight className="size-3.5" />
                   </span>

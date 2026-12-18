@@ -111,16 +111,22 @@ export function SiteFooter() {
     {
       title: 'Company',
       links: [
-        { to: '/#process', label: 'How it works' },
-        { to: '/#corridors', label: 'Pricing' },
-        { to: '/#faq', label: 'FAQ' },
+        { to: '/about', label: 'About us' },
+        { to: '/pricing', label: 'Pricing explained' },
+        { to: '/onboarding', label: 'Onboarding documents' },
+        { to: '/partners', label: 'Partner programme' },
+        { to: '/case-studies', label: 'Case studies' },
         { to: '/contact', label: 'Contact' },
         ...COMPANY_SECTORS.map((s) => ({ to: `/company/${s.slug}`, label: s.name })),
       ],
     },
     {
       title: 'Legal',
-      links: POLICIES.map((p) => ({ to: `/policies/${p.slug}`, label: p.title })),
+      links: [
+        { to: '/regulatory', label: 'Regulatory status' },
+        { to: '/grievance', label: 'Grievance contact' },
+        ...POLICIES.map((p) => ({ to: `/policies/${p.slug}`, label: p.title })),
+      ],
     },
   ];
 

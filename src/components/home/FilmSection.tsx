@@ -24,7 +24,7 @@ export function FilmSection() {
             id="film-title"
             className="font-heading text-[clamp(30px,3.7vw,50px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-ink"
           >
-            Moving money across borders, in under a minute
+            Moving money across borders, with clear cut-offs
           </h2>
         </div>
 
