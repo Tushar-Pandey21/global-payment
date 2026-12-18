@@ -67,17 +67,6 @@ export function SolutionDetailPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex items-center gap-2 text-[13.5px] font-semibold sm:mb-6"
-          >
-            <Link to="/solutions" className="text-indigo-dark hover:underline">
-              Solutions
-            </Link>
-            <span className="text-muted-ink">/</span>
-            <span className="text-ink">{solution.name}</span>
-          </nav>
-
           <div className="flex flex-col items-center gap-4 text-center sm:gap-5">
             {/* Top Centered Interactive 3D Showcase */}
             {solution.slug === 'e-wallets' ? (

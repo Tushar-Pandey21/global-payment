@@ -76,7 +76,7 @@ export const COUNTRIES: Country[] = [
   c('SGD', 'sg', 'Singapore', 'Asia', 'SWIFT or local bank transfer', 'T+0* on cleared funds', 'Bank account', 1.34, 'Singapore dollar', '/photos/singapore-1.jpg', 'Marina Bay, Singapore'),
   c('HKD', 'hk', 'Hong Kong', 'Asia', 'SWIFT or local bank transfer', 'T+0* on cleared funds', 'Bank account', 7.8, 'Hong Kong dollar', '/photos/hong-kong-1.jpg', 'Victoria Harbour, Hong Kong'),
   c('JPY', 'jp', 'Japan', 'Asia', 'SWIFT or local bank transfer', 'Typical times vary by corridor', 'Bank account', 151.3, 'Japanese yen', '/photos/japan-1.jpg', 'Tokyo skyline'),
-  c('BTN', 'in', 'Bhutan', 'Asia', 'SWIFT or local bank transfer', 'Typical times vary by corridor', 'Bank account', EXAMPLE_RATES.USD_INR, 'Bhutanese ngultrum', '/photos/india-1.jpg', 'Thimphu / Regional trade corridor'),
+  c('BTN', 'bt', 'Bhutan', 'Asia', 'SWIFT or local bank transfer', 'Typical times vary by corridor', 'Bank account', EXAMPLE_RATES.USD_INR, 'Bhutanese ngultrum', '/photos/india-1.jpg', 'Thimphu / Regional trade corridor'),
 
   c('AED', 'ae', 'United Arab Emirates', 'Middle East', 'SWIFT or local bank transfer', 'T+0* on cleared funds', 'Bank account (IBAN)', 3.6725, 'UAE dirham', '/photos/uae-1.jpg', 'Abras on Dubai Creek', 'the UAE'),
 

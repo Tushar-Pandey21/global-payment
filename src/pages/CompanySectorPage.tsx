@@ -44,17 +44,6 @@ export function CompanySectorPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-8 flex items-center gap-2 text-[13.5px] font-semibold"
-          >
-            <Link to="/" className="text-indigo-dark hover:underline">
-              Company
-            </Link>
-            <span className="text-muted-ink">/</span>
-            <span className="text-ink">{sector.name}</span>
-          </nav>
-
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
             <motion.div
               key={`${sector.slug}-hero`}
