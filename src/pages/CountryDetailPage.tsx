@@ -9,7 +9,13 @@ import {
   getCountryBySlug,
 } from '../data/countries';
 import { CONTACT } from '../data/content';
-import { calculateQuote, formatCurrency, formatRate, parseAmount } from '../lib/fx';
+import {
+  calculateQuote,
+  formatCurrency,
+  formatEditableAmount,
+  formatRate,
+  parseAmount,
+} from '../lib/fx';
 import { ActionButton, CornerFrame } from '../components/ui/ChamferFrame';
 import { FlagIcon } from '../components/ui/FlagIcon';
 
@@ -17,7 +23,9 @@ export function CountryDetailPage() {
   const { slug } = useParams();
   const country = getCountryBySlug(slug);
   const [direction, setDirection] = useState<'send' | 'receive'>('send');
-  const [amountRaw, setAmountRaw] = useState(String(INDICATIVE_TERMS.defaultInrAmount));
+  const [amountRaw, setAmountRaw] = useState(() =>
+    formatEditableAmount(String(INDICATIVE_TERMS.defaultInrAmount), 'INR')
+  );
 
   const isSend = direction === 'send';
   const targetEntity = useMemo(
@@ -38,8 +46,11 @@ export function CountryDetailPage() {
     setDirection(next);
     setAmountRaw(
       next === 'send'
-        ? String(INDICATIVE_TERMS.defaultInrAmount)
-        : String(Math.round(INDICATIVE_TERMS.minConversionUsd * country.perUsd))
+        ? formatEditableAmount(String(INDICATIVE_TERMS.defaultInrAmount), 'INR')
+        : formatEditableAmount(
+            String(Math.round(INDICATIVE_TERMS.minConversionUsd * country.perUsd)),
+            country.currency
+          )
     );
   };
 
@@ -49,19 +60,6 @@ export function CountryDetailPage() {
 
   return (
     <div>
-      {/* Breadcrumb */}
-      <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-6 lg:px-10">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13.5px] font-semibold">
-          <Link to="/countries" className="text-indigo-dark hover:underline">
-            Countries
-          </Link>
-          <span className="text-muted-ink">/</span>
-          <span className="text-muted-ink">{country.region}</span>
-          <span className="text-muted-ink">/</span>
-          <span className="text-ink">{country.name}</span>
-        </nav>
-      </div>
-
       {/* Hero + Calculator */}
       <section className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-12 px-4 pt-8 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
         <div className="flex flex-col gap-6 lg:pt-4">
@@ -150,7 +148,7 @@ export function CountryDetailPage() {
                   aria-label="Transfer amount"
                   inputMode="decimal"
                   value={amountRaw}
-                  onChange={(e) => setAmountRaw(e.target.value.replace(/[^0-9.,]/g, ''))}
+                  onChange={(e) => setAmountRaw(formatEditableAmount(e.target.value, from.currency))}
                   className="min-w-0 flex-1 bg-transparent font-heading text-[28px] font-semibold text-ink outline-none"
                 />
                 <span className="inline-flex items-center gap-2 text-[14px] font-bold text-indigo-dark">
