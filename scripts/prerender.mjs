@@ -146,6 +146,7 @@ function renderHtml(route, is404 = false) {
   const headTags = [
     `<title>${escapeHtml(route.title)}</title>`,
     `<meta name="description" content="${escapeHtml(route.description)}" />`,
+    `<meta name="keywords" content="swift payment, inr currency exchange, international wire transfer, cross-border payments, multi-currency account, multi-currency settlement accounts, international payouts, fx conversion, forex services for business" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${escapeHtml(route.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" />`,

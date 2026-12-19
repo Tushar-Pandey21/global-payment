@@ -20,6 +20,11 @@ export function RouteMeta() {
     const seo = getSeoForPath(pathname);
     document.title = seo.title;
     upsertMeta('name', 'description', seo.description);
+    upsertMeta(
+      'name',
+      'keywords',
+      'swift payment, inr currency exchange, international wire transfer, cross-border payments, multi-currency account, multi-currency settlement accounts, international payouts, fx conversion, forex services for business'
+    );
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
